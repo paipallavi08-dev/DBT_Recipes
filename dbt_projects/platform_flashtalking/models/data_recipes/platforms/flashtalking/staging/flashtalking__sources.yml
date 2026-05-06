@@ -1,0 +1,122 @@
+---
+version: 2
+
+sources:
+  - name: raw_flashtalking
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_flashtalking', false) }}"
+    tables:
+      - name: raw_flashtalking_creative-performance_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: date
+      - name: raw_flashtalking_creative-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: advertiserid
+            data_type: string
+          - name: advertisername
+            data_type: string
+          - name: campaignid
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: campaignstartdate
+            data_type: string
+          - name: campaignenddate
+            data_type: string
+          - name: siteid
+            data_type: string
+          - name: site
+            data_type: string
+          - name: placementid
+            data_type: string
+          - name: placement
+            data_type: string
+          - name: dimensions
+            data_type: string
+          - name: mediacosttype
+            data_type: string
+          - name: creativeid
+            data_type: string
+          - name: creative
+            data_type: string
+          - name: market
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: impressionsdelivered
+            data_type: string
+          - name: emediacostrate
+            data_type: string
+          - name: mediacosttotal
+            data_type: string
+          - name: impressionsbooked
+            data_type: string
+          - name: viewableimpressions
+            data_type: string
+          - name: bookedcost
+            data_type: string
+          - name: frequency
+            data_type: string
+          - name: expandviews
+            data_type: string
+          - name: interactionsuniquebyimpressions
+            data_type: string
+          - name: totalinteractiontime
+            data_type: string
+          - name: richclick
+            data_type: string
+          - name: richimp
+            data_type: string
+          - name: richint
+            data_type: string
+          - name: netivttotalvidstart
+            data_type: string
+          - name: netivttotalvidplayed25
+            data_type: string
+          - name: netivttotalvidplayed50
+            data_type: string
+          - name: netivttotalvidplayed75
+            data_type: string
+          - name: netivttotalvidcompletes
+            data_type: string
+      - name: raw_flashtalking_campaign-reach-and-frequency_*
+      - name: raw_flashtalking_campaign-reach-and-frequency_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: advertiserid
+            data_type: string
+          - name: advertisername
+            data_type: string
+          - name: mediabuyerid
+            data_type: string
+          - name: mediabuyername
+            data_type: string
+          - name: campaignid
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: campaignstartdate
+            data_type: string
+          - name: campaignenddate
+            data_type: string
+          - name: uniqueusers
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: frequency
+            data_type: string
+          - name: impressionsdelivered
+            data_type: string
+          - name: startdate
+            data_type: string
+          - name: enddate
+            data_type: string

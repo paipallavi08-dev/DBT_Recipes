@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+  - name: dim_ias__creative_meta
+    description: 'Dim table for Meta Creatives'
+    columns:
+      - name: meta_creative_id
+        description: "{{ doc('ias_meta_creative_id') }}"
+      - name: meta_creative_name
+        description: "{{ doc('ias_meta_creative_name') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('ias_insertion_timestamp') }}"

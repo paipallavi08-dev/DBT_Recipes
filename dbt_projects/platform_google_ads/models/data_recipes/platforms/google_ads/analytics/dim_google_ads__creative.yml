@@ -1,0 +1,36 @@
+---
+version: 2
+models:
+  - name: dim_google_ads__creative
+    description: "Each record in this table represents dimensions for creatives."
+    columns:
+      - name: creative_id
+        description: "{{ doc('google_ads_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('google_ads_creative_name') }}"
+      - name: creative_name_harmonised
+        description: "{{ doc('google_ads_creative_name_harmonised') }}"
+      - name: creative_status
+        description: "{{ doc('google_ads_creative_status') }}"
+      - name: creative_type
+        description: "{{ doc('google_ads_creative_type') }}"
+      - name: creative_display_url
+        description: "{{ doc('google_ads_creative_display_url') }}"
+      - name: creative_final_url
+        description: "{{ doc('google_ads_creative_final_url') }}"
+      - name: creative_title_name
+        description: "{{ doc('google_ads_creative_title_name') }}"
+      - name: creative_headline
+        description: "{{ doc('google_ads_creative_headline') }}"
+      - name: creative_height
+        description: '{{ doc("google_ads_creative_height") }}'
+      - name: creative_width
+        description: '{{ doc("google_ads_creative_width") }}'
+      - name: creative_size
+        description: '{{ doc("google_ads_creative_size") }}'
+      - name: creative_label
+        description: '{{ doc("google_ads_creative_label") }}'
+      - name: creative_tracking_url_template
+        description: '{{ doc("google_ads_creative_tracking_url_template") }}'
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_insertion_timestamp') }}"

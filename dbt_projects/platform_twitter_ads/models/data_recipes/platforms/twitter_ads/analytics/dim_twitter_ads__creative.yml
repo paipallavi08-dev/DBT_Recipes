@@ -1,0 +1,22 @@
+---
+version: 2
+models:
+  - name: dim_twitter_ads__creative
+    description: 'Dimensional model for twitter ads creative'
+    columns:
+      - name: creative_id
+        description: '{{ doc("twitter_ads_creative_id") }}'
+      - name: creative_name
+        description: '{{ doc("twitter_ads_creative_name") }}'
+      - name: creative_name_harmonised
+        description: '{{ doc("twitter_ads_creative_name_harmonised") }}'
+      - name: creative_tweet
+        description: '{{ doc("twitter_ads_creative_tweet") }}'
+      - name: creative_type
+        description: '{{ doc("twitter_ads_creative_type") }}'
+      - name: creative_created_at
+        description: '{{ doc("twitter_ads_creative_created_at") }}'
+      - name: creative_category
+        description: '{{ doc("twitter_ads_creative_category") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("twitter_ads_insertion_timestamp") }}'

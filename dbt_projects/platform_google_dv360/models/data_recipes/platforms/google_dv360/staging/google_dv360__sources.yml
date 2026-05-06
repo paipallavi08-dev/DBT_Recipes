@@ -1,0 +1,275 @@
+---
+version: 2
+
+sources:
+  - name: raw_google_dv360
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_google_dv360', false) }}"
+    tables:
+      - name: raw_google-dv360_creative-performance_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: dt_created
+
+      - name: raw_google-dv360_creative-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: advertiser
+            data_type: string
+          - name: advertiser_currency
+            data_type: string
+          - name: advertiser_id
+            data_type: string
+          - name: cm360_placement_id
+            data_type: string
+          - name: budget_segment_name
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: country
+            data_type: string
+          - name: creative
+            data_type: string
+          - name: creative_height
+            data_type: string
+          - name: creative_id
+            data_type: string
+          - name: creative_width
+            data_type: string
+          - name: date
+            data_type: date
+          - name: device_type
+            data_type: string
+          - name: exchange
+            data_type: string
+          - name: exchange_id
+            data_type: string
+          - name: floodlight_activity_name
+            data_type: string
+          - name: floodlight_activity_id
+            data_type: string
+          - name: insertion_order
+            data_type: string
+          - name: insertion_order_id
+            data_type: string
+          - name: insertion_order_status
+            data_type: string
+          - name: line_item
+            data_type: string
+          - name: line_item_id
+            data_type: string
+          - name: partner
+            data_type: string
+          - name: partner_currency
+            data_type: string
+          - name: partner_id
+            data_type: string
+          - name: media_cost__advertiser_currency_
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: revenue__adv_currency_
+            data_type: string
+          - name: total_media_cost__usd_
+            data_type: string
+          - name: post_click_conversions
+            data_type: string
+          - name: post_view_conversions
+            data_type: string
+          - name: first_quartile_views__video_
+            data_type: string
+          - name: midpoint_views__video_
+            data_type: string
+          - name: third_quartile_views__video_
+            data_type: string
+          - name: complete_views__video_
+            data_type: string
+          - name: starts__video_
+            data_type: string
+          - name: total_conversions
+            data_type: string
+          - name: media_fee_1__adv_currency_
+            data_type: string
+          - name: media_fee_2__adv_currency_
+            data_type: string
+          - name: media_fee_3__adv_currency_
+            data_type: string
+          - name: media_fee_4__adv_currency_
+            data_type: string
+          - name: media_fee_5__adv_currency_
+            data_type: string
+          - name: data_fees__adv_currency_
+            data_type: string
+          - name: cpm_fee_1__adv_currency_
+            data_type: string
+          - name: cpm_fee_2__adv_currency_
+            data_type: string
+          - name: cpm_fee_3__adv_currency_
+            data_type: string
+          - name: cpm_fee_5__adv_currency_
+            data_type: string
+          - name: cpm_fee_4__adv_currency_
+            data_type: string
+          - name: active_view__measurable_impressions
+            data_type: string
+          - name: active_view__viewable_impressions
+            data_type: string
+          - name: start_date
+            data_type: string
+          - name: end_date
+            data_type: string
+          - name: cm360_post_click_revenue
+            data_type: string
+          - name: cm360_post_view_revenue
+            data_type: string
+          - name: media_cost_ecpm__adv_currency_
+            data_type: string
+          - name: media_type
+            data_type: string
+          - name: line_item_type
+            data_type: string
+          - name: insertion_order_io_objective
+            data_type: string
+          - name: campaign_start_date
+            data_type: string
+          - name: campaign_end_date
+            data_type: string
+          - name: line_item_trueview_video_ad_formats
+            data_type: string
+          - name: engagements
+            data_type: string
+          - name: campaign_budget
+            data_type: string
+          - name: insertion_order_pacing_amount
+            data_type: string
+          - name: line_item_budget_amount
+            data_type: string
+          - name: active_view__impressions_audible_and_visible_at_completion
+            data_type: string
+          - name: creative_type
+            data_type: string
+          - name: current_insertion_order_goal_type
+            data_type: string
+          - name: complete_listens__audio_
+            data_type: string
+          - name: line_item_end_date
+            data_type: string
+          - name: creative_size
+            data_type: string
+          - name: line_item_start_date
+            data_type: string
+          - name: line_item_status
+            data_type: string
+          - name: budget_segment_start_date
+            data_type: string
+          - name: budget_segment_end_date
+            data_type: string
+          - name: insertion_order_kpi_type
+            data_type: string
+          - name: max_video_duration__seconds_
+            data_type: string
+          - name: skips__video_
+            data_type: string
+      - name: raw_google-dv360_campaign-reach-and-frequency_*
+      - name: raw_google-dv360_campaign-reach-and-frequency_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: campaign
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: advertiser_id
+            data_type: string
+          - name: partner_id
+            data_type: string
+          - name: unique_reach__total_reach
+            data_type: string
+          - name: unique_reach__average_impression_frequency
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: start_date
+            data_type: string
+          - name: end_date
+            data_type: string
+          - name: campaign_end_date
+            data_type: string
+          - name: campaign_start_date
+            data_type: string
+      - name: raw_google-dv360_standard-audience-view_*
+      - name: raw_google-dv360_standard-audience-view_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: advertiser_id
+            data_type: string
+          - name: advertiser
+            data_type: string
+          - name: advertiser_currency
+            data_type: string
+          - name: insertion_order_id
+            data_type: string
+          - name: insertion_order
+            data_type: string
+          - name: line_item_id
+            data_type: string
+          - name: line_item
+            data_type: string
+          - name: line_item_type
+            data_type: string
+          - name: partner_id
+            data_type: string
+          - name: partner
+            data_type: string
+          - name: audience_list_id
+            data_type: string
+          - name: audience_list
+            data_type: string
+          - name: audience_list_type
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: complete_views__video_
+            data_type: string
+          - name: starts__video_
+            data_type: string
+          - name: total_conversions
+            data_type: string
+          - name: total_media_cost__advertiser_currency_
+            data_type: string
+          - name: start_date
+            data_type: string
+          - name: end_date
+            data_type: string
+          - name: revenue__adv_currency_
+            data_type: string
+          - name: post_click_conversions
+            data_type: string
+          - name: post_view_conversions
+            data_type: string
+          - name: cm360_post_click_revenue
+            data_type: string
+          - name: cm360_post_view_revenue
+            data_type: string
+          - name: first_quartile_views__video_
+            data_type: string
+          - name: third_quartile_views__video_
+            data_type: string
+          - name: midpoint_views__video_
+            data_type: string

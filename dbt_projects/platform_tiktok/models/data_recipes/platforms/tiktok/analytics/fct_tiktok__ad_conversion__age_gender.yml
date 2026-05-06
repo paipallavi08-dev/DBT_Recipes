@@ -1,0 +1,99 @@
+---
+version: 2
+models:
+  - name: fct_tiktok__ad_conversion__age_gender
+    description: 'Analytics fact table for tiktok platform with age and gender demographics'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each aggregated campaign-ad interaction with age and gender demographics.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, creative_id, conversion_id, platform_attributes_id and currency.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: entity_hierarchy_id
+        description: '{{ doc("tiktok_entity_hierarchy_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_tiktok__entity_hierarchy')
+              field: entity_hierarchy_id
+              config:
+                enabled: false
+                severity: warn
+      - name: event_date
+        description: '{{ doc("tiktok_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("tiktok_advertiser_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_tiktok__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+      - name: campaign_id
+        description: '{{ doc("tiktok_campaign_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_tiktok__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+      - name: media_buy_id
+        description: '{{ doc("tiktok_media_buy_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_tiktok__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+      - name: creative_id
+        description: '{{ doc("tiktok_creative_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_tiktok__creative')
+              field: creative_id
+              config:
+                severity: warn
+      - name: conversion_id
+        description: '{{ doc("tiktok_conversion_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_tiktok__conversion')
+              field: conversion_id
+              config:
+                severity: warn
+      - name: platform_attributes_id
+        description: '{{ doc("tiktok_platform_attributes_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_tiktok__platform_attributes')
+              field: platform_attributes_id
+              config:
+                severity: warn
+      - name: currency
+        description: '{{ doc("tiktok_currency") }}'
+      - name: costs
+        description: '{{ doc("tiktok_costs") }}'
+      - name: impressions
+        description: '{{ doc("tiktok_impressions") }}'
+      - name: clicks
+        description: '{{ doc("tiktok_clicks") }}'
+      - name: conversions
+        description: '{{ doc("tiktok_conversions") }}'
+      - name: video_views
+        description: '{{ doc("tiktok_video_views") }}'
+      - name: video_completions
+        description: '{{ doc("tiktok_video_completions") }}'
+      - name: video_completions_25_perc
+        description: '{{ doc("tiktok_video_completions_25_perc") }}'
+      - name: video_completions_50_perc
+        description: '{{ doc("tiktok_video_completions_50_perc") }}'
+      - name: video_completions_75_perc
+        description: '{{ doc("tiktok_video_completions_75_perc") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("tiktok_insertion_timestamp") }}'

@@ -1,0 +1,94 @@
+---
+version: 2
+models:
+  - name: fct_google_ads_youtube__ad_video
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: ''
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("google_ads_youtube_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("google_ads_youtube_advertiser_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_google_ads_youtube__advertiser')
+              field: advertiser_id
+              config:
+                enabled: true
+                severity: warn
+      - name: campaign_id
+        description: '{{ doc("google_ads_youtube_campaign_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_google_ads_youtube__campaign')
+              field: campaign_id
+              config:
+                enabled: true
+                severity: warn
+      - name: media_buy_id
+        description: '{{ doc("google_ads_youtube_media_buy_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_google_ads_youtube__media_buy')
+              field: media_buy_id
+              config:
+                enabled: true
+                severity: warn
+      - name: creative_id
+        description: '{{ doc("google_ads_youtube_creative_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_google_ads_youtube__creative')
+              field: creative_id
+              config:
+                enabled: true
+                severity: warn
+      - name: video_id
+        description: '{{ doc("google_ads_youtube_video_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_google_ads_youtube__video')
+              field: video_id
+              config:
+                enabled: true
+                severity: warn
+      - name: device_id
+        description: '{{ doc("google_ads_youtube_device_id") }}'
+      - name: exchange_id
+        description: '{{ doc("google_ads_youtube_exchange_id") }}'
+      - name: currency
+        description: '{{ doc("google_ads_youtube_currency") }}'
+      - name: costs
+        description: '{{ doc("google_ads_youtube_costs") }}'
+      - name: clicks
+        description: '{{ doc("google_ads_youtube_clicks") }}'
+      - name: impressions
+        description: '{{ doc("google_ads_youtube_impressions") }}'
+      - name: engagements
+        description: '{{ doc("google_ads_youtube_engagements") }}'
+      - name: average_video_duration
+        description: '{{ doc("google_ads_youtube_average_video_duration") }}'
+      - name: video_completions_25
+        description: '{{ doc("google_ads_youtube_video_completions_25") }}'
+      - name: video_completions_50
+        description: '{{ doc("google_ads_youtube_video_completions_50") }}'
+      - name: video_completions_75
+        description: '{{ doc("google_ads_youtube_video_completions_75") }}'
+      - name: video_completions
+        description: '{{ doc("google_ads_youtube_video_completions") }}'
+      - name: video_views
+        description: '{{ doc("google_ads_youtube_video_views") }}'
+      - name: video_starts
+        description: '{{ doc("google_ads_youtube_video_starts") }}'
+      - name: conversions
+        description: '{{ doc("google_ads_youtube_conversions") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("google_ads_youtube_insertion_timestamp") }}'

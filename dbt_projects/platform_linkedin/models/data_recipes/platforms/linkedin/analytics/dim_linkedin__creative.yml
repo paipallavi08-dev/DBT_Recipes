@@ -1,0 +1,22 @@
+---
+version: 2
+models:
+  - name: dim_linkedin__creative
+    description: ''
+    columns:
+      - name: creative_id
+        description: "{{ doc('linkedin_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('linkedin_creative_name') }}"
+      - name: creative_name_harmonised
+        description: "{{ doc('linkedin_creative_name_harmonised') }}"
+      - name: creative_type
+        description: "{{ doc('linkedin_creative_type') }}"
+      - name: creative_text_uri
+        description: "{{ doc('linkedin_creative_text_uri') }}"
+      - name: creative_click_url
+        description: "{{ doc('linkedin_creative_click_url') }}"
+      - name: creative_image
+        description: "{{ doc('linkedin_creative_image') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('linkedin_insertion_timestamp') }}"

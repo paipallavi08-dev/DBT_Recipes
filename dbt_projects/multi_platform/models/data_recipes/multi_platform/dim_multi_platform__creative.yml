@@ -1,0 +1,120 @@
+---
+version: 2
+models:
+  - name: dim_multi_platform__creative
+    description: ''
+    columns:
+      - name: creative_id
+        description: "{{ doc('multi_platform_creative_id') }}"
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: creative_name
+        description: "{{ doc('multi_platform_creative_name') }}"
+      - name: creative_name_harmonised
+        description: "{{ doc('multi_platform_creative_name_harmonised') }}"
+      - name: creative_status
+        description: "{{ doc('multi_platform_creative_status') }}"
+      - name: creative_type
+        description: "{{ doc('multi_platform_creative_type') }}"
+        data_tests:
+          - accepted_values_case_insensitive:
+              accepted_values:
+                - "UNSPECIFIED"
+                - "UNKNOWN"
+                - "TEXT_AD"
+                - "EXPANDED_TEXT_AD"
+                - "EXPANDED_DYNAMIC_SEARCH_AD"
+                - "HOTEL_AD"
+                - "SHOPPING_SMART_AD"
+                - "SHOPPING_PRODUCT_AD"
+                - "VIDEO_AD"
+                - "IMAGE_AD"
+                - "RESPONSIVE_SEARCH_AD"
+                - "LEGACY_RESPONSIVE_DISPLAY_AD"
+                - "APP_AD"
+                - "LEGACY_APP_INSTALL_AD"
+                - "RESPONSIVE_DISPLAY_AD"
+                - "LOCAL_AD"
+                - "HTML5_UPLOAD_AD"
+                - "DYNAMIC_HTML5_AD"
+                - "APP_ENGAGEMENT_AD"
+                - "SHOPPING_COMPARISON_LISTING_AD"
+                - "VIDEO_BUMPER_AD"
+                - "VIDEO_NON_SKIPPABLE_IN_STREAM_AD"
+                - "VIDEO_TRUEVIEW_IN_STREAM_AD"
+                - "VIDEO_RESPONSIVE_AD"
+                - "SMART_CAMPAIGN_AD"
+                - "CALL_AD"
+                - "APP_PRE_REGISTRATION_AD"
+                - "IN_FEED_VIDEO_AD"
+                - "DEMAND_GEN_MULTI_ASSET_AD"
+                - "DEMAND_GEN_CAROUSEL_AD"
+                - "TRAVEL_AD"
+                - "DEMAND_GEN_VIDEO_RESPONSIVE_AD"
+                - "DEMAND_GEN_PRODUCT_AD"
+                - "YOUTUBE_AUDIO_AD"
+                - "POST_DELETED"
+                - "STANDARD"
+                - "STATUS"
+                - "LEAD_ADS"
+                - "VIDEO"
+                - "Video"
+                - "PHOTO"
+                - "SHARE"
+                - "REMOTE_WEBPAGE"
+                - "carousel"
+                - "NA"
+                - "N/A"
+              config:
+                severity: warn
+      - name: creative_text_uri
+        description: "{{ doc('multi_platform_creative_text_uri') }}"
+      - name: creative_format
+        description: "{{ doc('multi_platform_creative_format') }}"
+      - name: creative_image
+        description: "{{ doc('multi_platform_creative_image') }}"
+      - name: creative_click_url
+        description: "{{ doc('multi_platform_creative_click_url') }}"
+      - name: creative_display_url
+        description: "{{ doc('multi_platform_creative_display_url') }}"
+      - name: creative_final_url
+        description: "{{ doc('multi_platform_creative_final_url') }}"
+      - name: creative_image_url
+        description: "{{ doc('multi_platform_creative_image_url') }}"
+      - name: creative_post_id
+        description: "{{ doc('multi_platform_creative_post_id') }}"
+      - name: creative_title_name
+        description: "{{ doc('multi_platform_creative_title_name') }}"
+      - name: creative_library_name
+        description: "{{ doc('multi_platform_creative_library_name') }}"
+      - name: creative_height
+        description: "{{ doc('multi_platform_creative_height') }}"
+      - name: creative_width
+        description: "{{ doc('multi_platform_creative_width') }}"
+      - name: creative_size
+        description: "{{ doc('multi_platform_creative_size') }}"
+      - name: creative_concept
+        description: "{{ doc('multi_platform_creative_concept') }}"
+      - name: title_part_1
+        description: "{{ doc('multi_platform_title_part_1') }}"
+      - name: title_part_2
+        description: "{{ doc('multi_platform_title_part_2') }}"
+      - name: title_part_3
+        description: "{{ doc('multi_platform_title_part_3') }}"
+      - name: creative_headline
+        description: "{{ doc('multi_platform_creative_headline') }}"
+      - name: creative_label
+        description: "{{ doc('multi_platform_creative_label') }}"
+      - name: creative_asset_id
+        description: "{{ doc('multi_platform_creative_asset_id') }}"
+      - name: creative_url_tags
+        description: "{{ doc('multi_platform_creative_url_tags') }}"
+      - name: creative_category
+        description: "{{ doc('multi_platform_creative_category') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('multi_platform_insertion_timestamp') }}"

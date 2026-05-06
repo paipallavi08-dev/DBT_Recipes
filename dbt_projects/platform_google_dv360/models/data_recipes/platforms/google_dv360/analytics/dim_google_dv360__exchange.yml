@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+  - name: dim_google_dv360__exchange
+    description: ""
+    columns:
+      - name: exchange_id
+        description: "{{ doc('google_dv360_exchange_id') }}"
+      - name: exchange_name
+        description: "{{ doc('google_dv360_exchange_name') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_dv360_insertion_timestamp') }}"

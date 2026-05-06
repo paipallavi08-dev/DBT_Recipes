@@ -1,0 +1,8 @@
+---
+version: 2
+seeds:
+  - name: "sd__platform_entity_field_mapping"
+    config:
+      enabled: true
+      tags: ["taxonomy", "resource"]
+      schema: "seeds"

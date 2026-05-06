@@ -1,0 +1,25 @@
+---
+version: 2
+models:
+  - name: opb_cm360__activities
+    description: 'Google Campaign Manager 360 Activity dimension for Olive passback'
+    # TODO: Add descriptions when placeholder fields are replaced with real ones
+    columns:
+      - name: client
+        description: '{{ doc("google_cm360_client") }}'
+      - name: id
+        description: '{{ doc("google_cm360_conversion_id") }}'
+      - name: kind
+        description: ''
+      - name: name
+        description: '{{ doc("google_cm360_conversion_name") }}'
+      - name: tag_string
+        description: ''
+      - name: floodlight_activity_group_id
+        description: '{{ doc("google_cm360_conversion_category_id") }}'
+      - name: floodlight_configuration_id
+        description: ''
+      - name: advertiser_id
+        description: '{{ doc("google_cm360_advertiser_id") }}'
+      - name: load_day
+        description: '{{ doc("google_cm360_insertion_timestamp") }}'

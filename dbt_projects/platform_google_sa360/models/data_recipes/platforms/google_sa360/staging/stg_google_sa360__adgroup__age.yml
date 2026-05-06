@@ -1,0 +1,51 @@
+---
+version: 2
+models:
+  - name: stg_google_sa360__adgroup__age
+    description: 'Staging model for Google SA360 ad group-level age demographics data'
+    columns:
+      - name: unique_identifier_key
+        description: A unique identifier assigned to each age demographic interaction. This
+          key is generated based on the combination of; event_date, advertiser_id, campaign_id,
+          media_buy_id, platform_attributes_id, currency, and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('google_sa360_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('google_sa360_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('google_sa360_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('google_sa360_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('google_sa360_campaign_name') }}"
+      - name: media_buy_id
+        description: "{{ doc('google_sa360_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('google_sa360_media_buy_name') }}"
+      - name: platform_attributes_id
+        description: "{{ doc('google_sa360_platform_attributes_id') }}"
+      - name: age
+        description: "{{ doc('google_sa360_age') }}"
+      - name: currency
+        description: "{{ doc('google_sa360_currency') }}"
+      - name: costs
+        description: "{{ doc('google_sa360_costs') }}"
+      - name: clicks
+        description: "{{ doc('google_sa360_clicks') }}"
+      - name: impressions
+        description: "{{ doc('google_sa360_impressions') }}"
+      - name: conversions
+        description: "{{ doc('google_sa360_conversions') }}"
+      - name: revenue
+        description: "{{ doc('google_sa360_revenue') }}"
+      - name: table_suffix
+        description: "{{ doc('google_sa360_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_sa360_insertion_timestamp') }}"

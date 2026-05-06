@@ -1,0 +1,32 @@
+---
+version: 2
+models:
+  - name: fct_google_dv360__campaign__reach_lifetime
+    description: 'Analytics model for Google DV360 campaign level reach and frequency metrics with deduplication'
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('google_dv360_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_dv360__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+                enabled: true
+      - name: campaign_id
+        description: "{{ doc('google_dv360_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_dv360__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+                enabled: true
+      - name: reach
+        description: "{{ doc('google_dv360_reach') }}"
+      - name: frequency
+        description: "{{ doc('google_dv360_frequency') }}"
+      - name: impressions
+        description: "{{ doc('google_dv360_impressions') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_dv360_insertion_timestamp') }}"

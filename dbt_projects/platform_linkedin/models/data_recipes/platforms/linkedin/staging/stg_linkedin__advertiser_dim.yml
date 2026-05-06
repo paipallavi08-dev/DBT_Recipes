@@ -1,0 +1,34 @@
+---
+version: 2
+models:
+  - name: stg_linkedin__advertiser_dim
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+              A unique identifier assigned to each advertiser.
+              This key is generated based on the combination of;
+              advertiser_id, and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: advertiser_id
+        description: "{{ doc('linkedin_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('linkedin_advertiser_name') }}"
+      - name: advertiser_status
+        description: "{{ doc('linkedin_advertiser_status') }}"
+      - name: advertiser_currency
+        description: "{{ doc('linkedin_advertiser_currency') }}"
+      - name: change_audit_stamps_created_date
+        description: "{{ doc('linkedin_change_audit_stamps_created_date') }}"
+      - name: change_audit_stamps_created_time
+        description: "{{ doc('linkedin_change_audit_stamps_created_time') }}"
+      - name: table_suffix
+        description: "{{ doc('linkedin_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('linkedin_insertion_timestamp') }}"

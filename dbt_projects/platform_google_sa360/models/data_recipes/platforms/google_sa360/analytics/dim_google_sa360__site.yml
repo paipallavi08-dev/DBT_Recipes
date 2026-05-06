@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_google_sa360__site
+    description: 'Each record in this table represents dimensions for sites.'
+    columns:
+      - name: site_id
+        description: "{{ doc('google_sa360_site_id') }}"
+      - name: site_name
+        description: "{{ doc('google_sa360_site_name') }}"
+      - name: site_name_harmonised
+        description: "{{ doc('google_sa360_site_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_sa360_insertion_timestamp') }}"

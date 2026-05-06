@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_flashtalking__site
+    description: "Dimension table for site"
+    columns:
+      - name: site_id
+        description: "{{ doc('flashtalking_site_id') }}"
+      - name: site_name
+        description: "{{ doc('flashtalking_site_name') }}"
+      - name: site_name_harmonised
+        description: "{{ doc('flashtalking_site_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('flashtalking_insertion_timestamp') }}"

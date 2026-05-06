@@ -1,0 +1,47 @@
+---
+version: 2
+models:
+  - name: stg_facebook_ads__ad__platform_publisher_position__reach_lifetime
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: ''
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: advertiser_id
+        description: "{{ doc('facebook_ads_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('facebook_ads_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('facebook_ads_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('facebook_ads_campaign_name') }}"
+      - name: creative_id
+        description: "{{ doc('facebook_ads_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('facebook_ads_creative_name') }}"
+      - name: media_buy_id
+        description: "{{ doc('facebook_ads_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('facebook_ads_media_buy_name') }}"
+      - name: platform_position
+        description: "{{ doc('facebook_ads_platform_position') }}"
+      - name: publisher_platform
+        description: "{{ doc('facebook_ads_publisher_platform') }}"
+      - name: campaign_start_date
+        description: "{{ doc('facebook_ads_campaign_start_date') }}"
+      - name: reach
+        description: "{{ doc('facebook_ads_reach') }}"
+      - name: frequency
+        description: "{{ doc('facebook_ads_frequency') }}"
+      - name: impressions
+        description: "{{ doc('facebook_ads_impressions') }}"
+      - name: table_suffix
+        description: "{{ doc('facebook_ads_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('facebook_ads_insertion_timestamp') }}"

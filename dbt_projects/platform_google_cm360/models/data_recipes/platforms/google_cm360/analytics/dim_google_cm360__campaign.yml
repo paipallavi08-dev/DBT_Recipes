@@ -1,0 +1,18 @@
+---
+version: 2
+models:
+  - name: dim_google_cm360__campaign
+    description: ''
+    columns:
+      - name: campaign_id
+        description: '{{ doc("google_cm360_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("google_cm360_campaign_name") }}'
+      - name: campaign_name_harmonised
+        description: '{{ doc("google_cm360_campaign_name_harmonised") }}'
+      - name: campaign_start_date
+        description: '{{ doc("google_cm360_campaign_start_date") }}'
+      - name: campaign_end_date
+        description: '{{ doc("google_cm360_campaign_end_date") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("google_cm360_insertion_timestamp") }}'

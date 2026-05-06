@@ -1,0 +1,34 @@
+---
+version: 2
+models:
+  - name: dim_twitter_ads__media_buy
+    description: 'Dimensional model for twitter ads media buy'
+    columns:
+      - name: media_buy_id
+        description: '{{ doc("twitter_ads_media_buy_id") }}'
+      - name: media_buy_name
+        description: '{{ doc("twitter_ads_media_buy_name") }}'
+      - name: media_buy_name_harmonised
+        description: '{{ doc("twitter_ads_media_buy_name_harmonised") }}'
+      - name: media_buy_start_date
+        description: '{{ doc("twitter_ads_media_buy_start_date") }}'
+      - name: media_buy_end_date
+        description: '{{ doc("twitter_ads_media_buy_end_date") }}'
+      - name: media_buy_bid_strategy
+        description: '{{ doc("twitter_ads_media_buy_bid_strategy") }}'
+      - name: media_buy_product_type
+        description: '{{ doc("twitter_ads_media_buy_product_type") }}'
+      - name: media_buy_type
+        description: '{{ doc("twitter_ads_media_buy_type") }}'
+      - name: media_buy_section
+        description: '{{ doc("twitter_ads_media_buy_section") }}'
+      - name: media_buy_goal
+        description: '{{ doc("twitter_ads_media_buy_goal") }}'
+      - name: media_buy_budget
+        description: '{{ doc("twitter_ads_media_buy_budget") }}'
+      - name: media_buy_bid_amount_local_micro
+        description: '{{ doc("twitter_ads_media_buy_bid_amount_local_micro") }}'
+      - name: media_buy_tracking_tags
+        description: '{{ doc("twitter_ads_media_buy_tracking_tags") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("twitter_ads_insertion_timestamp") }}'

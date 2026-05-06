@@ -1,0 +1,22 @@
+---
+version: 2
+models:
+  - name: mrt_multi_platform__campaign__pacing
+    description: "Campaign pacing metrics across all enabled platforms."
+    columns:
+      - name: campaign_id
+        description: "{{ doc('multi_platform_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('multi_platform_campaign_name') }}"
+      - name: campaign_budget
+        description: "{{ doc('multi_platform_campaign_budget') }}"
+      - name: campaign_start_date
+        description: "{{ doc('multi_platform_campaign_start_date') }}"
+      - name: campaign_end_date
+        description: "{{ doc('multi_platform_campaign_end_date') }}"
+      - name: currency_local
+        description: "{{ doc('multi_platform_currency_local') }}"
+      - name: costs_local
+        description: "{{ doc('multi_platform_costs_local') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('multi_platform_insertion_timestamp') }}"

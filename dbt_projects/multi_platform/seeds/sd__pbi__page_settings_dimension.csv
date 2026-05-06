@@ -1,0 +1,650 @@
+page_id,page,dimension,type
+7,Adserver,Medium,platform
+7,Adserver,Campaign Bid Strategy Type,platform
+7,Adserver,Creative Title,platform
+7,Adserver,Media Buy End Date,platform
+7,Adserver,Conversion Name,platform
+7,Adserver,Media Buy Type,platform
+7,Adserver,Campaign Category,platform
+7,Adserver,Creative Type,platform
+7,Adserver,Media Buy Targeting Type,platform
+7,Adserver,Device,platform
+7,Adserver,Conversion Category,platform
+7,Adserver,Campaign ID,platform
+7,Adserver,Platform,platform
+7,Adserver,Media Buy Status,platform
+7,Adserver,Media Buy Start Date,platform
+7,Adserver,Campaign Type,platform
+7,Adserver,Campaign Objective,platform
+7,Adserver,Media Buy Section,platform
+7,Adserver,Media Buy,platform
+7,Adserver,Campaign Status,platform
+7,Adserver,Media Buy ID,platform
+7,Adserver,Campaign Start Date,platform
+7,Adserver,Media Buy Cost Model,platform
+7,Adserver,Media Buy Format,platform
+7,Adserver,Creative Format,platform
+7,Adserver,Exchange,platform
+7,Adserver,Creative,platform
+7,Adserver,Campaign Start End,platform
+7,Adserver,Creative Status,platform
+7,Adserver,Site,platform
+7,Adserver,Creative Object Type,platform
+7,Adserver,Creative Click URL,platform
+7,Adserver,Creative Image,platform
+7,Adserver,Title Part 2,platform
+7,Adserver,Creative Display URL,platform
+7,Adserver,Creative Heigth,platform
+7,Adserver,Creative Library,platform
+7,Adserver,Title Part 1,platform
+7,Adserver,Creative ID,platform
+7,Adserver,Creative Size,platform
+7,Adserver,Creative Width,platform
+7,Adserver,Campaign,platform
+7,Adserver,Creative Concept,platform
+7,Adserver,Creative Final URL,platform
+7,Adserver,Creative Image URL,platform
+7,Adserver,Title Part 3,platform
+6,Direct Buy,Campaign Status,platform
+6,Direct Buy,Creative Display URL,platform
+6,Direct Buy,Media Buy Cost Model,platform
+6,Direct Buy,Creative ID,platform
+6,Direct Buy,Media Buy End Date,platform
+6,Direct Buy,Creative Image,platform
+6,Direct Buy,Media Buy,platform
+6,Direct Buy,Conversion Category,platform
+6,Direct Buy,Campaign Type,platform
+6,Direct Buy,Creative Concept,platform
+6,Direct Buy,Creative Object Type,platform
+6,Direct Buy,Exchange,platform
+6,Direct Buy,Device,platform
+6,Direct Buy,Creative Click URL,platform
+6,Direct Buy,Conversion Name,platform
+6,Direct Buy,Creative Size,platform
+6,Direct Buy,Creative Type,platform
+6,Direct Buy,Creative Title,platform
+6,Direct Buy,Creative,platform
+6,Direct Buy,Creative Image URL,platform
+6,Direct Buy,Creative Status,platform
+6,Direct Buy,Media Buy Format,platform
+6,Direct Buy,Creative Format,platform
+6,Direct Buy,Campaign,platform
+6,Direct Buy,Title Part 2,platform
+6,Direct Buy,Site,platform
+6,Direct Buy,Platform,platform
+6,Direct Buy,Account Status,platform
+6,Direct Buy,Campaign Bid Strategy Type,platform
+6,Direct Buy,Campaign Start End,platform
+6,Direct Buy,Medium,platform
+6,Direct Buy,Campaign Category,platform
+6,Direct Buy,Media Buy Type,platform
+6,Direct Buy,Title Part 3,platform
+6,Direct Buy,Media Buy Targeting Type,platform
+6,Direct Buy,Campaign ID,platform
+6,Direct Buy,Creative Final URL,platform
+6,Direct Buy,Account ID,platform
+6,Direct Buy,Media Buy Status,platform
+6,Direct Buy,Account,platform
+6,Direct Buy,Creative Width,platform
+6,Direct Buy,Media Buy ID,platform
+6,Direct Buy,Campaign Start Date,platform
+6,Direct Buy,Creative Library,platform
+6,Direct Buy,Media Buy Section,platform
+6,Direct Buy,Title Part 1,platform
+6,Direct Buy,Media Buy Start Date,platform
+6,Direct Buy,Creative Heigth,platform
+6,Direct Buy,Campaign Objective,platform
+2,Paid Search,Creative Library,platform
+2,Paid Search,Creative Image,platform
+2,Paid Search,Title Part 3,platform
+2,Paid Search,Creative Heigth,platform
+2,Paid Search,Creative Size,platform
+2,Paid Search,Creative Object Type,platform
+2,Paid Search,Creative Width,platform
+2,Paid Search,Creative Final URL,platform
+2,Paid Search,Title Part 2,platform
+2,Paid Search,Creative ID,platform
+2,Paid Search,Creative Image URL,platform
+2,Paid Search,Platform,platform
+2,Paid Search,Title Part 1,platform
+2,Paid Search,Media Buy End Date,platform
+2,Paid Search,Media Buy ID,platform
+2,Paid Search,Media Buy Section,platform
+2,Paid Search,Media Buy Cost Model,platform
+2,Paid Search,Media Buy Start Date,platform
+2,Paid Search,Media Buy,platform
+2,Paid Search,Landing Page Experience,platform
+2,Paid Search,Keyword Type,platform
+2,Paid Search,Creative Status,platform
+2,Paid Search,Keyword Status,platform
+2,Paid Search,Keyword,platform
+2,Paid Search,Media Buy Status,platform
+2,Paid Search,Media Buy Targeting Type,platform
+2,Paid Search,Media Buy Type,platform
+2,Paid Search,Device,platform
+2,Paid Search,Medium,platform
+2,Paid Search,Creative Type,platform
+2,Paid Search,Creative Title,platform
+2,Paid Search,Keyword Match Type,platform
+2,Paid Search,Media Buy Format,platform
+2,Paid Search,Keyword Final URLs,platform
+2,Paid Search,Conversion Name,platform
+2,Paid Search,Account Status,platform
+2,Paid Search,Campaign Category,platform
+2,Paid Search,Creative,platform
+2,Paid Search,Campaign Start Date,platform
+2,Paid Search,Campaign Start End,platform
+2,Paid Search,Creative Concept,platform
+2,Paid Search,Campaign,platform
+2,Paid Search,Account ID,platform
+2,Paid Search,Creative Click URL,platform
+2,Paid Search,Creative Display URL,platform
+2,Paid Search,Conversion Category,platform
+2,Paid Search,Campaign Status,platform
+2,Paid Search,Campaign Bid Strategy Type,platform
+2,Paid Search,Campaign ID,platform
+2,Paid Search,Account,platform
+2,Paid Search,Campaign Type,platform
+2,Paid Search,Campaign Objective,platform
+2,Paid Search,Creative Format,platform
+3,Paid Social,Platform Position,platform
+3,Paid Social,Media Buy End Date,platform
+3,Paid Social,Creative Title,platform
+3,Paid Social,Media Buy Cost Model,platform
+3,Paid Social,Account Status,platform
+3,Paid Social,Creative,platform
+3,Paid Social,Media Buy ID,platform
+3,Paid Social,Campaign Bid Strategy Type,platform
+3,Paid Social,Creative Type,platform
+3,Paid Social,Media Buy,platform
+3,Paid Social,Title Part 3,platform
+3,Paid Social,Campaign Type,platform
+3,Paid Social,Campaign Start End,platform
+3,Paid Social,Publisher Platform,platform
+3,Paid Social,Platform,platform
+3,Paid Social,Device,platform
+3,Paid Social,Campaign Status,platform
+3,Paid Social,Media Buy Format,platform
+3,Paid Social,Title Part 1,platform
+3,Paid Social,Conversion Name,platform
+3,Paid Social,Conversion Category,platform
+3,Paid Social,Media Buy Targeting Type,platform
+3,Paid Social,Campaign,platform
+3,Paid Social,Title Part 2,platform
+3,Paid Social,Creative Final URL,platform
+3,Paid Social,Campaign ID,platform
+3,Paid Social,Creative Image URL,platform
+3,Paid Social,Creative Library,platform
+3,Paid Social,Media Buy Type,platform
+3,Paid Social,Media Buy Status,platform
+3,Paid Social,Campaign Category,platform
+3,Paid Social,Creative Image,platform
+3,Paid Social,Account,platform
+3,Paid Social,Creative Object Type,platform
+3,Paid Social,Account ID,platform
+3,Paid Social,Media Buy Start Date,platform
+3,Paid Social,Creative Width,platform
+3,Paid Social,Campaign Objective,platform
+3,Paid Social,Creative Display URL,platform
+3,Paid Social,Creative Heigth,platform
+3,Paid Social,Creative Size,platform
+3,Paid Social,Campaign Start Date,platform
+3,Paid Social,Medium,platform
+3,Paid Social,Media Buy Section,platform
+3,Paid Social,Creative Click URL,platform
+3,Paid Social,Creative ID,platform
+3,Paid Social,Creative Status,platform
+3,Paid Social,Creative Format,platform
+3,Paid Social,Creative Concept,platform
+5,Programmatic,Campaign ID,platform
+5,Programmatic,Site,platform
+5,Programmatic,Media Buy Status,platform
+5,Programmatic,Campaign Start Date,platform
+5,Programmatic,Campaign Start End,platform
+5,Programmatic,Media Buy Type,platform
+5,Programmatic,Campaign Bid Strategy Type,platform
+5,Programmatic,Campaign Objective,platform
+5,Programmatic,Media Buy Start Date,platform
+5,Programmatic,Platform,platform
+5,Programmatic,Media Buy Format,platform
+5,Programmatic,Campaign Category,platform
+5,Programmatic,Media Buy Section,platform
+5,Programmatic,Creative Format,platform
+5,Programmatic,Medium,platform
+5,Programmatic,Media Buy End Date,platform
+5,Programmatic,Campaign Status,platform
+5,Programmatic,Media Buy ID,platform
+5,Programmatic,Creative Final URL,platform
+5,Programmatic,Creative Status,platform
+5,Programmatic,Media Buy Cost Model,platform
+5,Programmatic,Account ID,platform
+5,Programmatic,Creative Click URL,platform
+5,Programmatic,Creative Size,platform
+5,Programmatic,Creative Heigth,platform
+5,Programmatic,Creative Object Type,platform
+5,Programmatic,Creative Concept,platform
+5,Programmatic,Creative Image URL,platform
+5,Programmatic,Creative Library,platform
+5,Programmatic,Account,platform
+5,Programmatic,Creative Image,platform
+5,Programmatic,Creative Display URL,platform
+5,Programmatic,Creative ID,platform
+5,Programmatic,Creative Width,platform
+5,Programmatic,Creative,platform
+5,Programmatic,Creative Title,platform
+5,Programmatic,Media Buy Targeting Type,platform
+5,Programmatic,Title Part 3,platform
+5,Programmatic,Creative Type,platform
+5,Programmatic,Media Buy,platform
+5,Programmatic,Account Status,platform
+5,Programmatic,Conversion Name,platform
+5,Programmatic,Title Part 1,platform
+5,Programmatic,Campaign,platform
+5,Programmatic,Campaign Type,platform
+5,Programmatic,Device,platform
+5,Programmatic,Title Part 2,platform
+5,Programmatic,Conversion Category,platform
+5,Programmatic,Exchange,platform
+1,Summary,Campaign Bid Strategy Type,platform
+1,Summary,Media Buy Type,platform
+1,Summary,Creative Width,platform
+1,Summary,Title Part 2,platform
+1,Summary,Campaign ID,platform
+1,Summary,Creative Library,platform
+1,Summary,Platform,platform
+1,Summary,Medium,platform
+1,Summary,Creative Heigth,platform
+1,Summary,Campaign,platform
+1,Summary,Title Part 3,platform
+1,Summary,Account Status,platform
+1,Summary,Campaign Category,platform
+1,Summary,Creative Final URL,platform
+1,Summary,Account ID,platform
+1,Summary,Title Part 1,platform
+1,Summary,Account,platform
+1,Summary,Campaign Status,platform
+1,Summary,Creative Concept,platform
+1,Summary,Media Buy Cost Model,platform
+1,Summary,Campaign Type,platform
+1,Summary,Creative Size,platform
+1,Summary,Conversion Name,platform
+1,Summary,Media Buy End Date,platform
+1,Summary,Creative Status,platform
+1,Summary,Creative Type,platform
+1,Summary,Creative Object Type,platform
+1,Summary,Media Buy Format,platform
+1,Summary,Creative Display URL,platform
+1,Summary,Media Buy ID,platform
+1,Summary,Conversion Category,platform
+1,Summary,Campaign Start End,platform
+1,Summary,Creative Image URL,platform
+1,Summary,Creative Click URL,platform
+1,Summary,Media Buy Targeting Type,platform
+1,Summary,Campaign Objective,platform
+1,Summary,Creative ID,platform
+1,Summary,Media Buy Status,platform
+1,Summary,Creative Title,platform
+1,Summary,Media Buy Section,platform
+1,Summary,Creative Format,platform
+1,Summary,Media Buy Start Date,platform
+1,Summary,Creative Image,platform
+1,Summary,Creative,platform
+1,Summary,Device,platform
+1,Summary,Campaign Start Date,platform
+1,Summary,Media Buy,platform
+4,YouTube,Creative Title,platform
+4,YouTube,Creative Status,platform
+4,YouTube,Creative Final URL,platform
+4,YouTube,Creative Click URL,platform
+4,YouTube,Campaign ID,platform
+4,YouTube,Account ID,platform
+4,YouTube,Creative Heigth,platform
+4,YouTube,Creative Object Type,platform
+4,YouTube,Creative Concept,platform
+4,YouTube,Creative Image URL,platform
+4,YouTube,Creative Library,platform
+4,YouTube,Creative Display URL,platform
+4,YouTube,Account,platform
+4,YouTube,Creative Image,platform
+4,YouTube,Creative Width,platform
+4,YouTube,Creative ID,platform
+4,YouTube,Creative Size,platform
+4,YouTube,Creative,platform
+4,YouTube,Title Part 2,platform
+4,YouTube,Title Part 3,platform
+4,YouTube,Media Buy Status,platform
+4,YouTube,Media Buy Type,platform
+4,YouTube,Campaign Objective,platform
+4,YouTube,Media Buy Start Date,platform
+4,YouTube,Campaign Category,platform
+4,YouTube,Media Buy Section,platform
+4,YouTube,Medium,platform
+4,YouTube,Campaign Start Date,platform
+4,YouTube,Media Buy ID,platform
+4,YouTube,Campaign Start End,platform
+4,YouTube,Platform,platform
+4,YouTube,Media Buy Format,platform
+4,YouTube,Account Status,platform
+4,YouTube,Campaign Bid Strategy Type,platform
+4,YouTube,Campaign Status,platform
+4,YouTube,Media Buy Cost Model,platform
+4,YouTube,Media Buy,platform
+4,YouTube,Title Part 1,platform
+4,YouTube,Campaign Type,platform
+4,YouTube,Campaign,platform
+4,YouTube,Conversion Category,platform
+4,YouTube,Media Buy Targeting Type,platform
+4,YouTube,Exchange,platform
+4,YouTube,Device,platform
+4,YouTube,Conversion Name,platform
+4,YouTube,Creative Type,platform
+4,YouTube,Media Buy End Date,platform
+4,YouTube,Creative Format,platform
+1,Summary,Ad Serving Method,taxonomy
+1,Summary,Advertiser,taxonomy
+1,Summary,Agency,taxonomy
+1,Summary,Audience,taxonomy
+1,Summary,Brand,taxonomy
+1,Summary,Buy Type,taxonomy
+1,Summary,Campaign Name,taxonomy
+1,Summary,Category,taxonomy
+1,Summary,Channel,taxonomy
+1,Summary,Conversion Type,taxonomy
+1,Summary,Cost Model,taxonomy
+1,Summary,Country,taxonomy
+1,Summary,Creative Concept,taxonomy
+1,Summary,Creative Size Name,taxonomy
+1,Summary,Creative Type,taxonomy
+1,Summary,Custom 1,taxonomy
+1,Summary,Custom 2,taxonomy
+1,Summary,Custom 3,taxonomy
+1,Summary,Data Source Type,taxonomy
+1,Summary,Device,taxonomy
+1,Summary,End Date,taxonomy
+1,Summary,Format,taxonomy
+1,Summary,Geo,taxonomy
+1,Summary,India Region,taxonomy
+1,Summary,India Sub Region,taxonomy
+1,Summary,Inventory Source,taxonomy
+1,Summary,KPI,taxonomy
+1,Summary,Language,taxonomy
+1,Summary,Objective,taxonomy
+1,Summary,Other,taxonomy
+1,Summary,Overlap,taxonomy
+1,Summary,Pixel Implemented,taxonomy
+1,Summary,Product,taxonomy
+1,Summary,Start Date,taxonomy
+1,Summary,Strategy,taxonomy
+1,Summary,Sub Category,taxonomy
+1,Summary,Tag Description,taxonomy
+1,Summary,Tag Location,taxonomy
+1,Summary,Targeting,taxonomy
+1,Summary,Vendor,taxonomy
+1,Summary,Vertical,taxonomy
+1,Summary,Vertical Subcategory,taxonomy
+1,Summary,Video Length,taxonomy
+1,Summary,Xaxis Products,taxonomy
+2,Paid Search,Ad Serving Method,taxonomy
+2,Paid Search,Advertiser,taxonomy
+2,Paid Search,Agency,taxonomy
+2,Paid Search,Audience,taxonomy
+2,Paid Search,Brand,taxonomy
+2,Paid Search,Buy Type,taxonomy
+2,Paid Search,Campaign Name,taxonomy
+2,Paid Search,Category,taxonomy
+2,Paid Search,Channel,taxonomy
+2,Paid Search,Conversion Type,taxonomy
+2,Paid Search,Cost Model,taxonomy
+2,Paid Search,Country,taxonomy
+2,Paid Search,Creative Concept,taxonomy
+2,Paid Search,Creative Size Name,taxonomy
+2,Paid Search,Creative Type,taxonomy
+2,Paid Search,Custom 1,taxonomy
+2,Paid Search,Custom 2,taxonomy
+2,Paid Search,Custom 3,taxonomy
+2,Paid Search,Data Source Type,taxonomy
+2,Paid Search,Device,taxonomy
+2,Paid Search,End Date,taxonomy
+2,Paid Search,Format,taxonomy
+2,Paid Search,Geo,taxonomy
+2,Paid Search,India Region,taxonomy
+2,Paid Search,India Sub Region,taxonomy
+2,Paid Search,Inventory Source,taxonomy
+2,Paid Search,KPI,taxonomy
+2,Paid Search,Language,taxonomy
+2,Paid Search,Objective,taxonomy
+2,Paid Search,Other,taxonomy
+2,Paid Search,Overlap,taxonomy
+2,Paid Search,Pixel Implemented,taxonomy
+2,Paid Search,Product,taxonomy
+2,Paid Search,Start Date,taxonomy
+2,Paid Search,Strategy,taxonomy
+2,Paid Search,Sub Category,taxonomy
+2,Paid Search,Tag Description,taxonomy
+2,Paid Search,Tag Location,taxonomy
+2,Paid Search,Targeting,taxonomy
+2,Paid Search,Vendor,taxonomy
+2,Paid Search,Vertical,taxonomy
+2,Paid Search,Vertical Subcategory,taxonomy
+2,Paid Search,Video Length,taxonomy
+2,Paid Search,Xaxis Products,taxonomy
+3,Paid Social,Ad Serving Method,taxonomy
+3,Paid Social,Advertiser,taxonomy
+3,Paid Social,Agency,taxonomy
+3,Paid Social,Audience,taxonomy
+3,Paid Social,Brand,taxonomy
+3,Paid Social,Buy Type,taxonomy
+3,Paid Social,Campaign Name,taxonomy
+3,Paid Social,Category,taxonomy
+3,Paid Social,Channel,taxonomy
+3,Paid Social,Conversion Type,taxonomy
+3,Paid Social,Cost Model,taxonomy
+3,Paid Social,Country,taxonomy
+3,Paid Social,Creative Concept,taxonomy
+3,Paid Social,Creative Size Name,taxonomy
+3,Paid Social,Creative Type,taxonomy
+3,Paid Social,Custom 1,taxonomy
+3,Paid Social,Custom 2,taxonomy
+3,Paid Social,Custom 3,taxonomy
+3,Paid Social,Data Source Type,taxonomy
+3,Paid Social,Device,taxonomy
+3,Paid Social,End Date,taxonomy
+3,Paid Social,Format,taxonomy
+3,Paid Social,Geo,taxonomy
+3,Paid Social,India Region,taxonomy
+3,Paid Social,India Sub Region,taxonomy
+3,Paid Social,Inventory Source,taxonomy
+3,Paid Social,KPI,taxonomy
+3,Paid Social,Language,taxonomy
+3,Paid Social,Objective,taxonomy
+3,Paid Social,Other,taxonomy
+3,Paid Social,Overlap,taxonomy
+3,Paid Social,Pixel Implemented,taxonomy
+3,Paid Social,Product,taxonomy
+3,Paid Social,Start Date,taxonomy
+3,Paid Social,Strategy,taxonomy
+3,Paid Social,Sub Category,taxonomy
+3,Paid Social,Tag Description,taxonomy
+3,Paid Social,Tag Location,taxonomy
+3,Paid Social,Targeting,taxonomy
+3,Paid Social,Vendor,taxonomy
+3,Paid Social,Vertical,taxonomy
+3,Paid Social,Vertical Subcategory,taxonomy
+3,Paid Social,Video Length,taxonomy
+3,Paid Social,Xaxis Products,taxonomy
+4,YouTube,Ad Serving Method,taxonomy
+4,YouTube,Advertiser,taxonomy
+4,YouTube,Agency,taxonomy
+4,YouTube,Audience,taxonomy
+4,YouTube,Brand,taxonomy
+4,YouTube,Buy Type,taxonomy
+4,YouTube,Campaign Name,taxonomy
+4,YouTube,Category,taxonomy
+4,YouTube,Channel,taxonomy
+4,YouTube,Conversion Type,taxonomy
+4,YouTube,Cost Model,taxonomy
+4,YouTube,Country,taxonomy
+4,YouTube,Creative Concept,taxonomy
+4,YouTube,Creative Size Name,taxonomy
+4,YouTube,Creative Type,taxonomy
+4,YouTube,Custom 1,taxonomy
+4,YouTube,Custom 2,taxonomy
+4,YouTube,Custom 3,taxonomy
+4,YouTube,Data Source Type,taxonomy
+4,YouTube,Device,taxonomy
+4,YouTube,End Date,taxonomy
+4,YouTube,Format,taxonomy
+4,YouTube,Geo,taxonomy
+4,YouTube,India Region,taxonomy
+4,YouTube,India Sub Region,taxonomy
+4,YouTube,Inventory Source,taxonomy
+4,YouTube,KPI,taxonomy
+4,YouTube,Language,taxonomy
+4,YouTube,Objective,taxonomy
+4,YouTube,Other,taxonomy
+4,YouTube,Overlap,taxonomy
+4,YouTube,Pixel Implemented,taxonomy
+4,YouTube,Product,taxonomy
+4,YouTube,Start Date,taxonomy
+4,YouTube,Strategy,taxonomy
+4,YouTube,Sub Category,taxonomy
+4,YouTube,Tag Description,taxonomy
+4,YouTube,Tag Location,taxonomy
+4,YouTube,Targeting,taxonomy
+4,YouTube,Vendor,taxonomy
+4,YouTube,Vertical,taxonomy
+4,YouTube,Vertical Subcategory,taxonomy
+4,YouTube,Video Length,taxonomy
+4,YouTube,Xaxis Products,taxonomy
+5,Programmatic,Ad Serving Method,taxonomy
+5,Programmatic,Advertiser,taxonomy
+5,Programmatic,Agency,taxonomy
+5,Programmatic,Audience,taxonomy
+5,Programmatic,Brand,taxonomy
+5,Programmatic,Buy Type,taxonomy
+5,Programmatic,Campaign Name,taxonomy
+5,Programmatic,Category,taxonomy
+5,Programmatic,Channel,taxonomy
+5,Programmatic,Conversion Type,taxonomy
+5,Programmatic,Cost Model,taxonomy
+5,Programmatic,Country,taxonomy
+5,Programmatic,Creative Concept,taxonomy
+5,Programmatic,Creative Size Name,taxonomy
+5,Programmatic,Creative Type,taxonomy
+5,Programmatic,Custom 1,taxonomy
+5,Programmatic,Custom 2,taxonomy
+5,Programmatic,Custom 3,taxonomy
+5,Programmatic,Data Source Type,taxonomy
+5,Programmatic,Device,taxonomy
+5,Programmatic,End Date,taxonomy
+5,Programmatic,Format,taxonomy
+5,Programmatic,Geo,taxonomy
+5,Programmatic,India Region,taxonomy
+5,Programmatic,India Sub Region,taxonomy
+5,Programmatic,Inventory Source,taxonomy
+5,Programmatic,KPI,taxonomy
+5,Programmatic,Language,taxonomy
+5,Programmatic,Objective,taxonomy
+5,Programmatic,Other,taxonomy
+5,Programmatic,Overlap,taxonomy
+5,Programmatic,Pixel Implemented,taxonomy
+5,Programmatic,Product,taxonomy
+5,Programmatic,Start Date,taxonomy
+5,Programmatic,Strategy,taxonomy
+5,Programmatic,Sub Category,taxonomy
+5,Programmatic,Tag Description,taxonomy
+5,Programmatic,Tag Location,taxonomy
+5,Programmatic,Targeting,taxonomy
+5,Programmatic,Vendor,taxonomy
+5,Programmatic,Vertical,taxonomy
+5,Programmatic,Vertical Subcategory,taxonomy
+5,Programmatic,Video Length,taxonomy
+5,Programmatic,Xaxis Products,taxonomy
+6,Direct Buy,Ad Serving Method,taxonomy
+6,Direct Buy,Advertiser,taxonomy
+6,Direct Buy,Agency,taxonomy
+6,Direct Buy,Audience,taxonomy
+6,Direct Buy,Brand,taxonomy
+6,Direct Buy,Buy Type,taxonomy
+6,Direct Buy,Campaign Name,taxonomy
+6,Direct Buy,Category,taxonomy
+6,Direct Buy,Channel,taxonomy
+6,Direct Buy,Conversion Type,taxonomy
+6,Direct Buy,Cost Model,taxonomy
+6,Direct Buy,Country,taxonomy
+6,Direct Buy,Creative Concept,taxonomy
+6,Direct Buy,Creative Size Name,taxonomy
+6,Direct Buy,Creative Type,taxonomy
+6,Direct Buy,Custom 1,taxonomy
+6,Direct Buy,Custom 2,taxonomy
+6,Direct Buy,Custom 3,taxonomy
+6,Direct Buy,Data Source Type,taxonomy
+6,Direct Buy,Device,taxonomy
+6,Direct Buy,End Date,taxonomy
+6,Direct Buy,Format,taxonomy
+6,Direct Buy,Geo,taxonomy
+6,Direct Buy,India Region,taxonomy
+6,Direct Buy,India Sub Region,taxonomy
+6,Direct Buy,Inventory Source,taxonomy
+6,Direct Buy,KPI,taxonomy
+6,Direct Buy,Language,taxonomy
+6,Direct Buy,Objective,taxonomy
+6,Direct Buy,Other,taxonomy
+6,Direct Buy,Overlap,taxonomy
+6,Direct Buy,Pixel Implemented,taxonomy
+6,Direct Buy,Product,taxonomy
+6,Direct Buy,Start Date,taxonomy
+6,Direct Buy,Strategy,taxonomy
+6,Direct Buy,Sub Category,taxonomy
+6,Direct Buy,Tag Description,taxonomy
+6,Direct Buy,Tag Location,taxonomy
+6,Direct Buy,Targeting,taxonomy
+6,Direct Buy,Vendor,taxonomy
+6,Direct Buy,Vertical,taxonomy
+6,Direct Buy,Vertical Subcategory,taxonomy
+6,Direct Buy,Video Length,taxonomy
+6,Direct Buy,Xaxis Products,taxonomy
+7,Adserver,Ad Serving Method,taxonomy
+7,Adserver,Advertiser,taxonomy
+7,Adserver,Agency,taxonomy
+7,Adserver,Audience,taxonomy
+7,Adserver,Brand,taxonomy
+7,Adserver,Buy Type,taxonomy
+7,Adserver,Campaign Name,taxonomy
+7,Adserver,Category,taxonomy
+7,Adserver,Channel,taxonomy
+7,Adserver,Conversion Type,taxonomy
+7,Adserver,Cost Model,taxonomy
+7,Adserver,Country,taxonomy
+7,Adserver,Creative Concept,taxonomy
+7,Adserver,Creative Size Name,taxonomy
+7,Adserver,Creative Type,taxonomy
+7,Adserver,Custom 1,taxonomy
+7,Adserver,Custom 2,taxonomy
+7,Adserver,Custom 3,taxonomy
+7,Adserver,Data Source Type,taxonomy
+7,Adserver,Device,taxonomy
+7,Adserver,End Date,taxonomy
+7,Adserver,Format,taxonomy
+7,Adserver,Geo,taxonomy
+7,Adserver,India Region,taxonomy
+7,Adserver,India Sub Region,taxonomy
+7,Adserver,Inventory Source,taxonomy
+7,Adserver,KPI,taxonomy
+7,Adserver,Language,taxonomy
+7,Adserver,Objective,taxonomy
+7,Adserver,Other,taxonomy
+7,Adserver,Overlap,taxonomy
+7,Adserver,Pixel Implemented,taxonomy
+7,Adserver,Product,taxonomy
+7,Adserver,Start Date,taxonomy
+7,Adserver,Strategy,taxonomy
+7,Adserver,Sub Category,taxonomy
+7,Adserver,Tag Description,taxonomy
+7,Adserver,Tag Location,taxonomy
+7,Adserver,Targeting,taxonomy
+7,Adserver,Vendor,taxonomy
+7,Adserver,Vertical,taxonomy
+7,Adserver,Vertical Subcategory,taxonomy
+7,Adserver,Video Length,taxonomy
+7,Adserver,Xaxis Products,taxonomy

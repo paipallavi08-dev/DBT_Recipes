@@ -1,0 +1,27 @@
+---
+version: 2
+models:
+  - name: dim_adglow__campaign
+    description: 'Dimension table for Adglow campaigns'
+    columns:
+      - name: campaign_id
+        description: "{{ doc('adglow_campaign_id') }}"
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: campaign_name
+        description: "Name of the campaign"
+      - name: campaign_status
+        description: "Current status of the campaign"
+      - name: campaign_start_date
+        description: "Campaign start date"
+      - name: campaign_end_date
+        description: "Campaign end date"
+      - name: advertiser_id
+        description: "ID of the advertiser"
+      - name: insertion_timestamp
+        description: "{{ doc('adglow_insertion_timestamp') }}"

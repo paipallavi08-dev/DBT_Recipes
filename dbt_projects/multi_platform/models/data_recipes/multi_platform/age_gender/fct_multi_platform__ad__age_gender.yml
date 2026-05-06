@@ -1,0 +1,260 @@
+---
+version: 2
+models:
+  - name: fct_multi_platform__ad__age_gender
+    description: 'Multi-platform fact table for ad-level age and gender demographics. Combines data from Meta Ads, TikTok, and Twitter.'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier based on the combination of;
+          platform_id, event_date, advertiser_id, campaign_id, media_buy_id, creative_id,
+          platform_attributes_id and currency_local.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: platform_id
+        description: "{{ doc('multi_platform_platform_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__platform')
+              field: platform_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('multi_platform_event_date') }}"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: entity_hierarchy_id
+        description: "{{ doc('multi_platform_entity_hierarchy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__entity_hierarchy')
+              field: entity_hierarchy_id
+              config:
+                enabled: true
+                severity: warn
+      - name: advertiser_id
+        description: "{{ doc('multi_platform_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: campaign_id
+        description: "{{ doc('multi_platform_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: media_buy_id
+        description: "{{ doc('multi_platform_media_buy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: creative_id
+        description: "{{ doc('multi_platform_creative_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__creative')
+              field: creative_id
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: platform_attributes_id
+        description: "{{ doc('multi_platform_platform_attributes_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__platform_attributes')
+              field: platform_attributes_id
+              config:
+                severity: warn
+          - distinct_ids_not_null_columns:
+              name: age_gender_not_null
+              parent_model: ref('dim_multi_platform__platform_attributes')
+              first_not_null_col: age
+              second_not_null_col: gender
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: currency_local
+        description: "{{ doc('multi_platform_currency_local') }}"
+      - name: currency_base
+        description: "{{ doc('multi_platform_currency_base') }}"
+      - name: impressions
+        description: "{{ doc('multi_platform_impressions') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: clicks
+        description: "{{ doc('multi_platform_clicks') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: "<= impressions"
+              config:
+                severity: warn
+      - name: link_clicks
+        description: "{{ doc('multi_platform_link_clicks') }}"
+      - name: estimated_ad_recall_rate
+        description: "{{ doc('multi_platform_estimated_ad_recall_rate') }}"
+      - name: estimated_ad_recallers
+        description: "{{ doc('multi_platform_estimated_ad_recallers') }}"
+      - name: engagements
+        description: "{{ doc('multi_platform_engagements') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: page_engagements
+        description: "{{ doc('multi_platform_page_engagements') }}"
+      - name: store_visits
+        description: "{{ doc('multi_platform_store_visits') }}"
+      - name: landing_page_views
+        description: "{{ doc('multi_platform_landing_page_views') }}"
+      - name: leads
+        description: "{{ doc('multi_platform_leads') }}"
+      - name: costs_local
+        description: "{{ doc('multi_platform_costs_local') }}"
+      - name: costs_base
+        description: "{{ doc('multi_platform_costs_base') }}"
+      - name: video_completions_25_perc
+        description: "{{ doc('multi_platform_video_completions_25_perc') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: "<= impressions"
+              config:
+                severity: warn
+      - name: video_completions_50_perc
+        description: "{{ doc('multi_platform_video_completions_50_perc') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: "<= video_completions_25_perc"
+              config:
+                severity: warn
+      - name: video_completions_75_perc
+        description: "{{ doc('multi_platform_video_completions_75_perc') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: "<= video_completions_50_perc"
+              config:
+                severity: warn
+      - name: video_completions
+        description: "{{ doc('multi_platform_video_completions') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: "<= video_completions_75_perc"
+              config:
+                severity: warn
+      - name: video_thruplay
+        description: "{{ doc('multi_platform_video_thruplay') }}"
+      - name: average_video_duration
+        description: "{{ doc('multi_platform_average_video_duration') }}"
+      - name: video_views
+        description: "{{ doc('multi_platform_video_views') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: video_views_15_seconds
+        description: "{{ doc('multi_platform_video_views_15_seconds') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: "<= video_views"
+              config:
+                severity: warn
+      - name: video_views_30_seconds
+        description: "{{ doc('multi_platform_video_views_30_seconds') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: "<= video_views"
+              config:
+                severity: warn
+      - name: video_starts
+        description: "{{ doc('multi_platform_video_starts') }}"
+      - name: app_installs_1_day_click
+        description: "{{ doc('multi_platform_app_installs_1_day_click') }}"
+      - name: app_installs_7_day_click
+        description: "{{ doc('multi_platform_app_installs_7_day_click') }}"
+      - name: app_installs_28_day_click
+        description: "{{ doc('multi_platform_app_installs_28_day_click') }}"
+      - name: app_installs
+        description: "{{ doc('multi_platform_app_installs') }}"
+      - name: mobile_purchase
+        description: "{{ doc('multi_platform_mobile_purchase') }}"
+      - name: social_app_installs
+        description: "{{ doc('multi_platform_social_app_installs') }}"
+      - name: social_post_comments
+        description: "{{ doc('multi_platform_social_post_comments') }}"
+      - name: social_post_reactions
+        description: "{{ doc('multi_platform_social_post_reactions') }}"
+      - name: social_post_shares
+        description: "{{ doc('multi_platform_social_post_shares') }}"
+      - name: social_event_responses
+        description: "{{ doc('multi_platform_social_event_responses') }}"
+      - name: social_page_likes
+        description: "{{ doc('multi_platform_social_page_likes') }}"
+      - name: conversions
+        description: "{{ doc('multi_platform_conversions') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: revenue_local
+        description: "{{ doc('multi_platform_revenue_local') }}"
+      - name: revenue_base
+        description: "{{ doc('multi_platform_revenue_base') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('multi_platform_insertion_timestamp') }}"

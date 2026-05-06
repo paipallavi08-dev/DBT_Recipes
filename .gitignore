@@ -1,0 +1,17 @@
+target/
+dbt_modules/
+logs/
+
+.idea
+.user.yml
+.env
+.DS_Store
+.vscode
+*.env
+**/package-lock.yml
+
+# Ignore the DOP source code, this is pulled in dynamically from the DOP source repository
+embedded_dop/source
+
+# Do Not source control manifest.json file as using it in root to test slim runs may be necessary locally, though mustn't be source controlled
+manifest.json

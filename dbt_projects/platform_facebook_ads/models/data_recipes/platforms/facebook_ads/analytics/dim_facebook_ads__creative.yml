@@ -1,0 +1,34 @@
+---
+version: 2
+models:
+  - name: dim_facebook_ads__creative
+    description: ''
+    columns:
+      - name: creative_id
+        description: "{{ doc('facebook_ads_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('facebook_ads_creative_name') }}"
+      - name: creative_name_harmonised
+        description: "{{ doc('facebook_ads_creative_name_harmonised') }}"
+      - name: creative_asset_id
+        description: "{{ doc('facebook_ads_creative_asset_id') }}"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: creative_status
+        description: "{{ doc('facebook_ads_creative_status') }}"
+      - name: creative_type
+        description: "{{ doc('facebook_ads_creative_type') }}"
+      - name: creative_image_url
+        description: "{{ doc('facebook_ads_creative_image_url') }}"
+      - name: creative_click_url
+        description: "{{ doc('facebook_ads_creative_click_url') }}"
+      - name: creative_url_tags
+        description: "{{ doc('facebook_ads_creative_url_tags') }}"
+      - name: creative_title_name
+        description: "{{ doc('facebook_ads_creative_title_name') }}"
+      - name: creative_library_name
+        description: "{{ doc('facebook_ads_creative_library_name') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('facebook_ads_insertion_timestamp') }}"

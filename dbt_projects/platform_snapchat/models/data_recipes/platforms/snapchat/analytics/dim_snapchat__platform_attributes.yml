@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_snapchat__platform_attributes
+    description: 'Dimension table for platform attributes'
+    columns:
+      - name: platform_attributes_id
+        description: "{{ doc('snapchat_platform_attributes_id') }}"
+      - name: age
+        description: "{{ doc('snapchat_age') }}"
+      - name: gender
+        description: "{{ doc('snapchat_gender') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('snapchat_insertion_timestamp') }}"

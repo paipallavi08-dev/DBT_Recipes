@@ -1,0 +1,190 @@
+---
+version: 2
+sources:
+  - name: raw_adform
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_adform', false) }}"
+    tables:
+      - name: raw_adform_banner-and-page-dimensions_*
+      - name: raw_adform_banner-and-page-dimensions_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: page
+            data_type: string
+          - name: tagid
+            data_type: string
+          - name: bannerformat
+            data_type: string
+          - name: pageid
+            data_type: string
+          - name: banner
+            data_type: string
+          - name: bannersize
+            data_type: string
+          - name: bannertype
+            data_type: string
+          - name: bannerid
+            data_type: string
+          - name: impressions
+            data_type: string
+      - name: raw_adform_client-and-campaign-dimensions_*
+      - name: raw_adform_client-and-campaign-dimensions_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: campaignenddate
+            data_type: string
+          - name: campaigntype
+            data_type: string
+          - name: client
+            data_type: string
+          - name: campaignstartdate
+            data_type: string
+          - name: campaignid
+            data_type: string
+          - name: clientid
+            data_type: string
+          - name: campaigncurrency
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: campaignbudget
+            data_type: string
+
+      - name: raw_adform_conversion-tags_*
+      - name: raw_adform_conversion-tags_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: bannerid
+            data_type: string
+          - name: campaignid
+            data_type: string
+          - name: media
+            data_type: string
+          - name: mediaid
+            data_type: string
+          - name: pageid
+            data_type: string
+          - name: lineitemid
+            data_type: string
+          - name: clientid
+            data_type: string
+          - name: conversionsall
+            data_type: string
+          - name: conversionsall__adinteraction_postclick_
+            data_type: string
+          - name: conversions__adinteraction_postimpression_
+            data_type: string
+          - name: conversionsall__adinteraction_postimpression_
+            data_type: string
+          - name: conversions__adinteraction_postclick_
+            data_type: string
+          - name: conversions
+            data_type: string
+          - name: sales__adinteraction_postclick_
+            data_type: string
+          - name: sales__adinteraction_postimpression_
+            data_type: string
+
+      - name: raw_adform_order-and-line-item-dimensions_*
+      - name: raw_adform_order-and-line-item-dimensions_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: order
+            data_type: string
+          - name: lineitemenddate
+            data_type: string
+          - name: orderid
+            data_type: string
+          - name: lineitem
+            data_type: string
+          - name: lineitemid
+            data_type: string
+          - name: lineitemstartdate
+            data_type: string
+          - name: impressions
+            data_type: string
+
+      - name: raw_adform_standard-performance-report_*
+      - name: raw_adform_standard-performance-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: media
+            data_type: string
+          - name: mediaid
+            data_type: string
+          - name: bannerid
+            data_type: string
+          - name: campaignid
+            data_type: string
+          - name: tagid
+            data_type: string
+          - name: date
+            data_type: date
+          - name: clientid
+            data_type: string
+          - name: lineitemid
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: conversions
+            data_type: string
+          - name: cost
+            data_type: string
+          - name: mouseovers
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: deliveredimpressions
+            data_type: string
+          - name: engagements
+            data_type: string
+
+      - name: raw_adform_video-and-viewability_*
+      - name: raw_adform_video-and-viewability_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: lineitemid
+            data_type: string
+          - name: mediaid
+            data_type: string
+          - name: clientid
+            data_type: string
+          - name: date
+            data_type: date
+          - name: bannerid
+            data_type: string
+          - name: media
+            data_type: string
+          - name: tagid
+            data_type: string
+          - name: campaignid
+            data_type: string
+          - name: videoeventsplaytimepercent__videoeventtype_25percent_
+            data_type: string
+          - name: videoeventsplaytimepercent__videoeventtype_50percent_
+            data_type: string
+          - name: videoeventsplaytimepercent__videoeventtype_75percent_
+            data_type: string
+          - name: videocompletecount
+            data_type: string
+          - name: videoplaystartcount
+            data_type: string
+          - name: viewimpressionsiab
+            data_type: string

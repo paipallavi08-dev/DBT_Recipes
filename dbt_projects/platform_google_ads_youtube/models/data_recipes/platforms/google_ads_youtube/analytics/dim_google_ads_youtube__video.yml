@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_google_ads_youtube__video
+    description: "Each record in this table represents dimensions for videos."
+    columns:
+      - name: video_id
+        description: '{{ doc("google_ads_youtube_video_id") }}'
+      - name: video_title
+        description: '{{ doc("google_ads_youtube_video_title") }}'
+      - name: video_channel_id
+        description: '{{ doc("google_ads_youtube_video_channel_id") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("google_ads_youtube_insertion_timestamp") }}'

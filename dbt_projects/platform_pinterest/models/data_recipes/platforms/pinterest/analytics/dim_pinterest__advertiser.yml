@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_pinterest__advertiser
+    description: ''
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('pinterest_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('pinterest_advertiser_name') }}"
+      - name: advertiser_name_harmonised
+        description: "{{ doc('pinterest_advertiser_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('pinterest_insertion_timestamp') }}"

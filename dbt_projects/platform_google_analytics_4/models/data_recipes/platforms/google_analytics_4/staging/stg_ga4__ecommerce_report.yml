@@ -1,0 +1,49 @@
+---
+version: 2
+models:
+  - name: stg_ga4__ecommerce_report
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier.
+          This key is generated based on the combination of;
+          event_date, property_id, campaign_name, source, medium, site_external_id, page_path, product_key, product_name and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('ga4_event_date') }}"
+      - name: property_id
+        description: "{{ doc('ga4_property_id') }}"
+      - name: campaign_name
+        description: "{{ doc('ga4_campaign_name') }}"
+      - name: source
+        description: "{{ doc('ga4_source') }}"
+      - name: medium
+        description: "{{ doc('ga4_medium') }}"
+      - name: site_external_id
+        description: "{{ doc('ga4_site_external_id') }}"
+      - name: site_name
+        description: "{{ doc('ga4_site_name') }}"
+      - name: page_path
+        description: "{{ doc('ga4_page_path') }}"
+      - name: page_path_level_1
+        description: "{{ doc('ga4_page_path_level_1') }}"
+      - name: page_path_level_2
+        description: "{{ doc('ga4_page_path_level_2') }}"
+      - name: page_path_level_3
+        description: "{{ doc('ga4_page_path_level_3') }}"
+      - name: product_key
+        description: "{{ doc('ga4_product_key') }}"
+      - name: product_name
+        description: "{{ doc('ga4_product_name') }}"
+      - name: product_revenue
+        description: "{{ doc('ga4_product_revenue') }}"
+      - name: first_time_transactions
+        description: "{{ doc('ga4_first_time_transactions') }}"
+      - name: table_suffix
+        description: "{{ doc('ga4_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('ga4_insertion_timestamp') }}"

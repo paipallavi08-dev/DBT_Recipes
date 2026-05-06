@@ -1,0 +1,24 @@
+---
+version: 2
+models:
+  - name: dim_google_sa360__creative
+    description: 'Each record in this table represents dimensions for creatives.'
+    columns:
+      - name: site_id
+        description: "{{ doc('google_sa360_site_id') }}"
+      - name: creative_id
+        description: "{{ doc('google_sa360_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('google_sa360_creative_name') }}"
+      - name: creative_name_harmonised
+        description: "{{ doc('google_sa360_creative_name_harmonised') }}"
+      - name: creative_type
+        description: "{{ doc('google_sa360_creative_type') }}"
+      - name: creative_status
+        description: "{{ doc('google_sa360_creative_status') }}"
+      - name: creative_label
+        description: "{{ doc('google_sa360_creative_label') }}"
+      - name: creative_headline
+        description: "{{ doc('google_sa360_creative_headline') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_sa360_insertion_timestamp') }}"

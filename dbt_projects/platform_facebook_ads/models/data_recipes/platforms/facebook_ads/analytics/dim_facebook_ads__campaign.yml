@@ -1,0 +1,32 @@
+---
+version: 2
+models:
+  - name: dim_facebook_ads__campaign
+    description: ''
+    columns:
+      - name: campaign_id
+        description: "{{ doc('facebook_ads_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('facebook_ads_campaign_name') }}"
+      - name: campaign_name_harmonised
+        description: "{{ doc('facebook_ads_campaign_name_harmonised') }}"
+      - name: campaign_status
+        description: "{{ doc('facebook_ads_campaign_status') }}"
+      - name: campaign_start_date
+        description: "{{ doc('facebook_ads_campaign_start_date') }}"
+      - name: campaign_end_date
+        description: "{{ doc('facebook_ads_campaign_end_date') }}"
+      - name: campaign_category
+        description: "{{ doc('facebook_ads_campaign_category') }}"
+      - name: campaign_buying_type
+        description: "{{ doc('facebook_ads_campaign_buying_type') }}"
+      - name: campaign_label
+        description: "{{ doc('facebook_ads_campaign_label') }}"
+      - name: campaign_budget
+        description: "{{ doc('facebook_ads_campaign_budget') }}"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: insertion_timestamp
+        description: "{{ doc('facebook_ads_insertion_timestamp') }}"

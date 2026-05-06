@@ -1,0 +1,56 @@
+---
+version: 2
+models:
+  - name: fct_ias_facebook_ads__ad__verification
+    description: "IAS data joined to Facebook Ads data"
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier based on the combination of:
+          event_date, advertiser_id, campaign_id, media_buy_id and creative_id.
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('multi_platform_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('multi_platform_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+      - name: campaign_id
+        description: "{{ doc('multi_platform_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+      - name: media_buy_id
+        description: "{{ doc('multi_platform_media_buy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+      - name: creative_id
+        description: "{{ doc('multi_platform_creative_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__creative')
+              field: creative_id
+              config:
+                severity: warn
+      - name: impressions
+        description: "{{ doc('multi_platform_impressions') }}"
+      - name: tracked_ads
+        description: "{{ doc('multi_platform_tracked_ads') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('multi_platform_insertion_timestamp') }}"

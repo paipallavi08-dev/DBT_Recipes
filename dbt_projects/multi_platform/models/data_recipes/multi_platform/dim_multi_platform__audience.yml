@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_multi_platform__audience
+    description: ''
+    columns:
+      - name: audience_id
+        description: "{{ doc('multi_platform_audience_id') }}"
+      - name: audience_name
+        description: "{{ doc('multi_platform_audience_name') }}"
+      - name: audience_type
+        description: "{{ doc('multi_platform_audience_type') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('multi_platform_insertion_timestamp') }}"

@@ -1,0 +1,44 @@
+---
+version: 2
+models:
+  - name: dwh_amazon_dsp__ad_conversion
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, creative_id and conversion_name.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('amazon_dsp_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('amazon_dsp_advertiser_id') }}"
+      - name: campaign_id
+        description: "{{ doc('amazon_dsp_campaign_id') }}"
+      - name: media_buy_id
+        description: "{{ doc('amazon_dsp_media_buy_id') }}"
+      - name: creative_id
+        description: "{{ doc('amazon_dsp_creative_id') }}"
+      - name: conversion_id
+        description: >
+          A unique identifier for conversions, generated using a hash of the conversion_name.
+          Defaults to a hashed empty string if the conversion_name is missing.
+      - name: conversion_name
+        description: "{{ doc('amazon_dsp_conversion_name') }}"
+      - name: conversion_category
+        description: "{{ doc('amazon_dsp_conversion_category') }}"
+      - name: conversions
+        description: "{{ doc('amazon_dsp_conversions') }}"
+      - name: post_click_conversions
+        description: "{{ doc('amazon_dsp_post_click_conversions') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('amazon_dsp_post_impression_conversions') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('amazon_dsp_insertion_timestamp') }}"

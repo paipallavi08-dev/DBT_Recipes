@@ -1,0 +1,32 @@
+---
+version: 2
+models:
+  - name: fct_facebook_ads__campaign__reach_lifetime
+    description: ''
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('facebook_ads_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_facebook_ads__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+                enabled: true
+      - name: campaign_id
+        description: "{{ doc('facebook_ads_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_facebook_ads__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+                enabled: true
+      - name: reach
+        description: "{{ doc('facebook_ads_reach') }}"
+      - name: frequency
+        description: "{{ doc('facebook_ads_frequency') }}"
+      - name: impressions
+        description: "{{ doc('facebook_ads_impressions') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('facebook_ads_insertion_timestamp') }}"

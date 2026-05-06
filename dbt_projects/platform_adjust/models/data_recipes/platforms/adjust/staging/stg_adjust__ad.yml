@@ -1,0 +1,82 @@
+---
+version: 2
+models:
+  - name: stg_adjust__ad
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: ''
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('adjust_event_date') }}"
+      - name: campaign_id
+        description: "{{ doc('adjust_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('adjust_campaign_name') }}"
+      - name: campaign_id_network
+        description: "{{ doc('adjust_campaign_id_network') }}"
+      - name: campaign_name_network
+        description: "{{ doc('adjust_campaign_name_network') }}"
+      - name: media_buy_id
+        description: "{{ doc('adjust_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('adjust_media_buy_name') }}"
+      - name: creative_id
+        description: "{{ doc('adjust_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('adjust_creative_name') }}"
+      - name: country
+        description: "{{ doc('adjust_country') }}"
+      - name: network
+        description: "{{ doc('adjust_network') }}"
+      - name: os_name
+        description: "{{ doc('adjust_os_name') }}"
+      - name: region
+        description: "{{ doc('adjust_region') }}"
+      - name: tracker_token
+        description: "{{ doc('adjust_tracker_token') }}"
+      - name: app_token
+        description: "{{ doc('adjust_app_token') }}"
+      - name: app
+        description: "{{ doc('adjust_app') }}"
+      - name: currency
+        description: "{{ doc('adjust_currency') }}"
+      - name: costs
+        description: "{{ doc('adjust_costs') }}"
+      - name: revenue
+        description: "{{ doc('adjust_revenue') }}"
+      - name: all_revenue
+        description: "{{ doc('adjust_all_revenue') }}"
+      - name: cohort_revenue
+        description: "{{ doc('adjust_cohort_revenue') }}"
+      - name: revenue_events
+        description: "{{ doc('adjust_revenue_events') }}"
+      - name: clicks
+        description: "{{ doc('adjust_clicks') }}"
+      - name: impressions
+        description: "{{ doc('adjust_impressions') }}"
+      - name: app_installs
+        description: "{{ doc('adjust_app_installs') }}"
+      - name: app_sessions
+        description: "{{ doc('adjust_app_sessions') }}"
+      - name: app_uninstalls
+        description: "{{ doc('adjust_app_uninstalls') }}"
+      - name: app_reinstalls
+        description: "{{ doc('adjust_app_reinstalls') }}"
+      - name: app_first_uninstalls
+        description: "{{ doc('adjust_app_first_uninstalls') }}"
+      - name: app_first_reinstalls
+        description: "{{ doc('adjust_app_first_reinstalls') }}"
+      - name: reattributions
+        description: "{{ doc('adjust_reattributions') }}"
+      - name: limit_ad_tracking_installs
+        description: "{{ doc('adjust_limit_ad_tracking_installs') }}"
+      - name: limit_ad_tracking_reattributions
+        description: "{{ doc('adjust_limit_ad_tracking_reattributions') }}"
+      - name: table_suffix
+        description: "{{ doc('adjust_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('adjust_insertion_timestamp') }}"

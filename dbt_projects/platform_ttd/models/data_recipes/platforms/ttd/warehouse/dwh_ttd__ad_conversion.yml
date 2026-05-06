@@ -1,0 +1,39 @@
+---
+version: 2
+models:
+  - name: dwh_ttd__ad_conversion
+    description: 'Warehouse layer for The Tradedesk Conversions'
+    columns:
+      - name: unique_identifier_key
+        description: '{{ doc("ttd_unique_identifier_key") }}'
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: advertiser_id
+        description: '{{ doc("ttd_advertiser_id") }}'
+      - name: campaign_id
+        description: '{{ doc("ttd_campaign_id") }}'
+      - name: conversion_id
+        description: '{{ doc("ttd_conversion_id") }}'
+      - name: conversion_name
+        description: '{{ doc("ttd_conversion_name") }}'
+      - name: creative_id
+        description: '{{ doc("ttd_creative_id") }}'
+      - name: media_buy_id
+        description: '{{ doc("ttd_media_buy_id") }}'
+      - name: currency
+        description: '{{ doc("ttd_currency") }}'
+      - name: event_date
+        description: '{{ doc("ttd_event_date") }}'
+      - name: post_click_conversions
+        description: '{{ doc("ttd_post_click_conversions") }}'
+      - name: post_impression_conversions
+        description: '{{ doc("ttd_post_impression_conversions") }}'
+      - name: conversions
+        description: '{{ doc("ttd_conversions") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("ttd_insertion_timestamp") }}'

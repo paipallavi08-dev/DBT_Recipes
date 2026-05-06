@@ -1,0 +1,105 @@
+---
+version: 2
+models:
+  - name: stg_xandr__ad_conversion__network
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+              A unique identifier assigned to each campaign-ad interaction.
+              This key is generated based on the combination of;
+              event_date, advertiser_id, advertiser_name, campaign_id, insertion_order_id,
+              line_item_id, media_type, creative_id, creative_size, conversion_id, site_id, brand_id, currency,
+              country_code and table_suffix.
+      - name: event_date
+        description: "{{ doc('xandr_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('xandr_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('xandr_advertiser_name') }}"
+      - name: advertiser_integration_code
+        description: "{{ doc('xandr_advertiser_integration_code') }}"
+      - name: campaign_id
+        description: "{{ doc('xandr_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('xandr_campaign_name') }}"
+      - name: insertion_order_id
+        description: "{{ doc('xandr_insertion_order_id') }}"
+      - name: insertion_order_name
+        description: "{{ doc('xandr_insertion_order_name') }}"
+      - name: line_item_id
+        description: "{{ doc('xandr_line_item_id') }}"
+      - name: line_item_name
+        description: "{{ doc('xandr_line_item_name') }}"
+      - name: media_type
+        description: "{{ doc('xandr_media_type') }}"
+      - name: line_item_type
+        description: "{{ doc('xandr_line_item_type') }}"
+      - name: line_item_status
+        description: "{{ doc('xandr_line_item_status') }}"
+      - name: creative_id
+        description: "{{ doc('xandr_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('xandr_creative_name') }}"
+      - name: creative_size
+        description: "{{ doc('xandr_creative_size') }}"
+      - name: conversion_id
+        description: "{{ doc('xandr_conversion_id') }}"
+      - name: conversion_name
+        description: "{{ doc('xandr_conversion_name') }}"
+      - name: site_id
+        description: "{{ doc('xandr_site_id') }}"
+      - name: site_name
+        description: "{{ doc('xandr_site_name') }}"
+      - name: brand_id
+        description: "{{ doc('xandr_brand_id') }}"
+      - name: brand_name
+        description: "{{ doc('xandr_brand_name') }}"
+      - name: currency
+        description: "{{ doc('xandr_currency') }}"
+      - name: revenue_buying_currency
+        description: "{{ doc('xandr_revenue_buying_currency') }}"
+      - name: country_code
+        description: "{{ doc('xandr_country_code') }}"
+      - name: country_name
+        description: "{{ doc('xandr_country_name') }}"
+      - name: data_costs_buying_currency
+        description: "{{ doc('xandr_data_costs_buying_currency') }}"
+      - name: booked_revenue_ecpm
+        description: "{{ doc('xandr_booked_revenue_ecpm') }}"
+      - name: clicks
+        description: "{{ doc('xandr_clicks') }}"
+      - name: impressions
+        description: "{{ doc('xandr_impressions') }}"
+      - name: view_measured_impressions
+        description: "{{ doc('xandr_view_measured_impressions') }}"
+      - name: viewable_impressions
+        description: "{{ doc('xandr_viewable_impressions') }}"
+      - name: post_click_conversions
+        description: "{{ doc('xandr_post_click_conversions') }}"
+      - name: post_click_revenue
+        description: "{{ doc('xandr_post_click_revenue') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('xandr_post_impression_conversions') }}"
+      - name: post_impression_revenue
+        description: "{{ doc('xandr_post_impression_revenue') }}"
+      - name: conversions
+        description: "{{ doc('xandr_conversions') }}"
+      - name: video_completions
+        description: "{{ doc('xandr_video_completions') }}"
+      - name: video_completions_25_perc
+        description: "{{ doc('xandr_video_completions_25_perc') }}"
+      - name: video_completions_50_perc
+        description: "{{ doc('xandr_video_completions_50_perc') }}"
+      - name: video_completions_75_perc
+        description: "{{ doc('xandr_video_completions_75_perc') }}"
+      - name: video_plays
+        description: "{{ doc('xandr_video_plays') }}"
+      - name: table_suffix
+        description: "{{ doc('xandr_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('xandr_insertion_timestamp') }}"
+      - name: line_item_imp_type
+        description: "{{ doc('xandr_line_item_imp_type') }}"
+      - name: line_item_bid_type
+        description: "{{ doc('xandr_line_item_bid_type') }}"

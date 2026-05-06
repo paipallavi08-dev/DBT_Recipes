@@ -1,0 +1,186 @@
+---
+version: 2
+models:
+  - name: stg_snapchat__ad
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, creative_id & currency.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("snapchat_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("snapchat_advertiser_id") }}'
+      - name: campaign_id
+        description: '{{ doc("snapchat_campaign_id") }}'
+      - name: media_buy_id
+        description: '{{ doc("snapchat_media_buy_id") }}'
+      - name: creative_id
+        description: '{{ doc("snapchat_creative_id") }}'
+      - name: currency
+        description: '{{ doc("snapchat_currency") }}'
+      - name: conversion_ad_view
+        description: '{{ doc("snapchat_conversion_ad_view") }}'
+      - name: conversion_ad_view_view
+        description: '{{ doc("snapchat_conversion_ad_view_view") }}'
+      - name: conversion_ad_view_swipe_up
+        description: '{{ doc("snapchat_conversion_ad_view_swipe_up") }}'
+      - name: conversion_add_billing
+        description: '{{ doc("snapchat_conversion_add_billing") }}'
+      - name: conversion_add_billing_view
+        description: '{{ doc("snapchat_conversion_add_billing_view") }}'
+      - name: conversion_add_billing_swipe_up
+        description: '{{ doc("snapchat_conversion_add_billing_swipe_up") }}'
+      - name: conversion_add_cart
+        description: '{{ doc("snapchat_conversion_add_cart") }}'
+      - name: conversion_add_cart_view
+        description: '{{ doc("snapchat_conversion_add_cart_view") }}'
+      - name: conversion_add_cart_swipe_up
+        description: '{{ doc("snapchat_conversion_add_cart_swipe_up") }}'
+      - name: conversion_add_to_wishlist
+        description: '{{ doc("snapchat_conversion_add_to_wishlist") }}'
+      - name: conversion_add_to_wishlist_view
+        description: '{{ doc("snapchat_conversion_add_to_wishlist_view") }}'
+      - name: conversion_add_to_wishlist_swipe_up
+        description: '{{ doc("snapchat_conversion_add_to_wishlist_swipe_up") }}'
+      - name: conversion_page_views
+        description: '{{ doc("snapchat_conversion_page_views") }}'
+      - name: conversion_page_views_view
+        description: '{{ doc("snapchat_conversion_page_views_view") }}'
+      - name: conversion_page_views_swipe_up
+        description: '{{ doc("snapchat_conversion_page_views_swipe_up") }}'
+      - name: conversion_purchases_value
+        description: '{{ doc("snapchat_conversion_purchases_value") }}'
+      - name: conversion_purchases_value_view
+        description: '{{ doc("snapchat_conversion_purchases_value_view") }}'
+      - name: conversion_purchases_value_swipe_up
+        description: '{{ doc("snapchat_conversion_purchases_value_swipe_up") }}'
+      - name: conversion_purchases
+        description: '{{ doc("snapchat_conversion_purchases") }}'
+      - name: conversion_purchases_view
+        description: '{{ doc("snapchat_conversion_purchases_view") }}'
+      - name: conversion_purchases_swipe_up
+        description: '{{ doc("snapchat_conversion_purchases_swipe_up") }}'
+      - name: conversion_save
+        description: '{{ doc("snapchat_conversion_save") }}'
+      - name: conversion_save_view
+        description: '{{ doc("snapchat_conversion_save_view") }}'
+      - name: conversion_save_swipe_up
+        description: '{{ doc("snapchat_conversion_save_swipe_up") }}'
+      - name: conversion_searches
+        description: '{{ doc("snapchat_conversion_searches") }}'
+      - name: conversion_searches_view
+        description: '{{ doc("snapchat_conversion_searches_view") }}'
+      - name: conversion_searches_swipe_up
+        description: '{{ doc("snapchat_conversion_searches_swipe_up") }}'
+      - name: conversion_share
+        description: '{{ doc("snapchat_conversion_share") }}'
+      - name: conversion_share_view
+        description: '{{ doc("snapchat_conversion_share_view") }}'
+      - name: conversion_share_swipe_up
+        description: '{{ doc("snapchat_conversion_share_swipe_up") }}'
+      - name: conversion_sign_ups
+        description: '{{ doc("snapchat_conversion_sign_ups") }}'
+      - name: conversion_sign_ups_view
+        description: '{{ doc("snapchat_conversion_sign_ups_view") }}'
+      - name: conversion_sign_ups_swipe_up
+        description: '{{ doc("snapchat_conversion_sign_ups_swipe_up") }}'
+      - name: conversion_start_checkout
+        description: '{{ doc("snapchat_conversion_start_checkout") }}'
+      - name: conversion_start_checkout_view
+        description: '{{ doc("snapchat_conversion_start_checkout_view") }}'
+      - name: conversion_start_checkout_swipe_up
+        description: '{{ doc("snapchat_conversion_start_checkout_swipe_up") }}'
+      - name: conversion_subscribe
+        description: '{{ doc("snapchat_conversion_subscribe") }}'
+      - name: conversion_subscribe_view
+        description: '{{ doc("snapchat_conversion_subscribe_view") }}'
+      - name: conversion_subscribe_swipe_up
+        description: '{{ doc("snapchat_conversion_subscribe_swipe_up") }}'
+      - name: conversion_view_content
+        description: '{{ doc("snapchat_conversion_view_content") }}'
+      - name: conversion_view_content_view
+        description: '{{ doc("snapchat_conversion_view_content_view") }}'
+      - name: conversion_view_content_swipe_up
+        description: '{{ doc("snapchat_conversion_view_content_swipe_up") }}'
+      - name: conversion_custom_event_1
+        description: '{{ doc("snapchat_conversion_custom_event_1") }}'
+      - name: conversion_custom_event_1_view
+        description: '{{ doc("snapchat_conversion_custom_event_1_view") }}'
+      - name: conversion_custom_event_1_swipe_up
+        description: '{{ doc("snapchat_conversion_custom_event_1_swipe_up") }}'
+      - name: conversion_custom_event_2
+        description: '{{ doc("snapchat_conversion_custom_event_2") }}'
+      - name: conversion_custom_event_2_view
+        description: '{{ doc("snapchat_conversion_custom_event_2_view") }}'
+      - name: conversion_custom_event_2_swipe_up
+        description: '{{ doc("snapchat_conversion_custom_event_2_swipe_up") }}'
+      - name: conversion_custom_event_3
+        description: '{{ doc("snapchat_conversion_custom_event_3") }}'
+      - name: conversion_custom_event_3_view
+        description: '{{ doc("snapchat_conversion_custom_event_3_view") }}'
+      - name: conversion_custom_event_3_swipe_up
+        description: '{{ doc("snapchat_conversion_custom_event_3_swipe_up") }}'
+      - name: conversion_custom_event_4
+        description: '{{ doc("snapchat_conversion_custom_event_4") }}'
+      - name: conversion_custom_event_4_view
+        description: '{{ doc("snapchat_conversion_custom_event_4_view") }}'
+      - name: conversion_custom_event_4_swipe_up
+        description: '{{ doc("snapchat_conversion_custom_event_4_swipe_up") }}'
+      - name: conversion_custom_event_5
+        description: '{{ doc("snapchat_conversion_custom_event_5") }}'
+      - name: conversion_custom_event_5_view
+        description: '{{ doc("snapchat_conversion_custom_event_5_view") }}'
+      - name: conversion_custom_event_5_swipe_up
+        description: '{{ doc("snapchat_conversion_custom_event_5_swipe_up") }}'
+      - name: app_installs
+        description: '{{ doc("snapchat_app_installs") }}'
+      - name: clicks
+        description: '{{ doc("snapchat_clicks") }}'
+      - name: leads
+        description: '{{ doc("snapchat_leads") }}'
+      - name: costs
+        description: '{{ doc("snapchat_costs") }}'
+      - name: shares
+        description: '{{ doc("snapchat_shares") }}'
+      - name: frequency
+        description: '{{ doc("snapchat_frequency") }}'
+      - name: impressions
+        description: '{{ doc("snapchat_impressions") }}'
+      - name: earned_impressions
+        description: '{{ doc("snapchat_earned_impressions") }}'
+      - name: impressions_measurable
+        description: '{{ doc("snapchat_impressions_measurable") }}'
+      - name: impressions_viewable
+        description: '{{ doc("snapchat_impressions_viewable") }}'
+      - name: display_time
+        description: '{{ doc("snapchat_display_time") }}'
+      - name: video_completions_25_perc
+        description: '{{ doc("snapchat_video_completions_25_perc") }}'
+      - name: video_completions_50_perc
+        description: '{{ doc("snapchat_video_completions_50_perc") }}'
+      - name: video_completions_75_perc
+        description: '{{ doc("snapchat_video_completions_75_perc") }}'
+      - name: video_completions
+        description: '{{ doc("snapchat_video_completions") }}'
+      - name: video_views
+        description: '{{ doc("snapchat_video_views") }}'
+      - name: video_views_15_seconds
+        description: '{{ doc("snapchat_video_views_15_seconds") }}'
+      - name: landing_page_views
+        description: '{{ doc("snapchat_landing_page_views") }}'
+      - name: visits
+        description: '{{ doc("snapchat_visits") }}'
+      - name: table_suffix
+        description: '{{ doc("snapchat_table_suffix") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("snapchat_insertion_timestamp") }}'

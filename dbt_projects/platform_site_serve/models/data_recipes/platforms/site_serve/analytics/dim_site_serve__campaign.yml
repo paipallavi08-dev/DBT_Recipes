@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+  - name: dim_site_serve__campaign
+    description: 'Dimensional model for site serve campaign'
+    columns:
+      - name: campaign_id
+        description: '{{ doc("site_serve_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("site_serve_campaign_name") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("site_serve_insertion_timestamp") }}'

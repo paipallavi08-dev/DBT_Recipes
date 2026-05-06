@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_tiktok__device
+    description: 'Dimensional model for tiktok device'
+    columns:
+      - name: device_id
+        description: '{{ doc("tiktok_device_id") }}'
+      - name: device_category
+        description: '{{ doc("tiktok_device_category") }}'
+      - name: device_category_harmonised
+        description: '{{ doc("tiktok_device_category_harmonised") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("tiktok_insertion_timestamp") }}'

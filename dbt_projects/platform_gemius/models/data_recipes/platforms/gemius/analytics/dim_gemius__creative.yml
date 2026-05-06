@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_gemius__creative
+    description: ''
+    columns:
+      - name: creative_id
+        description: "{{ doc('gemius_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('gemius_creative_name') }}"
+      - name: creative_name_harmonised
+        description: "{{ doc('gemius_creative_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('gemius_insertion_timestamp') }}"

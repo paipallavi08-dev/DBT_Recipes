@@ -1,0 +1,20 @@
+---
+version: 2
+models:
+  - name: dim_google_cm360__site
+    description: ''
+    columns:
+      - name: site_id
+        description: '{{ doc("google_cm360_site_id") }}'
+      - name: site_name
+        description: '{{ doc("google_cm360_site_name") }}'
+      - name: site_name_harmonised
+        description: '{{ doc("google_cm360_site_name_harmonised") }}'
+      - name: site_keyname
+        description: '{{ doc("google_cm360_site_keyname") }}'
+      - name: site_directory
+        description: '{{ doc("google_cm360_site_directory") }}'
+      - name: site_directory_id
+        description: '{{ doc("google_cm360_site_directory_id") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("google_cm360_insertion_timestamp") }}'

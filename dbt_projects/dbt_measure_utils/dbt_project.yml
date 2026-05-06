@@ -1,0 +1,9 @@
+---
+name: "dbt_measure_utils"
+version: "1.0.0"
+profile: "shared_global_data_recipes"
+
+target-path: "target"
+clean-targets: ["target", "dbt_modules", "dbt_packages"]
+macro-paths: ["macros"]
+log-path: "logs"

@@ -1,0 +1,46 @@
+---
+version: 2
+models:
+  - name: stg_google_ads__advertiser_dim
+    description: "Each record in this table represents dimensions of advertiser level."
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each advertiser interaction.
+          This key is generated based on the combination of;
+          advertiser_id, advertiser_budget_id and table_suffix
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: advertiser_id
+        description: "{{ doc('google_ads_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('google_ads_advertiser_name') }}"
+      - name: advertiser_budget_id
+        description: "{{ doc('google_ads_advertiser_budget_id') }}"
+      - name: advertiser_budget_name
+        description: "{{ doc('google_ads_advertiser_budget_name') }}"
+      - name: advertiser_budget_proposed_start_date_time
+        description: "{{ doc('google_ads_advertiser_budget_proposed_start_date_time') }}"
+      - name: advertiser_budget_proposed_end_date_time
+        description: "{{ doc('google_ads_advertiser_budget_proposed_end_date_time') }}"
+      - name: advertiser_budget_proposed_end_time_type
+        description: "{{ doc('google_ads_advertiser_budget_proposed_end_time_type') }}"
+      - name: advertiser_budget
+        description: "{{ doc('google_ads_advertiser_budget') }}"
+      - name: advertiser_budget_approved_start_date_time
+        description: "{{ doc('google_ads_advertiser_budget_approved_start_date_time') }}"
+      - name: advertiser_budget_approved_end_date_time
+        description: "{{ doc('google_ads_advertiser_budget_approved_end_date_time') }}"
+      - name: advertiser_budget_approved_end_time_type
+        description: "{{ doc('google_ads_advertiser_budget_approved_end_time_type') }}"
+      - name: advertiser_budget_approved_spending_limit
+        description: "{{ doc('google_ads_advertiser_budget_approved_spending_limit') }}"
+      - name: table_suffix
+        description: "{{ doc('google_ads_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_insertion_timestamp') }}"

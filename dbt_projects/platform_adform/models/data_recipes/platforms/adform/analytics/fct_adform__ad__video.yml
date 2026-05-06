@@ -1,0 +1,45 @@
+---
+version: 2
+models:
+  - name: fct_adform__ad__video
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, creative_id, site_id and currency
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('adform_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('adform_advertiser_id') }}"
+      - name: campaign_id
+        description: "{{ doc('adform_campaign_id') }}"
+      - name: media_buy_id
+        description: "{{ doc('adform_media_buy_id') }}"
+      - name: creative_id
+        description: "{{ doc('adform_creative_id') }}"
+      - name: site_id
+        description: "{{ doc('adform_site_id') }}"
+      - name: site_name
+        description: "{{ doc('adform_site_name') }}"
+      - name: currency
+        description: "{{ doc('adform_campaign_currency') }}"
+      - name: video_completions_25_perc
+        description: "{{ doc('adform_video_completions_25_perc') }}"
+      - name: video_completions_50_perc
+        description: "{{ doc('adform_video_completions_50_perc') }}"
+      - name: video_completions_75_perc
+        description: "{{ doc('adform_video_completions_75_perc') }}"
+      - name: video_completions
+        description: "{{ doc('adform_video_completions') }}"
+      - name: video_plays
+        description: "{{ doc('adform_video_plays') }}"
+      - name: impressions_viewable
+        description: "{{ doc('adform_impressions_viewable') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('adform_insertion_timestamp') }}"

@@ -1,0 +1,49 @@
+---
+version: 2
+models:
+  - name: rpt_ga4__event
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier.
+          This key is generated based on the combination of;
+          event_date, property_id, source, medium, campaign_name, site_external_id, page_path, event_name and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('ga4_event_date') }}"
+      - name: property_id
+        description: "{{ doc('ga4_property_id') }}"
+      - name: campaign_name
+        description: "{{ doc('ga4_campaign_name') }}"
+      - name: source
+        description: "{{ doc('ga4_source') }}"
+      - name: medium
+        description: "{{ doc('ga4_medium') }}"
+      - name: site_external_id
+        description: "{{ doc('ga4_site_external_id') }}"
+      - name: site_name
+        description: "{{ doc('ga4_site_name') }}"
+      - name: page_path
+        description: "{{ doc('ga4_page_path') }}"
+      - name: page_path_level_1
+        description: "{{ doc('ga4_page_path_level_1') }}"
+      - name: page_path_level_2
+        description: "{{ doc('ga4_page_path_level_2') }}"
+      - name: page_path_level_3
+        description: "{{ doc('ga4_page_path_level_3') }}"
+      - name: event_name
+        description: "{{ doc('ga4_event_name') }}"
+      - name: event_count
+        description: "{{ doc('ga4_event_count') }}"
+      - name: event_value
+        description: "{{ doc('ga4_event_value') }}"
+      - name: visitors
+        description: "{{ doc('ga4_visitors') }}"
+      - name: total_revenue
+        description: "{{ doc('ga4_total_revenue') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('ga4_insertion_timestamp') }}"

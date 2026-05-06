@@ -1,0 +1,8 @@
+---
+version: 2
+seeds:
+  - name: "sd__pbi__page"
+    config:
+      enabled: true
+      tags: "resource"
+      schema: "seeds"

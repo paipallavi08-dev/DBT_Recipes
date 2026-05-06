@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+  - name: dim_double_verify__account
+    description: 'Dimension table for DoubleVerify YouTube platform accounts'
+    columns:
+      - name: account_id
+        description: '{{ doc("double_verify_account_id") }}'
+      - name: account_name
+        description: '{{ doc("double_verify_account_name") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("double_verify_insertion_timestamp") }}'

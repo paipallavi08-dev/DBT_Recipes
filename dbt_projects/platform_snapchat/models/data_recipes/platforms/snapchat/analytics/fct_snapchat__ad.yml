@@ -1,0 +1,115 @@
+---
+version: 2
+models:
+  - name: fct_snapchat__ad
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, creative_id & currency.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: entity_hierarchy_id
+        description: "{{ doc('snapchat_entity_hierarchy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_snapchat__entity_hierarchy')
+              field: entity_hierarchy_id
+              config:
+                enabled: true
+                severity: warn
+      - name: event_date
+        description: '{{ doc("snapchat_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("snapchat_advertiser_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_snapchat__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+      - name: campaign_id
+        description: '{{ doc("snapchat_campaign_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_snapchat__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+      - name: media_buy_id
+        description: '{{ doc("snapchat_media_buy_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_snapchat__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+      - name: creative_id
+        description: '{{ doc("snapchat_creative_id") }}'
+      - name: currency
+        description: ''
+      - name: creative_id
+        description: '{{ doc("snapchat_creative_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_snapchat__creative')
+              field: creative_id
+              config:
+                severity: warn
+      - name: conversion_name
+        description: '{{ doc("snapchat_conversion_name") }}'
+      - name: clicks
+        description: '{{ doc("snapchat_clicks") }}'
+      - name: leads
+        description: '{{ doc("snapchat_leads") }}'
+      - name: display_time
+        description: '{{ doc("snapchat_display_time") }}'
+      - name: frequency
+        description: '{{ doc("snapchat_frequency") }}'
+      - name: impressions
+        description: '{{ doc("snapchat_impressions") }}'
+      - name: earned_impressions
+        description: '{{ doc("snapchat_earned_impressions") }}'
+      - name: impressions_measurable
+        description: '{{ doc("snapchat_impressions_measurable") }}'
+      - name: impressions_viewable
+        description: '{{ doc("snapchat_impressions_viewable") }}'
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: "<= impressions_measurable"
+              config:
+                severity: warn
+      - name: costs
+        description: '{{ doc("snapchat_costs") }}'
+      - name: shares
+        description: ''
+      - name: app_installs
+        description: '{{ doc("snapchat_app_installs") }}'
+      - name: video_completions_25_perc
+        description: '{{ doc("snapchat_video_completions_25_perc") }}'
+      - name: video_completions_50_perc
+        description: '{{ doc("snapchat_video_completions_50_perc") }}'
+      - name: video_completions_75_perc
+        description: '{{ doc("snapchat_video_completions_75_perc") }}'
+      - name: video_completions
+        description: '{{ doc("snapchat_video_completions") }}'
+      - name: video_views
+        description: '{{ doc("snapchat_video_views") }}'
+      - name: video_views_15_seconds
+        description: '{{ doc("snapchat_video_views_15_seconds") }}'
+      - name: landing_page_views
+        description: '{{ doc("snapchat_landing_page_views") }}'
+      - name: visits
+        description: '{{ doc("snapchat_visits") }}'
+      - name: insertion_timestamp
+        description: ''

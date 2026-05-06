@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+  - name: dim_site_serve__media_buy
+    description: 'Dimensional model for site serve media buy'
+    columns:
+      - name: media_buy_id
+        description: '{{ doc("site_serve_media_buy_id") }}'
+      - name: media_buy_name
+        description: '{{ doc("site_serve_media_buy_name") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("site_serve_insertion_timestamp") }}'

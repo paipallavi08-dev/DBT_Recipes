@@ -1,0 +1,29 @@
+---
+version: 2
+models:
+  - name: opb_cm360__sites
+    description: 'Google Campaign Manager 360 Site dimension for Olive passback'
+    # TODO: Add descriptions when placeholder fields are replaced with real ones
+    columns:
+      - name: client
+        description: '{{ doc("google_cm360_client") }}'
+      - name: id
+        description: '{{ doc("google_cm360_site_id") }}'
+      - name: account_id
+        description: ''
+      - name: subaccount_id
+        description: ''
+      - name: directory_site_id
+        description: '{{ doc("google_cm360_site_directory_id") }}'
+      - name: name
+        description: '{{ doc("google_cm360_site_name") }}'
+      - name: kind
+        description: ''
+      - name: id_dimension_value_value
+        description: ''
+      - name: approved
+        description: ''
+      - name: key_name
+        description: '{{ doc("google_cm360_site_keyname") }}'
+      - name: load_day
+        description: '{{ doc("google_cm360_insertion_timestamp") }}'

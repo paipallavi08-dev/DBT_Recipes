@@ -1,0 +1,20 @@
+---
+version: 2
+models:
+  - name: opb_cm360__placements
+    description: 'Google Campaign Manager 360 Placement dimension for Olive passback'
+    columns:
+      - name: client
+        description: '{{ doc("google_cm360_client") }}'
+      - name: id
+        description: '{{ doc("google_cm360_media_buy_id") }}'
+      - name: advertiser_id
+        description: '{{ doc("google_cm360_advertiser_id") }}'
+      - name: campaign_id
+        description: '{{ doc("google_cm360_campaign_id") }}'
+      - name: external_id
+        description: '{{ doc("google_cm360_media_buy_external_id") }}'
+      - name: name
+        description: '{{ doc("google_cm360_media_buy_name") }}'
+      - name: load_day
+        description: '{{ doc("google_cm360_insertion_timestamp") }}'

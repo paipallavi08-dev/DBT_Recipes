@@ -1,0 +1,76 @@
+---
+version: 2
+models:
+  - name: fct_line_ads__ad
+    description: 'Analytics model for line_ads platform'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of event_date, creative_id, and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("line_ads_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("line_ads_advertiser_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_line_ads__advertiser')
+              field: advertiser_id
+              config:
+                enabled: true
+                severity: warn
+      - name: campaign_id
+        description: '{{ doc("line_ads_campaign_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_line_ads__campaign')
+              field: campaign_id
+              config:
+                enabled: true
+                severity: warn
+      - name: media_buy_id
+        description: '{{ doc("line_ads_media_buy_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_line_ads__media_buy')
+              field: media_buy_id
+              config:
+                enabled: true
+                severity: warn
+      - name: creative_id
+        description: '{{ doc("line_ads_creative_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_line_ads__creative')
+              field: creative_id
+              config:
+                enabled: true
+                severity: warn
+      - name: currency
+        description: '{{ doc("line_ads_currency") }}'
+      - name: clicks
+        description: '{{ doc("line_ads_clicks") }}'
+      - name: costs
+        description: '{{ doc("line_ads_costs") }}'
+      - name: impressions
+        description: '{{ doc("line_ads_impressions") }}'
+      - name: purchases
+        description: '{{ doc("line_ads_purchases") }}'
+      - name: cv_purchased
+        description: '{{ doc("line_ads_cv_purchased") }}'
+      - name: conversions
+        description: '{{ doc("line_ads_conversions") }}'
+      - name: video_completions
+        description: '{{ doc("line_ads_video_completions") }}'
+      - name: video_completions_25_perc
+        description: '{{ doc("line_ads_video_completions_25_perc") }}'
+      - name: video_completions_50_perc
+        description: '{{ doc("line_ads_video_completions_50_perc") }}'
+      - name: video_completions_75_perc
+        description: '{{ doc("line_ads_video_completions_75_perc") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("line_ads_insertion_timestamp") }}'

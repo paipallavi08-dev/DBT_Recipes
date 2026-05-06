@@ -1,0 +1,300 @@
+---
+version: 2
+
+sources:
+  - name: raw_linkedin
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_linkedin', false) }}"
+    tables:
+      - name: raw_linkedin-ads_ad-performance_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: dt_created
+      - name: raw_linkedin-ads_ad-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: startdate
+              data_type: date
+        columns:
+          - name: account_currency
+            data_type: string
+          - name: account_id
+            data_type: string
+          - name: account_name
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: campaign_objectivetype
+            data_type: string
+          - name: campaign_runschedule_end
+            data_type: string
+          - name: campaign_runschedule_start
+            data_type: string
+          - name: campaign_status
+            data_type: string
+          - name: campaign_totalbudget_amount
+            data_type: string
+          - name: campaign_type
+            data_type: string
+          - name: campaign_group_id
+            data_type: string
+          - name: campaign_group_name
+            data_type: string
+          - name: campaign_costtype
+            data_type: string
+          - name: campaign_targetingcriteria_exclude
+            data_type: string
+          - name: campaign_targetingcriteria_include
+            data_type: string
+          - name: creative_contentlandingpageuri
+            data_type: string
+          - name: creative_id
+            data_type: string
+          - name: creative_name
+            data_type: string
+          - name: creative_resolved_url
+            data_type: string
+          - name: creative_text_click_uri
+            data_type: string
+          - name: creative_text_vector_image
+            data_type: string
+          - name: creative_type
+            data_type: string
+          - name: startdate
+            data_type: date
+          - name: actionclicks
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: comments
+            data_type: string
+          - name: conversionvalueinlocalcurrency
+            data_type: string
+          - name: costinlocalcurrency
+            data_type: string
+          - name: costinusd
+            data_type: string
+          - name: externalwebsiteconversions
+            data_type: string
+          - name: externalwebsitepostclickconversions
+            data_type: string
+          - name: externalwebsitepostviewconversions
+            data_type: string
+          - name: follows
+            data_type: string
+          - name: fullscreenplays
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: likes
+            data_type: string
+          - name: shares
+            data_type: string
+          - name: leadgenerationmailcontactinfoshares
+            data_type: string
+          - name: totalengagements
+            data_type: string
+          - name: videocompletions
+            data_type: string
+          - name: videofirstquartilecompletions
+            data_type: string
+          - name: videomidpointcompletions
+            data_type: string
+          - name: videostarts
+            data_type: string
+          - name: videothirdquartilecompletions
+            data_type: string
+          - name: videoviews
+            data_type: string
+          - name: viraltotalengagements
+            data_type: string
+          - name: oneclickleads
+            data_type: string
+          - name: reactions
+            data_type: string
+          - name: oneclickleadformopens
+            data_type: string
+
+      - name: raw_linkedin-ads_conversions_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: dt_created
+      - name: raw_linkedin-ads_conversions_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: startdate
+              data_type: date
+        columns:
+          - name: account_currency
+            data_type: string
+          - name: account_id
+            data_type: string
+          - name: account_name
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: campaign_objectivetype
+            data_type: string
+          - name: campaign_runschedule_end
+            data_type: string
+          - name: campaign_runschedule_start
+            data_type: string
+          - name: campaign_status
+            data_type: string
+          - name: campaign_totalbudget_amount
+            data_type: string
+          - name: campaign_type
+            data_type: string
+          - name: campaign_group_id
+            data_type: string
+          - name: campaign_group_name
+            data_type: string
+          - name: campaign_costtype
+            data_type: string
+          - name: campaign_targetingcriteria_exclude
+            data_type: string
+          - name: campaign_targetingcriteria_include
+            data_type: string
+          - name: conversion_id
+            data_type: string
+          - name: conversion_name
+            data_type: string
+          - name: conversion_value_amount
+            data_type: string
+          - name: conversion_value_currencycode
+            data_type: string
+          - name: creative_id
+            data_type: string
+          - name: creative_name
+            data_type: string
+          - name: creative_text_click_uri
+            data_type: string
+          - name: creative_text_vector_image
+            data_type: string
+          - name: creative_type
+            data_type: string
+          - name: startdate
+            data_type: date
+          - name: conversionvalueinlocalcurrency
+            data_type: string
+          - name: externalwebsiteconversions
+            data_type: string
+          - name: externalwebsitepostclickconversions
+            data_type: string
+          - name: externalwebsitepostviewconversions
+            data_type: string
+          - name: creative_contentlandingpageuri
+            data_type: string
+          - name: reactions
+            data_type: string
+          - name: conversion_type
+            data_type: string
+          - name: oneclickleadformopens
+            data_type: string
+      - name: raw_linkedin-ads_campaign-reach-and-frequency_*
+      - name: raw_linkedin-ads_campaign-reach-and-frequency_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: account_id
+            data_type: string
+          - name: account_name
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: campaign_runschedule_start
+            data_type: string
+          - name: campaign_runschedule_end
+            data_type: string
+          - name: approximatememberreach
+            data_type: string
+          - name: approximateuniqueimpressions
+            data_type: string
+          - name: impressions
+            data_type: string
+      - name: raw_linkedin-ads_metadata-campaign_*
+      - name: raw_linkedin-ads_metadata-campaign_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: type
+            data_type: string
+          - name: changeauditstamps_created_time
+            data_type: string
+          - name: id
+            data_type: string
+          - name: name
+            data_type: string
+          - name: account
+            data_type: string
+          - name: status
+            data_type: string
+          - name: runschedule_end
+            data_type: string
+          - name: runschedule_start
+            data_type: string
+          - name: servingstatuses
+            data_type: string
+          - name: objectivetype
+            data_type: string
+          - name: locale_country
+            data_type: string
+          - name: locale_language
+            data_type: string
+          - name: dailybudget_amount
+            data_type: string
+          - name: dailybudget_currencycode
+            data_type: string
+          - name: costtype
+            data_type: string
+          - name: unitcost_amount
+            data_type: string
+          - name: unitcost_currencycode
+            data_type: string
+          - name: campaigngroup
+            data_type: string
+          - name: changeauditstamps_created_time_date
+            data_type: string
+          - name: runschedule_start_date
+            data_type: string
+          - name: runschedule_end_date
+            data_type: string
+
+      - name: raw_linkedin-ads_metadata-creative_*
+      - name: raw_linkedin-ads_metadata-creative_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: createdat
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: id
+            data_type: string
+          - name: account
+            data_type: string
+          - name: createdat_date
+            data_type: string
+
+      - name: raw_linkedin-ads_metadata-account_*
+      - name: raw_linkedin-ads_metadata-account_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: changeauditstamps_created_time
+            data_type: string
+          - name: name
+            data_type: string
+          - name: id
+            data_type: string
+          - name: status
+            data_type: string
+          - name: currency
+            data_type: string
+          - name: changeauditstamps_created_time_date
+            data_type: string

@@ -1,0 +1,149 @@
+---
+version: 2
+models:
+  - name: fct_multi_platform__campaign_conversion
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier based on the combination of;
+          platform_id, event_date, advertiser_id, campaign_id, device_id, conversion_id, exchange_id and currency_local.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+      - name: platform_id
+        description: "{{ doc('multi_platform_platform_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__platform')
+              field: platform_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('multi_platform_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('multi_platform_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: campaign_id
+        description: "{{ doc('multi_platform_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: device_id
+        description: "{{ doc('multi_platform_device_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__device')
+              field: device_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: conversion_id
+        description: "{{ doc('multi_platform_conversion_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__conversion')
+              field: conversion_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: exchange_id
+        description: "{{ doc('multi_platform_exchange_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__exchange')
+              field: exchange_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: currency_local
+        description: "{{ doc('multi_platform_currency_local') }}"
+      - name: currency_base
+        description: "{{ doc('multi_platform_currency_base') }}"
+        data_tests:
+          - not_null_conditional:
+              name: currency_conversion_integrity_check
+              conditional_column: currency_local
+              config:
+                severity: warn
+      - name: costs_local
+        description: "{{ doc('multi_platform_costs_local') }}"
+      - name: costs_base
+        description: "{{ doc('multi_platform_costs_base') }}"
+      - name: revenue_local
+        description: "{{ doc('multi_platform_revenue_local') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: revenue_base
+        description: "{{ doc('multi_platform_revenue_base') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: clicks
+        description: "{{ doc('multi_platform_clicks') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: "<= impressions"
+              config:
+                severity: warn
+      - name: impressions
+        description: "{{ doc('multi_platform_impressions') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: conversions
+        description: "{{ doc('multi_platform_conversions') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: post_impression_conversions
+        description: "{{ doc('multi_platform_post_impression_conversions') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('multi_platform_insertion_timestamp') }}"

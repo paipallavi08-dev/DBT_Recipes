@@ -1,0 +1,58 @@
+---
+version: 2
+models:
+  - name: stg_snapchat__campaign_dim
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each Campaign.
+          This key is generated based on the combination of;
+          advertiser_id, campaign_id and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: advertiser_id
+        description: '{{ doc("snapchat_advertiser_id") }}'
+      - name: campaign_id
+        description: '{{ doc("snapchat_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("snapchat_campaign_name") }}'
+      - name: campaign_category
+        description: '{{ doc("snapchat_campaign_category") }}'
+      - name: campaign_status
+        description: '{{ doc("snapchat_campaign_status") }}'
+      - name: campaign_start_date
+        description: '{{ doc("snapchat_campaign_start_date") }}'
+      - name: campaign_end_date
+        description: '{{ doc("snapchat_campaign_end_date") }}'
+      - name: campaign_budget
+        description: '{{ doc("snapchat_campaign_budget") }}'
+      - name: buy_model
+        description: '{{ doc("snapchat_buy_model") }}'
+      - name: delivery_status
+        description: '{{ doc("snapchat_delivery_status") }}'
+      - name: creation_status
+        description: '{{ doc("snapchat_creation_status") }}'
+      - name: pacing_properties_version
+        description: '{{ doc("snapchat_pacing_properties_version") }}'
+      - name: daily_budget_micro
+        description: '{{ doc("snapchat_daily_budget_micro") }}'
+      - name: objective_v2_properties
+        description: '{{ doc("snapchat_objective_v2_properties") }}'
+      - name: pacing_level
+        description: '{{ doc("snapchat_pacing_level") }}'
+      - name: regulations
+        description: '{{ doc("snapchat_regulations") }}'
+      - name: updated_at
+        description: '{{ doc("snapchat_updated_at") }}'
+      - name: created_at
+        description: '{{ doc("snapchat_created_at") }}'
+      - name: table_suffix
+        description: '{{ doc("snapchat_table_suffix") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("snapchat_insertion_timestamp") }}'

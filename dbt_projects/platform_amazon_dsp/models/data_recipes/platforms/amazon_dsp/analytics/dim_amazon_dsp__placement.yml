@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_amazon_dsp__placement
+    description: 'Dimension table for Amazon DSP Placement'
+    columns:
+      - name: placement_id
+        description: "{{ doc('amazon_dsp_placement_id') }}"
+      - name: placement_name
+        description: "{{ doc('amazon_dsp_placement_name') }}"
+      - name: placement_size
+        description: "{{ doc('amazon_dsp_placement_size') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('amazon_dsp_insertion_timestamp') }}"

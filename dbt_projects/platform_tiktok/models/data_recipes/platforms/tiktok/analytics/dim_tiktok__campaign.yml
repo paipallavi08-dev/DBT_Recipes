@@ -1,0 +1,28 @@
+---
+version: 2
+models:
+  - name: dim_tiktok__campaign
+    description: 'Dimensional model for tiktok campaign'
+    columns:
+      - name: campaign_id
+        description: '{{ doc("tiktok_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("tiktok_campaign_name") }}'
+      - name: campaign_name_harmonised
+        description: '{{ doc("tiktok_campaign_name_harmonised") }}'
+      - name: campaign_type
+        description: '{{ doc("tiktok_campaign_type") }}'
+      - name: campaign_category
+        description: '{{ doc("tiktok_campaign_category") }}'
+      - name: campaign_objective
+        description: '{{ doc("tiktok_campaign_objective") }}'
+      - name: campaign_budget
+        description: '{{ doc("tiktok_campaign_budget") }}'
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: campaign_budget_mode
+        description: '{{ doc("tiktok_campaign_budget_mode") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("tiktok_insertion_timestamp") }}'

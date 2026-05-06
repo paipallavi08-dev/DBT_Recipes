@@ -1,0 +1,18 @@
+---
+version: 2
+models:
+  - name: dim_amazon_dsp__creative
+    description: ''
+    columns:
+      - name: creative_id
+        description: "{{ doc('amazon_dsp_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('amazon_dsp_creative_name') }}"
+      - name: creative_name_harmonised
+        description: "{{ doc('amazon_dsp_creative_name_harmonised') }}"
+      - name: creative_size
+        description: "{{ doc('amazon_dsp_creative_size') }}"
+      - name: creative_type
+        description: "{{ doc('amazon_dsp_creative_type') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('amazon_dsp_insertion_timestamp') }}"

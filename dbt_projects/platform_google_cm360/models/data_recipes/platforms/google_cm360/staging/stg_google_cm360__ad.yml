@@ -1,0 +1,115 @@
+---
+version: 2
+models:
+  - name: stg_google_cm360__ad
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, ad_id, creative_id, creative_size, conversion_id, device_id and table_suffix
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("google_cm360_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("google_cm360_advertiser_id") }}'
+      - name: advertiser_name
+        description: '{{ doc("google_cm360_advertiser_name") }}'
+      - name: campaign_id
+        description: '{{ doc("google_cm360_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("google_cm360_campaign_name") }}'
+      - name: campaign_start_date
+        description: '{{ doc("google_cm360_campaign_start_date") }}'
+      - name: campaign_end_date
+        description: '{{ doc("google_cm360_campaign_end_date") }}'
+      - name: media_buy_id
+        description: '{{ doc("google_cm360_media_buy_id") }}'
+      - name: placement_external_id
+        description: '{{ doc("google_cm360_media_buy_external_id") }}'
+      - name: media_buy_name
+        description: '{{ doc("google_cm360_media_buy_name") }}'
+      - name: media_buy_package_id
+        description: '{{ doc("google_cm360_media_buy_package_id") }}'
+      - name: media_buy_package_name
+        description: '{{ doc("google_cm360_media_buy_package_name") }}'
+      - name: ad_id
+        description: '{{ doc("google_cm360_ad_id") }}'
+      - name: ad_name
+        description: '{{ doc("google_cm360_ad_name") }}'
+      - name: site_id
+        description: '{{ doc("google_cm360_site_id") }}'
+      - name: site_name
+        description: '{{ doc("google_cm360_site_name") }}'
+      - name: site_keyname
+        description: '{{ doc("google_cm360_site_keyname") }}'
+      - name: site_directory
+        description: '{{ doc("google_cm360_site_directory") }}'
+      - name: site_directory_id
+        description: '{{ doc("google_cm360_site_directory_id") }}'
+      - name: creative_id
+        description: '{{ doc("google_cm360_creative_id") }}'
+      - name: creative_name
+        description: '{{ doc("google_cm360_creative_name") }}'
+      - name: creative_size
+        description: '{{ doc("google_cm360_creative_size") }}'
+      - name: creative_type
+        description: '{{ doc("google_cm360_creative_type") }}'
+      - name: conversion_id
+        description: '{{ doc("google_cm360_conversion_id") }}'
+      - name: device_id
+        description: '{{ doc("google_cm360_device_id") }}'
+      - name: device_category
+        description: '{{ doc("google_cm360_device_category") }}'
+      - name: currency
+        description: '{{ doc("google_cm360_currency") }}'
+      - name: costs
+        description: '{{ doc("google_cm360_costs") }}'
+      - name: clicks
+        description: '{{ doc("google_cm360_clicks") }}'
+      - name: impressions
+        description: '{{ doc("google_cm360_impressions") }}'
+      - name: impressions_viewable
+        description: '{{ doc("google_cm360_impressions_viewable") }}'
+      - name: impressions_measurable
+        description: '{{ doc("google_cm360_impressions_measurable") }}'
+      - name: impressions_analyzed
+        description: '{{ doc("google_cm360_impressions_analyzed") }}'
+      - name: video_completions_25_perc
+        description: '{{ doc("google_cm360_video_completions_25_perc") }}'
+      - name: video_completions_50_perc
+        description: '{{ doc("google_cm360_video_completions_50_perc") }}'
+      - name: video_completions_75_perc
+        description: '{{ doc("google_cm360_video_completions_75_perc") }}'
+      - name: video_completions
+        description: '{{ doc("google_cm360_video_completions") }}'
+      - name: video_plays
+        description: '{{ doc("google_cm360_video_plays") }}'
+      - name: video_views
+        description: '{{ doc("google_cm360_video_views") }}'
+      - name: conversions
+        description: '{{ doc("google_cm360_conversions") }}'
+      - name: revenue
+        description: '{{ doc("google_cm360_revenue") }}'
+      - name: interactions
+        description: '{{ doc("google_cm360_interactions") }}'
+      - name: impressions_booked
+        description: '{{ doc("google_cm360_impressions_booked") }}'
+      - name: clicks_booked
+        description: '{{ doc("google_cm360_clicks_booked") }}'
+      - name: costs_booked
+        description: '{{ doc("google_cm360_cost_booked") }}'
+      - name: impressions_viewable_booked
+        description: '{{ doc("google_cm360_impressions_viewable_booked") }}'
+      - name: table_suffix
+        description: '{{ doc("google_cm360_table_suffix") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("google_cm360_insertion_timestamp") }}'

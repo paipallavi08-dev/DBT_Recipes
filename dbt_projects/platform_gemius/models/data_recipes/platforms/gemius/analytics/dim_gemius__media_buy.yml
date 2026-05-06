@@ -1,0 +1,20 @@
+---
+version: 2
+models:
+  - name: dim_gemius__media_buy
+    description: "Dimension table for media buy"
+    columns:
+      - name: media_buy_id
+        description: "{{ doc('gemius_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('gemius_media_buy_name') }}"
+      - name: media_buy_name_harmonised
+        description: "{{ doc('gemius_media_buy_name_harmonised') }}"
+      - name: media_buy_full_name
+        description: "{{ doc('gemius_media_buy_full_name') }}"
+      - name: media_buy_category_id
+        description: "{{ doc('gemius_media_buy_category_id') }}"
+      - name: media_buy_category_name
+        description: "{{ doc('gemius_media_buy_category_name') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('gemius_insertion_timestamp') }}"

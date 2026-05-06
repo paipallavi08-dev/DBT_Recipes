@@ -1,0 +1,32 @@
+---
+version: 2
+models:
+  - name: fct_google_cm360__campaign__reach_lifetime
+    description: ''
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('google_cm360_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_cm360__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+                enabled: true
+      - name: campaign_id
+        description: "{{ doc('google_cm360_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_cm360__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+                enabled: true
+      - name: reach
+        description: "{{ doc('google_cm360_reach') }}"
+      - name: frequency
+        description: "{{ doc('google_cm360_frequency') }}"
+      - name: impressions
+        description: "{{ doc('google_cm360_impressions') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_cm360_insertion_timestamp') }}"

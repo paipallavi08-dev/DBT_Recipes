@@ -1,0 +1,34 @@
+---
+version: 2
+models:
+  - name: fct_flashtalking__campaign__reach_lifetime
+    description: ''
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('flashtalking_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_flashtalking__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+                enabled: true
+      - name: campaign_id
+        description: "{{ doc('flashtalking_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_flashtalking__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+                enabled: true
+      - name: reach
+        description: "{{ doc('flashtalking_reach') }}"
+      - name: frequency
+        description: "{{ doc('flashtalking_frequency') }}"
+      - name: clicks
+        description: "{{ doc('flashtalking_clicks') }}"
+      - name: impressions
+        description: "{{ doc('flashtalking_impressions') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('flashtalking_insertion_timestamp') }}"

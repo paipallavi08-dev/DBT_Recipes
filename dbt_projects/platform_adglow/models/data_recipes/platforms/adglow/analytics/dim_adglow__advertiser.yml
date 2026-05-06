@@ -1,0 +1,19 @@
+---
+version: 2
+models:
+  - name: dim_adglow__advertiser
+    description: 'Dimension table for Adglow advertisers'
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('adglow_advertiser_id') }}"
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: advertiser_name
+        description: "{{ doc('adglow_advertiser_name') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('adglow_insertion_timestamp') }}"

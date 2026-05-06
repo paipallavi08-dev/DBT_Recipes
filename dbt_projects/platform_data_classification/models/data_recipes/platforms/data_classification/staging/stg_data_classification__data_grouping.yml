@@ -1,0 +1,29 @@
+---
+version: 2
+models:
+  - name: stg_data_classification__data_grouping
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each lookup mapping.
+          This key is generated based on the combination of;
+          platform, lookup_dimension, source_value and enrichment_type
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: platform
+        description: '{{ doc("data_classification_platform") }}'
+      - name: lookup_dimension
+        description: '{{ doc("data_classification_lookup_dimension") }}'
+      - name: source_value
+        description: '{{ doc("data_classification_source_value") }}'
+      - name: enrichment_type
+        description: '{{ doc("data_classification_enrichment_type") }}'
+      - name: enrichment_value
+        description: '{{ doc("data_classification_enrichment_value") }}'
+      - name: table_suffix
+        description: '{{ doc("data_classification_table_suffix") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("data_classification_insertion_timestamp") }}'

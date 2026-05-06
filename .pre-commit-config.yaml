@@ -1,0 +1,114 @@
+---
+default_install_hook_types:
+  - pre-commit
+  - commit-msg
+  - pre-push
+
+default_stages:
+  - pre-commit
+  - pre-push
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-merge-conflict
+      - id: end-of-file-fixer
+      - id: check-yaml
+        # --unsafe required due to use of !reference flag not being standard yaml tag
+        args: [--allow-multiple-documents, --unsafe]
+      - id: no-commit-to-branch
+        args: [--branch, main, '--pattern', '^(?!(fix|feature|release|docs)\/MP-[0-9]*[-\/]).+$']
+
+  - repo: https://github.com/adrienverge/yamllint.git
+    rev: v1.37.1
+    hooks:
+      - id: yamllint
+        args: [--format, parsable, --strict]
+
+  - repo: https://github.com/sqlfluff/sqlfluff
+    rev: 3.4.2
+    hooks:
+      - id: sqlfluff-lint
+        additional_dependencies: ["dbt-bigquery==1.8.3", "sqlfluff-templater-dbt"]
+        args: [--dialect, "bigquery"]
+        entry: >
+          bash -c '
+            set -e
+            if [ "$CI_JOB_TOKEN" ]; then
+              git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/".insteadOf "https://gitlab.com/"
+            else
+              git config --global url."git@gitlab.com:".insteadOf "https://gitlab.com/"
+            fi
+            shift
+            changed_dirs=$(echo "$@" | xargs -n1 | sed "s|^\(dbt_projects/[^/]*\).*|\1|" | sort -u)
+
+            if [ "$changed_dirs" ]; then
+              if [ "$CI_JOB_TOKEN" ]; then
+                START_DIR=$(pwd)
+                mkdir -p ~/git-server && cd ~/git-server
+
+                git daemon --export-all --base-path=$HOME/git-server \
+                  --reuseaddr --listen=0.0.0.0 \
+                  --port=9418 --enable=receive-pack &
+                GIT_DAEMON_PID=$!
+
+                git clone --mirror https://gitlab.com/2sixty/measure/shared/data-recipes-packages.git
+                cd data-recipes-packages.git
+                git remote add local git://localhost:9418/data-recipes-packages.git
+                git push --mirror local
+
+                git config --global url."git://localhost:9418/data-recipes-packages.git".insteadOf "https://gitlab.com/2sixty/measure/shared/data-recipes-packages.git"
+
+                cd "$START_DIR"
+              fi
+
+              lint_failed=0
+
+              cleanup() {
+                if [ "$GIT_DAEMON_PID" ]; then
+                  echo "Stopping Git daemon with PID $GIT_DAEMON_PID"
+                  kill "$GIT_DAEMON_PID"
+                fi
+              }
+              trap cleanup EXIT
+
+              #Disable exit-on-error temporarily
+              set +e
+              for dir in $changed_dirs; do
+                echo "Processing directory: $dir"
+                dbt deps --project-dir "./$dir"
+
+                sqlfluff lint "./$dir" \
+                  --config ".sqlfluff" \
+                  --config "./$dir/.sqlfluff" \
+                  --processes 1 \
+                  --disable-progress-bar
+                exit_code=$?
+                if [ $exit_code -ne 0 ]; then
+                  lint_failed=1
+                fi
+              done
+              #Re-enable exit-on-error
+              set -e
+              exit $lint_failed
+            else
+              echo "No changed directories found."
+            fi
+          '
+        exclude: |
+          (?x)^(
+            .*?/target/.*|
+            .*?/dbt_packages/.*|
+            .*?/analyses/.*|
+            .*?/macros/.*|
+            .*?/venv/.*|
+            .*?/.venv/.*|
+            .*md
+          )$
+
+  - repo: https://github.com/jumanjihouse/pre-commit-hooks
+    rev: 3.0.0
+    hooks:
+      - id: git-dirty

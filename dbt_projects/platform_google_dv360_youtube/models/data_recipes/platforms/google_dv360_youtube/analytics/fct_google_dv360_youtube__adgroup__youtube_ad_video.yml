@@ -1,0 +1,32 @@
+---
+version: 2
+models:
+  - name: fct_google_dv360_youtube__adgroup__youtube_ad_video
+    description: 'Fact table for Google DV360 Youtube video duration metrics'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier key generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, video_id, and video_duration.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("google_dv360_youtube_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("google_dv360_youtube_advertiser_id") }}'
+      - name: campaign_id
+        description: '{{ doc("google_dv360_youtube_campaign_id") }}'
+      - name: media_buy_id
+        description: '{{ doc("google_dv360_youtube_media_buy_id") }}'
+      - name: video_id
+        description: '{{ doc("google_dv360_youtube_video_id") }}'
+      - name: video_duration
+        description: '{{ doc("google_dv360_youtube_video_duration") }}'
+      - name: clicks
+        description: '{{ doc("google_dv360_youtube_clicks") }}'
+      - name: impressions
+        description: '{{ doc("google_dv360_youtube_impressions") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("google_dv360_youtube_insertion_timestamp") }}'

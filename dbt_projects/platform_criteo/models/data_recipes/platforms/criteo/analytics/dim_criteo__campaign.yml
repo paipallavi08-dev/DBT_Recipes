@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+  - name: dim_criteo__campaign
+    description: 'Dimensional model for criteo Campaign'
+    columns:
+      - name: campaign_id
+        description: '{{ doc("criteo_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("criteo_campaign_name") }}'
+      - name: campaign_name_harmonised
+        description: '{{ doc("criteo_campaign_name_harmonised") }}'

@@ -1,0 +1,41 @@
+---
+version: 2
+models:
+  - name: dim_teads__taxonomy
+    description: 'Dimension table for taxonomy classification based on entity hierarchy and taxonomy rules'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each entity hierarchy record.
+          This key is generated based on the combination of;
+          advertiser_id, campaign_id, media_buy_id, creative_id, rule_entity_field and rule_taxonomy_label
+      - name: entity_hierarchy_id
+        description: "Unique identifier for the entity hierarchy record"
+      - name: advertiser_id
+        description: "{{ doc('teads_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('teads_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('teads_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('teads_campaign_name') }}"
+      - name: media_buy_id
+        description: "{{ doc('teads_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('teads_media_buy_name') }}"
+      - name: creative_id
+        description: "{{ doc('teads_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('teads_creative_name') }}"
+      - name: rule_id
+        description: "{{ doc('teads_rule_id') }}"
+      - name: rule_split_id
+        description: "{{ doc('teads_rule_split_id') }}"
+      - name: rule_entity_field
+        description: "{{ doc('teads_rule_entity_field') }}"
+      - name: rule_taxonomy_label
+        description: "{{ doc('teads_rule_taxonomy_label') }}"
+      - name: entity_value_segment
+        description: "{{ doc('teads_entity_value_segment') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('teads_insertion_timestamp') }}"

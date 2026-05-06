@@ -1,0 +1,300 @@
+---
+# Name your project! Project names should contain only lowercase characters
+# and underscores. A good package name should reflect your organization's
+# name or the intended use of these models
+name: "dbt_measure_sandbox"
+version: "1.0.0"
+
+# Define global variables
+vars:
+  start_date:
+  end_date:
+  subunit: "validation_data"
+  include_adform: true
+  include_adglow: true
+  include_adjust: true
+  include_amazon_dsp: true
+  include_apple_search_ads: true
+  include_criteo: true
+  include_double_verify: true
+  include_exchange_rate: true
+  include_facebook_ads: true
+  include_flashtalking: true
+  include_gemius: true
+  include_google_ads: true
+  include_google_ads_youtube: true
+  include_google_analytics_4: true
+  include_google_cm360: true
+  include_google_dv360: true
+  include_google_dv360_youtube: true
+  include_google_sa360: true
+  include_ias: true
+  include_line_ads: true
+  include_linkedin: true
+  include_microsoft_ads: true
+  include_pinterest: true
+  include_reddit: true
+  include_site_serve: true
+  include_sklik: true
+  include_snapchat: true
+  include_teads: true
+  include_tiktok: true
+  include_twitter_ads: true
+  include_ttd: true
+  include_xandr: true
+  include_taxonomy: true
+
+  # Site Serve variables
+  include_ssi_standard: true
+
+  ### Budget-CSS Variables ###
+  # css providers
+  include_planning_spreadsheet: true
+  include_xaxis: true
+  include_olive: true
+  include_prisma: true
+  include_spain: true
+  include_lumina: true
+  include_halo: true
+  include_media_plan: true
+
+  centralized_location:
+    olive: true
+    prisma: true
+
+  # Below variables define mapping process details
+  css_mapping:
+    adform:
+      enabled: true
+      source_model: dim_adform__media_buy
+      line_item_id_field: media_buy_id
+      date_or_time_field: insertion_timestamp
+    amazon_dsp:
+      enabled: true
+      source_model: stg_amazon_dsp__ad
+      creative_id_field: creative_id
+      creative_name_field: creative_name
+      line_item_id_field: media_buy_id
+      line_item_name_field: media_buy_name
+      campaign_name_field: campaign_name
+      date_or_time_field: event_date
+    google_cm360:
+      enabled: true
+      source_model: stg_google_cm360__ad
+      placement_id_field: media_buy_id
+      placement_name_field: media_buy_name
+      placement_external_id_field: placement_external_id
+      campaign_name_field: campaign_name
+      date_or_time_field: event_date
+    google_dv360:
+      enabled: true
+      source_model: stg_google_dv360__ad_conversion
+      creative_id_field: creative_id
+      creative_name_field: creative_name
+      line_item_id_field: media_buy_id
+      line_item_name_field: media_buy_name
+      insertion_order_id_field: campaign_id
+      insertion_order_name_field: campaign_name
+      cm360_placement_id_field: cm360_placement_id
+      budget_segment_name_field: campaign_budget_segment_name
+      date_or_time_field: event_date
+    google_dv360_youtube:
+      enabled: true
+      source_model: stg_google_dv360_youtube__adgroup__video
+      line_item_id_field: media_buy_id
+      line_item_name_field: media_buy_name
+      insertion_order_id_field: campaign_id
+      insertion_order_name_field: campaign_name
+      date_or_time_field: event_date
+    google_ads:
+      enabled: true
+      source_model: stg_google_ads__ad_dim
+      ad_id_field: creative_id
+      ad_group_id_field: media_buy_id
+      ad_tracking_url_template_field: creative_tracking_url_template
+      ad_name_field: creative_name
+      ad_group_name_field: media_buy_name
+      campaign_id_field: campaign_id
+      campaign_name_field: campaign_name
+      date_or_time_field: insertion_timestamp
+    google_ads_campaign:
+      enabled: true
+      source_model: stg_google_ads__campaign_dim
+      campaign_id_field: campaign_id
+      campaign_name_field: campaign_name
+      date_or_time_field: insertion_timestamp
+    google_sa360:
+      enabled: true
+    facebook:
+      enabled: true
+      source_model: stg_facebook_ads__ad_dim
+      ad_id_field: creative_id
+      ad_name_field: creative_name
+      ad_set_name_field: media_buy_name
+      url_tags_field: creative_url_tags
+      campaign_id_field: campaign_id
+      campaign_name_field: campaign_name
+      date_or_time_field: insertion_timestamp
+    linkedin:
+      enabled: true
+      source_model: stg_linkedin__ad
+      creative_id_field: creative_id
+      creative_name_field: creative_name
+      campaign_id_field: campaign_id
+      campaign_name_field: campaign_name
+      date_or_time_field: event_date
+    microsoft_ads:
+      enabled: true
+      source_model: dim_microsoft_ads__campaign
+      campaign_id_field: campaign_id
+      campaign_name_field: campaign_name
+      date_or_time_field: insertion_timestamp
+    pinterest:
+      enabled: true
+      source_model: stg_pinterest__ad
+      ad_id_field: creative_id
+      ad_name_field: creative_name
+      ad_group_name_field: media_buy_name
+      campaign_id_field: campaign_id
+      campaign_name_field: campaign_name
+      date_or_time_field: event_date
+    reddit:
+      enabled: true
+      source_model: stg_reddit__ad
+      ad_id_field: creative_id
+      ad_name_field: creative_name
+      ad_group_name_field: media_buy_name
+      campaign_id_field: campaign_id
+      campaign_name_field: campaign_name
+      date_or_time_field: event_date
+    snapchat:
+      enabled: true
+      source_model: dim_snapchat__entity_hierarchy
+      ad_id_field: creative_id
+      ad_name_field: creative_name
+      ad_squad_name_field: media_buy_name
+      campaign_name_field: campaign_name
+      date_or_time_field: insertion_timestamp
+    tiktok:
+      enabled: true
+      source_model: dim_tiktok__entity_hierarchy
+      ad_id_field: creative_id
+      ad_name_field: creative_name
+      ad_group_name_field: media_buy_name
+      campaign_id_field: campaign_id
+      campaign_name_field: campaign_name
+      date_or_time_field: insertion_timestamp
+    ttd:
+      enabled: true
+      source_model: stg_ttd__ad
+      creative_id_field: creative_id
+      ad_group_id_field: media_buy_id
+      creative_name_field: creative_name
+      ad_group_name_field: media_buy_name
+      campaign_name_field: campaign_name
+      date_or_time_field: event_date
+    twitter:
+      enabled: true
+      source_model: stg_twitter_ads__ad
+      line_item_id_field: media_buy_id
+      line_item_name_field: media_buy_name
+      campaign_name_field: campaign_name
+      campaign_id_field: campaign_id
+      tracking_tag_url_field: media_buy_tracking_tags
+      date_or_time_field: event_date
+    xandr:
+      enabled: true
+      source_model: stg_xandr__ad_conversion
+      line_item_id_field: line_item_id
+      line_item_name_field: line_item_name
+      insertion_order_id_field: insertion_order_id
+      insertion_order_name_field: insertion_order_name
+      date_or_time_field: event_date
+    amendments:
+      enabled: true
+    site_served:
+      enabled: true
+      source_model: fct_site_serve__standard__ad
+      css_join_id_field: platform_css_join_id
+
+  # Olive Spots sources
+  olive_spots:
+    source_model:
+    cm360_advertiser_id_field:
+    cm360_account_id_field:
+
+  # Spend-related variables
+  calculated_spend:
+    enabled: true
+    process_unreconciled_plans_only: false
+    source_model: mrt_multi_platform__ad
+    ad_platform_mapping_id: platform_css_join_id
+    ad_platform_event_date: event_date
+    ad_platform_spend: costs_local
+    ad_platform_impressions: impressions
+    ad_platform_clicks: clicks
+    ad_platform_video_completions: video_completions
+    ad_platform_conversions: conversions
+    ad_platform_engagements: engagements
+    ad_platform_interactions: engagements_viral
+    ad_platform_video_views: video_views
+    ad_platform_viewable_impressions: impressions_viewable
+    ad_platform_listen_completions:
+    ad_platform_budget_amount: platform_budget_amount
+    ad_platform_budget_start_date: platform_budget_start_date
+    ad_platform_budget_end_date: platform_budget_end_date
+    ad_platform_budget_source_id: platform_budget_source_id
+    # Site-served related variables
+    ad_platform_data_source: data_source
+    ad_platform_media_buy_id: media_buy_id
+    ad_platform_creative_id: creative_id
+    ad_platform_creative_name: creative_name
+    ad_platform_video_completions_25_perc: video_completions_25_perc
+    ad_platform_video_completions_50_perc: video_completions_50_perc
+    ad_platform_video_completions_75_perc: video_completions_75_perc
+  ### The end of Budget-CSS variables definition ###
+
+  # Base Currency for Exchange Rate Conversion (Default: USD)
+  base_currency: "USD"
+
+  # Feature: Lookup Mapping Variables
+  include_data_mapping_report_friendly_names: true
+  include_data_mapping_data_hygiene: true
+  include_data_classification_data_grouping: true
+
+  # Feature: CM360 Site Exclusion Over
+  include_default_cm360_site_exclusion: true
+
+  platform_snapchat:
+    advertiser_lookup_dimension: advertiser_id
+    advertiser_lookup_source_column: advertiser_id
+
+# This setting configures which "profile" dbt uses for this project.
+profile: "shared_global_data_recipes"
+
+# These configurations specify where dbt should look for different types of files.
+# The `model-paths` config, for example, states that models in this project can be
+# found in the "models/" directory. You probably won't need to change these!
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:  # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+# Configuring models
+# Full documentation: https://docs.getdbt.com/docs/configuring-models
+
+models:
+  +persist_docs:
+    relation: true
+    columns: true
+
+seeds:
+  +persist_docs:
+    relation: true
+    columns: true

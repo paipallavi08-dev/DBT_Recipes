@@ -1,0 +1,28 @@
+---
+version: 2
+models:
+  - name: stg_google_ads__mcc_tree
+    description: 'Google Ads customer (account) dimension with hierarchy'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier based on the combination of:
+          advertiser_id
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: advertiser_id
+        description: "{{ doc('google_ads_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('google_ads_advertiser_name') }}"
+      - name: mcc_id
+        description: "{{ doc('google_ads_mcc_id') }}"
+      - name: time_zone
+        description: "{{ doc('google_ads_time_zone') }}"
+      - name: can_manage_clients
+        description: "{{ doc('google_ads_can_manage_clients') }}"
+      - name: table_suffix
+        description: "{{ doc('google_ads_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_insertion_timestamp') }}"

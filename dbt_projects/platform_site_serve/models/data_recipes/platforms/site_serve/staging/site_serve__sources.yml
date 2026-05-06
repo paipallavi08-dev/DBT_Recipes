@@ -1,0 +1,100 @@
+---
+version: 2
+sources:
+  - name: raw_ssi_standard
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_site_serve', false) and var('include_ssi_standard', false) }}"
+    tables:
+      - name: raw_ssi_standard_*
+      - name: raw_ssi_standard_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: delivery_date
+            data_type: string
+          - name: advertiser_name
+            data_type: string
+          - name: site_name
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: package_name
+            data_type: string
+          - name: prisma_placement_id
+            data_type: string
+          - name: ad_server_placement_id
+            data_type: string
+          - name: ad_server_placement_name
+            data_type: string
+          - name: creative_name
+            data_type: string
+          - name: currency
+            data_type: string
+          - name: cost_method
+            data_type: string
+          - name: buying_unit_type
+            data_type: string
+          - name: spend
+            data_type: numeric
+          - name: impressions
+            data_type: integer
+          - name: clicks
+            data_type: integer
+          - name: video_starts
+            data_type: integer
+          - name: video_first_quartiles
+            data_type: integer
+          - name: video_midpoints
+            data_type: integer
+          - name: video_third_quartiles
+            data_type: integer
+          - name: video_completes
+            data_type: integer
+          - name: groupm_billable_impressions
+            data_type: integer
+          - name: total_impressions_analyzed
+            data_type: integer
+          - name: filtered_impressions_analyzed
+            data_type: integer
+          - name: valid_impressions
+            data_type: integer
+          - name: groupm_measurable_impressions
+            data_type: integer
+          - name: groupm_viewable_impressions
+            data_type: integer
+          - name: buying_action_value
+            data_type: integer
+          - name: buying_action_description
+            data_type: string
+          - name: engagements
+            data_type: integer
+          - name: custom_action_1
+            data_type: integer
+          - name: custom_action_2
+            data_type: integer
+          - name: custom_action_3
+            data_type: integer
+          - name: custom_action_4
+            data_type: integer
+          - name: custom_action_5
+            data_type: integer
+          - name: custom_action_6
+            data_type: integer
+          - name: custom_action_7
+            data_type: integer
+          - name: custom_action_8
+            data_type: integer
+          - name: custom_action_9
+            data_type: integer
+          - name: custom_action_10
+            data_type: integer
+          - name: campaignid
+            data_type: string
+          - name: packageid
+            data_type: string
+          - name: adid
+            data_type: string
+          - name: creative_id
+            data_type: string
+          - name: creative_size
+            data_type: string

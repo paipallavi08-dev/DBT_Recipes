@@ -1,0 +1,130 @@
+---
+version: 2
+sources:
+  - name: raw_reddit
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_reddit', false) }}"
+    tables:
+      - name: raw_google-reddit_ad-performance_*
+      - name: raw_google-reddit_ad-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: account_id
+            data_type: string
+          - name: account_name
+            data_type: string
+          - name: account_click_attribution_window
+            data_type: string
+          - name: account_view_attribution_window
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: campaign_objective
+            data_type: string
+          - name: ad_group_id
+            data_type: string
+          - name: ad_group_name
+            data_type: string
+          - name: ad_group_start_time
+            data_type: string
+          - name: ad_group_end_time
+            data_type: string
+          - name: ad_group_goal_value
+            data_type: string
+          - name: ad_group_goal_type
+            data_type: string
+          - name: ad_group_bid_value
+            data_type: string
+          - name: ad_group_bid_type
+            data_type: string
+          - name: ad_id
+            data_type: string
+          - name: ad_name
+            data_type: string
+          - name: ad_click_url
+            data_type: string
+          - name: ad_post_id
+            data_type: string
+          - name: currency
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: spend
+            data_type: string
+          - name: video_watched_25_percent
+            data_type: string
+          - name: video_watched_50_percent
+            data_type: string
+          - name: video_watched_75_percent
+            data_type: string
+          - name: video_watched_100_percent
+            data_type: string
+          - name: video_started
+            data_type: string
+          - name: video_plays_expanded
+            data_type: string
+          - name: video_viewable_impressions
+            data_type: string
+          - name: conversion_add_to_cart_total_value
+            data_type: string
+          - name: conversion_add_to_wishlist_total_value
+            data_type: string
+          - name: conversion_lead_total_value
+            data_type: string
+          - name: conversion_purchase_total_value
+            data_type: string
+          - name: conversion_signup_total_value
+            data_type: string
+          - name: conversion_custom_total_value
+            data_type: string
+          - name: conversion_custom_event_1_total_value
+            data_type: string
+          - name: conversion_custom_event_2_total_value
+            data_type: string
+          - name: conversion_custom_event_3_total_value
+            data_type: string
+          - name: conversion_custom_event_4_total_value
+            data_type: string
+          - name: conversion_custom_event_5_total_value
+            data_type: string
+          - name: conversion_custom_event_6_total_value
+            data_type: string
+          - name: conversion_custom_event_7_total_value
+            data_type: string
+          - name: conversion_custom_event_8_total_value
+            data_type: string
+          - name: conversion_custom_event_9_total_value
+            data_type: string
+          - name: conversion_custom_event_10_total_value
+            data_type: string
+          - name: conversion_custom_event_11_total_value
+            data_type: string
+          - name: conversion_custom_event_12_total_value
+            data_type: string
+          - name: conversion_custom_event_13_total_value
+            data_type: string
+          - name: conversion_custom_event_14_total_value
+            data_type: string
+          - name: conversion_custom_event_15_total_value
+            data_type: string
+          - name: conversion_custom_event_16_total_value
+            data_type: string
+          - name: conversion_custom_event_17_total_value
+            data_type: string
+          - name: conversion_custom_event_18_total_value
+            data_type: string
+          - name: conversion_custom_event_19_total_value
+            data_type: string
+          - name: conversion_custom_event_20_total_value
+            data_type: string

@@ -1,0 +1,162 @@
+---
+version: 2
+models:
+  - name: stg_pinterest__ad
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, creative_id and table_suffix
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('pinterest_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('pinterest_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('pinterest_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('pinterest_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('pinterest_campaign_name') }}"
+      - name: campaign_category
+        description: "{{ doc('pinterest_campaign_category') }}"
+      - name: campaign_status
+        description: "{{ doc('pinterest_campaign_status') }}"
+      - name: campaign_end_date
+        description: "{{ doc('pinterest_campaign_end_date') }}"
+      - name: campaign_created_date
+        description: "{{ doc('pinterest_campaign_created_date') }}"
+      - name: campaign_start_date
+        description: "{{ doc('pinterest_campaign_start_date') }}"
+      - name: campaign_type
+        description: "{{ doc('pinterest_campaign_type') }}"
+      - name: media_buy_id
+        description: "{{ doc('pinterest_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('pinterest_media_buy_name') }}"
+      - name: media_buy_budget_type
+        description: "{{ doc('pinterest_media_buy_budget_type') }}"
+      - name: media_buy_type
+        description: "{{ doc('pinterest_media_buy_type') }}"
+      - name: creative_id
+        description: "{{ doc('pinterest_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('pinterest_creative_name') }}"
+      - name: creative_type
+        description: "{{ doc('pinterest_creative_type') }}"
+      - name: creative_click_url
+        description: "{{ doc('pinterest_creative_click_url') }}"
+      - name: creative_status
+        description: "{{ doc('pinterest_creative_status') }}"
+      - name: currency
+        description: "{{ doc('pinterest_currency') }}"
+      - name: costs
+        description: "{{ doc('pinterest_costs') }}"
+      - name: costs_in_dollar
+        description: "{{ doc('pinterest_costs_in_dollar') }}"
+      - name: paid_saves
+        description: "{{ doc('pinterest_paid_saves') }}"
+      - name: earned_saves
+        description: "{{ doc('pinterest_earned_saves') }}"
+      - name: link_clicks
+        description: "{{ doc('pinterest_link_clicks') }}"
+      - name: outbound_clicks
+        description: "{{ doc('pinterest_outbound_clicks') }}"
+      - name: paid_clicks
+        description: "{{ doc('pinterest_paid_clicks') }}"
+      - name: earned_clicks
+        description: "{{ doc('pinterest_earned_clicks') }}"
+      - name: earned_impressions
+        description: "{{ doc('pinterest_earned_impressions') }}"
+      - name: engagements
+        description: "{{ doc('pinterest_engagements') }}"
+      - name: leads
+        description: "{{ doc('pinterest_leads') }}"
+      - name: landing_page_views
+        description: "{{ doc('pinterest_landing_page_views') }}"
+      - name: conversion_quantity_from_page_visit_clicks
+        description: "{{ doc('pinterest_conversion_quantity_from_page_visit_clicks') }}"
+      - name: total_inapp_app_install
+        description: "{{ doc('pinterest_total_inapp_app_install') }}"
+      - name: cpm_in_dollar
+        description: "{{ doc('pinterest_cpm_in_dollar') }}"
+      - name: cpm_in_micro_dollar
+        description: "{{ doc('pinterest_cpm_in_micro_dollar') }}"
+      - name: cost_per_2second_50percent_viewability_video_view
+        description: "{{ doc('pinterest_cost_per_2second_50percent_viewability_video_view') }}"
+      - name: cost_per_at_least_95percent_completed_video_view
+        description: "{{ doc('pinterest_cost_per_at_least_95percent_completed_video_view') }}"
+      - name: cost_per_completed_video_view
+        description: "{{ doc('pinterest_cost_per_completed_video_view') }}"
+      - name: inapp_app_install_cost_per_action
+        description: "{{ doc('pinterest_inapp_app_install_cost_per_action') }}"
+      - name: pinterest_checkout_cost_per_action
+        description: "{{ doc('pinterest_pinterest_checkout_cost_per_action') }}"
+      - name: revenue
+        description: "{{ doc('pinterest_revenue') }}"
+      - name: conversions
+        description: "{{ doc('pinterest_conversions') }}"
+      - name: post_click_checkout_conversions
+        description: "{{ doc('pinterest_post_click_checkout_conversions') }}"
+      - name: post_click_add_to_cart_conversions
+        description: "{{ doc('pinterest_post_click_add_to_cart_conversions') }}"
+      - name: post_click_page_visit_conversions
+        description: "{{ doc('pinterest_post_click_page_visit_conversions') }}"
+      - name: post_click_custom_conversions
+        description: "{{ doc('pinterest_post_click_custom_conversions') }}"
+      - name: post_impression_checkout_conversions
+        description: "{{ doc('pinterest_post_impression_checkout_conversions') }}"
+      - name: post_impression_add_to_cart_conversions
+        description: "{{ doc('pinterest_post_impression_add_to_cart_conversions') }}"
+      - name: post_impression_page_visit_conversions
+        description: "{{ doc('pinterest_post_impression_page_visit_conversions') }}"
+      - name: post_impression_custom_conversions
+        description: "{{ doc('pinterest_post_impression_custom_conversions') }}"
+      - name: post_click_checkout_revenue
+        description: "{{ doc('pinterest_post_click_checkout_revenue') }}"
+      - name: post_click_add_to_cart_revenue
+        description: "{{ doc('pinterest_post_click_add_to_cart_revenue') }}"
+      - name: post_click_page_visit_revenue
+        description: "{{ doc('pinterest_post_click_page_visit_revenue') }}"
+      - name: post_click_custom_revenue
+        description: "{{ doc('pinterest_post_click_custom_revenue') }}"
+      - name: post_impression_checkout_revenue
+        description: "{{ doc('pinterest_post_impression_checkout_revenue') }}"
+      - name: post_impression_add_to_cart_revenue
+        description: "{{ doc('pinterest_post_impression_add_to_cart_revenue') }}"
+      - name: post_impression_page_visit_revenue
+        description: "{{ doc('pinterest_post_impression_page_visit_revenue') }}"
+      - name: post_impression_custom_revenue
+        description: "{{ doc('pinterest_post_impression_custom_revenue') }}"
+      - name: video_completions_25_perc
+        description: "{{ doc('pinterest_video_completions_25_perc') }}"
+      - name: video_completions_50_perc
+        description: "{{ doc('pinterest_video_completions_50_perc') }}"
+      - name: video_completions_75_perc
+        description: "{{ doc('pinterest_video_completions_75_perc') }}"
+      - name: video_completions
+        description: "{{ doc('pinterest_video_completions') }}"
+      - name: video_views
+        description: "{{ doc('pinterest_video_views') }}"
+      - name: video_length
+        description: "{{ doc('pinterest_video_length') }}"
+      - name: table_suffix
+        description: "{{ doc('pinterest_table_suffix') }}"
+      - name: paid_impressions
+        description: "{{ doc('pinterest_paid_impressions') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('pinterest_insertion_timestamp') }}"
+      - name: media_buy_start_date
+        description: "{{ doc('pinterest_media_buy_start_date') }}"
+      - name: media_buy_end_date
+        description: "{{ doc('pinterest_media_buy_end_date') }}"
+      - name: media_buy_billing_event
+        description: "{{ doc('pinterest_media_buy_billing_event') }}"

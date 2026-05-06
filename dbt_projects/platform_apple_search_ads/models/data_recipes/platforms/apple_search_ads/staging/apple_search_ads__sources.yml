@@ -1,0 +1,403 @@
+---
+version: 2
+sources:
+  - name: raw_apple_search_ads
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_apple_search_ads', false) }}"
+    tables:
+      - name: raw_apple-search-ads_ad-performance_*
+      - name: raw_apple-search-ads_ad-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: orgid
+            data_type: string
+          - name: campaignid
+            data_type: string
+          - name: adgroupid
+            data_type: string
+          - name: adid
+            data_type: string
+          - name: adname
+            data_type: string
+          - name: adservingstatereasons
+            data_type: string
+          - name: creativetype
+            data_type: string
+          - name: tapinstallrate
+            data_type: string
+          - name: tapthroughrate
+            data_type: string
+          - name: countryorregion
+            data_type: string
+          - name: language
+            data_type: string
+          - name: date
+            data_type: date
+          - name: impressions
+            data_type: string
+          - name: tapinstalls
+            data_type: string
+          - name: viewinstalls
+            data_type: string
+          - name: latoninstalls
+            data_type: string
+          - name: localspend_amount
+            data_type: string
+          - name: localspend_currency
+            data_type: string
+          - name: modificationtime
+            data_type: string
+          - name: tapnewdownloads
+            data_type: string
+          - name: tapredownloads
+            data_type: string
+          - name: taps
+            data_type: string
+          - name: status
+            data_type: string
+          - name: displaystatus
+            data_type: string
+          - name: creationtime
+            data_type: string
+          - name: deleted
+            data_type: string
+      - name: raw_apple-search-ads_adgroup-device-performance_*
+      - name: raw_apple-search-ads_adgroup-device-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: organizationid
+            data_type: string
+          - name: organizationname
+            data_type: string
+          - name: adgroupid
+            data_type: string
+          - name: adgroupname
+            data_type: string
+          - name: tapinstallrate
+            data_type: string
+          - name: countriesorregions
+            data_type: string
+          - name: date
+            data_type: date
+          - name: impressions
+            data_type: string
+          - name: tapinstalls
+            data_type: string
+          - name: localspend_amount
+            data_type: string
+          - name: localspend_currency
+            data_type: string
+          - name: tapnewdownloads
+            data_type: string
+          - name: tapredownloads
+            data_type: string
+          - name: taps
+            data_type: string
+          - name: adgroup_targetingdimensions_age
+            data_type: string
+          - name: adgroup_targetingdimensions_country
+            data_type: string
+          - name: adgroup_targetingdimensions_deviceclass
+            data_type: string
+          - name: adgroup_targetingdimensions_gender
+            data_type: string
+          - name: adgroup_targetingdimensions_locality
+            data_type: string
+          - name: campaign_starttime
+            data_type: string
+          - name: campaign_endtime
+            data_type: string
+          - name: deviceclass
+            data_type: string
+          - name: campaign_status
+            data_type: string
+          - name: adgroup_deleted
+            data_type: string
+          - name: adgroup_endtime
+            data_type: string
+          - name: adgroup_starttime
+            data_type: string
+          - name: adgroup_status
+            data_type: string
+          - name: adgroup_servingstatus
+            data_type: string
+          - name: adgroup_displaystatus
+            data_type: string
+          - name: adgroup_automatedkeywordsoptin
+            data_type: string
+          - name: campaign_budgetamount_amount
+            data_type: string
+          - name: campaign_budgetamount_currency
+            data_type: string
+          - name: campaign_adchanneltype
+            data_type: string
+          - name: viewinstalls
+            data_type: string
+          - name: campaignid
+            data_type: string
+          - name: campaignname
+            data_type: string
+
+      - name: raw_apple-search-ads_age-range_*
+      - name: raw_apple-search-ads_age-range_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: organizationid
+            data_type: string
+          - name: organizationname
+            data_type: string
+          - name: adgroupid
+            data_type: string
+          - name: adgroupname
+            data_type: string
+          - name: tapinstallrate
+            data_type: string
+          - name: countriesorregions
+            data_type: string
+          - name: date
+            data_type: date
+          - name: impressions
+            data_type: string
+          - name: tapinstalls
+            data_type: string
+          - name: localspend_amount
+            data_type: string
+          - name: localspend_currency
+            data_type: string
+          - name: tapnewdownloads
+            data_type: string
+          - name: tapredownloads
+            data_type: string
+          - name: taps
+            data_type: string
+          - name: adgroup_targetingdimensions_age
+            data_type: string
+          - name: adgroup_targetingdimensions_country
+            data_type: string
+          - name: adgroup_targetingdimensions_deviceclass
+            data_type: string
+          - name: adgroup_targetingdimensions_gender
+            data_type: string
+          - name: adgroup_targetingdimensions_locality
+            data_type: string
+          - name: campaign_starttime
+            data_type: string
+          - name: campaign_endtime
+            data_type: string
+          - name: campaign_status
+            data_type: string
+          - name: agerange
+            data_type: string
+          - name: adgroup_starttime
+            data_type: string
+          - name: adgroup_endtime
+            data_type: string
+          - name: adgroup_deleted
+            data_type: string
+          - name: adgroup_displaystatus
+            data_type: string
+          - name: adgroup_servingstatus
+            data_type: string
+          - name: adgroup_status
+            data_type: string
+          - name: adgroup_automatedkeywordsoptin
+            data_type: string
+          - name: campaign_budgetamount_amount
+            data_type: string
+          - name: campaign_budgetamount_currency
+            data_type: string
+          - name: campaign_adchanneltype
+            data_type: string
+          - name: viewinstalls
+            data_type: string
+          - name: campaignid
+            data_type: string
+          - name: campaignname
+            data_type: string
+
+      - name: raw_apple-search-ads_gender_*
+      - name: raw_apple-search-ads_gender_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: organizationid
+            data_type: string
+          - name: organizationname
+            data_type: string
+          - name: adgroupid
+            data_type: string
+          - name: adgroupname
+            data_type: string
+          - name: tapinstallrate
+            data_type: string
+          - name: countriesorregions
+            data_type: string
+          - name: date
+            data_type: date
+          - name: impressions
+            data_type: string
+          - name: tapinstalls
+            data_type: string
+          - name: localspend_amount
+            data_type: string
+          - name: localspend_currency
+            data_type: string
+          - name: tapnewdownloads
+            data_type: string
+          - name: tapredownloads
+            data_type: string
+          - name: taps
+            data_type: string
+          - name: adgroup_targetingdimensions_age
+            data_type: string
+          - name: adgroup_targetingdimensions_country
+            data_type: string
+          - name: adgroup_targetingdimensions_deviceclass
+            data_type: string
+          - name: adgroup_targetingdimensions_gender
+            data_type: string
+          - name: adgroup_targetingdimensions_locality
+            data_type: string
+          - name: campaign_starttime
+            data_type: string
+          - name: campaign_endtime
+            data_type: string
+          - name: campaign_status
+            data_type: string
+          - name: gender
+            data_type: string
+          - name: adgroup_displaystatus
+            data_type: string
+          - name: adgroup_servingstatus
+            data_type: string
+          - name: adgroup_status
+            data_type: string
+          - name: adgroup_starttime
+            data_type: string
+          - name: adgroup_endtime
+            data_type: string
+          - name: adgroup_deleted
+            data_type: string
+          - name: adgroup_automatedkeywordsoptin
+            data_type: string
+          - name: campaign_budgetamount_amount
+            data_type: string
+          - name: campaign_budgetamount_currency
+            data_type: string
+          - name: campaign_adchanneltype
+            data_type: string
+          - name: viewinstalls
+            data_type: string
+          - name: campaignid
+            data_type: string
+          - name: campaignname
+            data_type: string
+
+      - name: raw_apple-search-ads_keyword-device-performance_*
+      - name: raw_apple-search-ads_keyword-device-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: organizationid
+            data_type: string
+          - name: organizationname
+            data_type: string
+          - name: adgroupdeleted
+            data_type: string
+          - name: adgroupid
+            data_type: string
+          - name: adgroupname
+            data_type: string
+          - name: tapinstallrate
+            data_type: string
+          - name: date
+            data_type: date
+          - name: deleted
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: tapinstalls
+            data_type: string
+          - name: keyword
+            data_type: string
+          - name: keyworddisplaystatus
+            data_type: string
+          - name: keywordid
+            data_type: string
+          - name: keywordstatus
+            data_type: string
+          - name: localspend_amount
+            data_type: string
+          - name: localspend_currency
+            data_type: string
+          - name: matchtype
+            data_type: string
+          - name: modificationtime
+            data_type: string
+          - name: tapnewdownloads
+            data_type: string
+          - name: tapredownloads
+            data_type: string
+          - name: taps
+            data_type: string
+          - name: deviceclass
+            data_type: string
+          - name: adgroup_starttime
+            data_type: string
+          - name: campaign_starttime
+            data_type: string
+          - name: adgroup_endtime
+            data_type: string
+          - name: campaign_endtime
+            data_type: string
+          - name: adgroup_targetingdimensions_deviceclass
+            data_type: string
+          - name: adgroup_targetingdimensions_country
+            data_type: string
+          - name: campaign_status
+            data_type: string
+          - name: adgroup_targetingdimensions_age
+            data_type: string
+          - name: adgroup_targetingdimensions_gender
+            data_type: string
+          - name: adgroup_displaystatus
+            data_type: string
+          - name: adgroup_servingstatus
+            data_type: string
+          - name: adgroup_status
+            data_type: string
+          - name: adgroup_targetingdimensions_locality
+            data_type: string
+          - name: adgroup_automatedkeywordsoptin
+            data_type: string
+          - name: campaign_budgetamount_amount
+            data_type: string
+          - name: campaign_budgetamount_currency
+            data_type: string
+          - name: campaign_adchanneltype
+            data_type: string
+          - name: viewinstalls
+            data_type: string
+          - name: campaignid
+            data_type: string
+          - name: campaignname
+            data_type: string

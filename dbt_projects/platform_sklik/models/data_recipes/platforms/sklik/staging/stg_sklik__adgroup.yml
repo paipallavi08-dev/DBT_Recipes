@@ -1,0 +1,48 @@
+---
+version: 2
+models:
+  - name: stg_sklik__adgroup
+    description: 'Staging table for Sklik Adgroup performance data'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("sklik_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("sklik_advertiser_id") }}'
+      - name: advertiser_name
+        description: '{{ doc("sklik_advertiser_name") }}'
+      - name: campaign_id
+        description: '{{ doc("sklik_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("sklik_campaign_name") }}'
+      - name: media_buy_id
+        description: '{{ doc("sklik_media_buy_id") }}'
+      - name: media_buy_name
+        description: '{{ doc("sklik_media_buy_name") }}'
+      - name: granularity
+        description: '{{ doc("sklik_granularity") }}'
+      - name: currency
+        description: '{{ doc("sklik_currency") }}'
+      - name: costs
+        description: '{{ doc("sklik_costs") }}'
+      - name: clicks
+        description: '{{ doc("sklik_clicks") }}'
+      - name: impressions
+        description: '{{ doc("sklik_impressions") }}'
+      - name: conversions
+        description: '{{ doc("sklik_conversions") }}'
+      - name: conversions_value
+        description: '{{ doc("sklik_conversions_value") }}'
+      - name: position
+        description: '{{ doc("sklik_position") }}'
+      - name: table_suffix
+        description: '{{ doc("sklik_table_suffix") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("sklik_insertion_timestamp") }}'

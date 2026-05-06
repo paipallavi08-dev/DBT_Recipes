@@ -1,0 +1,102 @@
+---
+version: 2
+sources:
+  - name: raw_criteo
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_criteo', false) }}"
+    tables:
+      - name: raw_criteo_ad-performance_*
+      - name: raw_criteo_ad-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: day
+              data_type: date
+        columns:
+          - name: campaignid
+            data_type: string
+          - name: adid
+            data_type: string
+          - name: marketingobjective
+            data_type: string
+          - name: category
+            data_type: string
+          - name: marketingobjectiveid
+            data_type: string
+          - name: advertiserid
+            data_type: string
+          - name: adsetid
+            data_type: string
+          - name: ad
+            data_type: string
+          - name: advertiser
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: adset
+            data_type: string
+          - name: day
+            data_type: date
+          - name: device
+            data_type: string
+          - name: categoryid
+            data_type: string
+          - name: currency
+            data_type: string
+          - name: omnichannelrevenuepc30d
+            data_type: string
+          - name: salespc30dpv24h
+            data_type: string
+          - name: costperinstall
+            data_type: string
+          - name: salesallpv24h
+            data_type: string
+          - name: revenuegeneratedpc30d
+            data_type: string
+          - name: postinstallsales
+            data_type: string
+          - name: advertisercost
+            data_type: string
+          - name: appinstalls
+            data_type: string
+          - name: postinstallcostofsale
+            data_type: string
+          - name: revenuegeneratedallpc30dpv24h
+            data_type: string
+          - name: installrate
+            data_type: string
+          - name: displays
+            data_type: string
+          - name: revenuegeneratedpv24h
+            data_type: string
+          - name: revenuegeneratedallclientattribution
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: postinstallconversionrate
+            data_type: string
+          - name: salesallpc30d
+            data_type: string
+          - name: adset_frequencycapping_maximumimpressions
+            data_type: string
+          - name: adset_type
+            data_type: string
+          - name: qualified_visits
+            data_type: string
+      - name: raw_criteo_campaign-reach-and-frequency_*
+      - name: raw_criteo_campaign-reach-and-frequency_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: advertiserid
+            data_type: string
+          - name: advertiser
+            data_type: string
+          - name: campaignid
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: displays
+            data_type: string
+          - name: reach
+            data_type: string

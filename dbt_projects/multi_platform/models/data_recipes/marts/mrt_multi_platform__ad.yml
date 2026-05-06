@@ -1,0 +1,317 @@
+---
+version: 2
+models:
+  - name: mrt_multi_platform__ad
+    description: 'A view created for the Budget-CSS package to support cost calculations, leveraging data from the fct_multi_platform__ad model'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each event.
+          This key is generated based on the combination of;
+          event_date, entity_hierarchy_id, platform_id, platform_css_join_id, advertiser_id, campaign_id, media_buy_id, creative_id,
+          site_id, device_id, exchange_id, platform_attributes_id, currency_local and currency_base.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: data_source
+        description: "{{ doc('multi_platform_data_source') }}"
+      - name: is_direct_buy
+        description: "{{ doc('multi_platform_is_direct_buy') }}"
+      - name: entity_hierarchy_id
+        description: "{{ doc('multi_platform_entity_hierarchy_id') }}"
+      - name: platform_css_join_id
+        description: "{{ doc('multi_platform_platform_css_join_id') }}"
+      - name: platform_id
+        description: "{{ doc('multi_platform_platform_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__platform')
+              field: platform_id
+              config:
+                severity: warn
+      - name: platform
+        description: "{{ doc('multi_platform_platform') }}"
+      - name: event_date
+        description: "{{ doc('multi_platform_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('multi_platform_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+      - name: campaign_id
+        description: "{{ doc('multi_platform_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+      - name: media_buy_id
+        description: "{{ doc('multi_platform_media_buy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+      - name: creative_id
+        description: "{{ doc('multi_platform_creative_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__creative')
+              field: creative_id
+              config:
+                severity: warn
+      - name: creative_name
+        description: "{{ doc('multi_platform_creative_name') }}"
+      - name: site_id
+        description: "{{ doc('multi_platform_site_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__site')
+              field: site_id
+              config:
+                severity: warn
+      - name: device_id
+        description: "{{ doc('multi_platform_device_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__device')
+              field: device_id
+              config:
+                severity: warn
+      - name: exchange_id
+        description: "{{ doc('multi_platform_exchange_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__exchange')
+              field: exchange_id
+              config:
+                severity: warn
+      - name: platform_attributes_id
+        description: "{{ doc('multi_platform_platform_attributes_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__platform_attributes')
+              field: platform_attributes_id
+              config:
+                severity: warn
+      - name: currency_local
+        description: "{{ doc('multi_platform_currency_local') }}"
+      - name: currency_base
+        description: "{{ doc('multi_platform_currency_base') }}"
+      - name: exchange_rate_base
+        description: "{{ doc('exchange_rate_exchange_rate') }}"
+      - name: platform_budget_amount
+        description: "{{ doc('multi_platform_budget_amount') }}"
+      - name: platform_budget_start_date
+        description: "{{ doc('multi_platform_budget_start_date') }}"
+      - name: platform_budget_end_date
+        description: "{{ doc('multi_platform_budget_end_date') }}"
+      - name: platform_budget_source_id
+        description: "{{ doc('multi_platform_budget_source_id') }}"
+      - name: impressions
+        description: "{{ doc('multi_platform_impressions') }}"
+      - name: impressions_viewable
+        description: "{{ doc('multi_platform_impressions_viewable') }}"
+      - name: groupm_billable_impressions
+        description: "{{ doc('multi_platform_groupm_billable_impressions') }}"
+      - name: groupm_measurable_impressions
+        description: "{{ doc('multi_platform_groupm_measurable_impressions') }}"
+      - name: groupm_viewable_impressions
+        description: "{{ doc('multi_platform_groupm_viewable_impressions') }}"
+      - name: total_impressions_analyzed
+        description: "{{ doc('multi_platform_total_impressions_analyzed') }}"
+      - name: filtered_impressions_analyzed
+        description: "{{ doc('multi_platform_filtered_impressions_analyzed') }}"
+      - name: valid_impressions
+        description: "{{ doc('multi_platform_valid_impressions') }}"
+      - name: buying_action_value
+        description: "{{ doc('multi_platform_buying_action_value') }}"
+      - name: impressions_measurable
+        description: "{{ doc('multi_platform_impressions_measurable') }}"
+      - name: impressions_analyzed
+        description: "{{ doc('multi_platform_impressions_analyzed') }}"
+      - name: frequency
+        description: "{{ doc('multi_platform_frequency') }}"
+      - name: earned_impressions
+        description: "{{ doc('multi_platform_earned_impressions') }}"
+      - name: qualified_impressions
+        description: "{{ doc('multi_platform_qualified_impressions') }}"
+      - name: clicks
+        description: "{{ doc('multi_platform_clicks') }}"
+      - name: link_clicks
+        description: "{{ doc('multi_platform_link_clicks') }}"
+      - name: inline_link_clicks
+        description: "{{ doc('multi_platform_inline_link_clicks') }}"
+      - name: outbound_clicks
+        description: "{{ doc('multi_platform_outbound_clicks') }}"
+      - name: action_clicks
+        description: "{{ doc('multi_platform_action_clicks') }}"
+      - name: display_time
+        description: "{{ doc('multi_platform_display_time') }}"
+      - name: app_installs
+        description: "{{ doc('multi_platform_app_installs') }}"
+      - name: paid_saves
+        description: "{{ doc('multi_platform_paid_saves') }}"
+      - name: earned_saves
+        description: "{{ doc('multi_platform_earned_saves') }}"
+      - name: earned_clicks
+        description: "{{ doc('multi_platform_earned_clicks') }}"
+      - name: app_clicks
+        description: "{{ doc('multi_platform_app_clicks') }}"
+      - name: engagements
+        description: "{{ doc('multi_platform_engagements') }}"
+      - name: billed_engagements
+        description: "{{ doc('multi_platform_billed_engagements') }}"
+      - name: media_engagements
+        description: "{{ doc('multi_platform_media_engagements') }}"
+      - name: engagements_viral
+        description: "{{ doc('multi_platform_engagements_viral') }}"
+      - name: redeems
+        description: "{{ doc('multi_platform_redeems') }}"
+      - name: registrations
+        description: "{{ doc('multi_platform_registrations') }}"
+      - name: segment_add_to_cart
+        description: "{{ doc('multi_platform_segment_add_to_cart') }}"
+      - name: segment_purchase
+        description: "{{ doc('multi_platform_segment_purchase') }}"
+      - name: segment_view_content
+        description: "{{ doc('multi_platform_segment_view_content') }}"
+      - name: segment_omni_purchase
+        description: "{{ doc('multi_platform_segment_omni_purchase') }}"
+      - name: segment_omni_add_to_cart
+        description: "{{ doc('multi_platform_segment_omni_add_to_cart') }}"
+      - name: impressions_booked
+        description: "{{ doc('multi_platform_impressions_booked') }}"
+      - name: clicks_booked
+        description: "{{ doc('multi_platform_clicks_booked') }}"
+      - name: costs_booked_local
+        description: "{{ doc('multi_platform_costs_booked_local') }}"
+      - name: impressions_viewable_booked
+        description: "{{ doc('multi_platform_impressions_viewable_booked') }}"
+      - name: gmail_clicks_to_website
+        description: "{{ doc('multi_platform_gmail_clicks_to_website') }}"
+      - name: gmail_forwards
+        description: "{{ doc('multi_platform_gmail_forwards') }}"
+      - name: gmail_saves
+        description: "{{ doc('multi_platform_gmail_saves') }}"
+      - name: leads
+        description: "{{ doc('multi_platform_leads') }}"
+      - name: lead_form_opens
+        description: "{{ doc('multi_platform_lead_form_opens') }}"
+      - name: form_submissions_website
+        description: "{{ doc('multi_platform_form_submissions_website') }}"
+      - name: form_submissions_tiktok
+        description: "{{ doc('multi_platform_form_submissions_tiktok') }}"
+      - name: form_submissions_offline
+        description: "{{ doc('multi_platform_form_submissions_offline') }}"
+      - name: lead_generation_mail_contact_info_shares
+        description: "{{ doc('multi_platform_lead_generation_mail_contact_info_shares') }}"
+      - name: landing_page_views
+        description: "{{ doc('multi_platform_landing_page_views') }}"
+      - name: conversion_quantity_from_page_visit_clicks
+        description: "{{ doc('multi_platform_conversion_quantity_from_page_visit_clicks') }}"
+      - name: video_completions_25_perc
+        description: "{{ doc('multi_platform_video_completions_25_perc') }}"
+      - name: video_completions_50_perc
+        description: "{{ doc('multi_platform_video_completions_50_perc') }}"
+      - name: video_completions_75_perc
+        description: "{{ doc('multi_platform_video_completions_75_perc') }}"
+      - name: video_completions
+        description: "{{ doc('multi_platform_video_completions') }}"
+      - name: video_views
+        description: "{{ doc('multi_platform_video_views') }}"
+      - name: video_views_2_seconds
+        description: "{{ doc('multi_platform_video_views_2_seconds') }}"
+      - name: video_views_6_seconds
+        description: "{{ doc('multi_platform_video_views_6_seconds') }}"
+      - name: video_views_15_seconds
+        description: "{{ doc('multi_platform_video_views_15_seconds') }}"
+      - name: video_starts
+        description: "{{ doc('multi_platform_video_starts') }}"
+      - name: video_pauses
+        description: "{{ doc('multi_platform_video_pauses') }}"
+      - name: video_mutes
+        description: "{{ doc('multi_platform_video_mutes') }}"
+      - name: video_unmutes
+        description: "{{ doc('multi_platform_video_unmutes') }}"
+      - name: average_video_duration
+        description: "{{ doc('multi_platform_average_video_duration') }}"
+      - name: full_screen_video_plays
+        description: "{{ doc('multi_platform_full_screen_video_plays') }}"
+      - name: video_thruplay
+        description: "{{ doc('multi_platform_video_thruplay') }}"
+      - name: audio_views
+        description: "{{ doc('multi_platform_audio_views') }}"
+      - name: social_follows
+        description: "{{ doc('multi_platform_social_follows') }}"
+      - name: social_replies
+        description: "{{ doc('multi_platform_social_replies') }}"
+      - name: social_retweets
+        description: "{{ doc('multi_platform_social_retweets') }}"
+      - name: social_post_comments
+        description: "{{ doc('multi_platform_social_post_comments') }}"
+      - name: social_post_likes
+        description: "{{ doc('multi_platform_social_post_likes') }}"
+      - name: social_post_shares
+        description: "{{ doc('multi_platform_social_post_shares') }}"
+      - name: social_post_reactions
+        description: "{{ doc('multi_platform_social_post_reactions') }}"
+      - name: social_page_likes
+        description: "{{ doc('multi_platform_social_page_likes') }}"
+      - name: costs_local
+        description: "{{ doc('multi_platform_costs_local') }}"
+      - name: media_cost_local
+        description: "{{ doc('multi_platform_media_cost_local') }}"
+      - name: revenue_local
+        description: "{{ doc('multi_platform_revenue_local') }}"
+      - name: cost_per_app_install
+        description: "{{ doc('multi_platform_cost_per_app_install') }}"
+      - name: cost_per_completed_video_view
+        description: "{{ doc('multi_platform_cost_per_completed_video_view') }}"
+      - name: cost_per_at_least_95percent_completed_video_view
+        description: "{{ doc('multi_platform_cost_per_at_least_95percent_completed_video_view') }}"
+      - name: cost_per_2second_50percent_viewability_video_view
+        description: "{{ doc('multi_platform_cost_per_2second_50percent_viewability_video_view') }}"
+      - name: inapp_app_install_cost_per_action
+        description: "{{ doc('multi_platform_inapp_app_install_cost_per_action') }}"
+      - name: pinterest_checkout_cost_per_action
+        description: "{{ doc('multi_platform_pinterest_checkout_cost_per_action') }}"
+      - name: cpm_in_dollar
+        description: "{{ doc('multi_platform_cpm_in_dollar') }}"
+      - name: cpm_in_micro_dollar
+        description: "{{ doc('multi_platform_cpm_in_micro_dollar') }}"
+      - name: costs_in_dollar
+        description: "{{ doc('multi_platform_costs_in_dollar') }}"
+      - name: conversions
+        description: "{{ doc('multi_platform_conversions') }}"
+      - name: conversions_value_local
+        description: "{{ doc('multi_platform_conversions_value_local') }}"
+      - name: actions
+        description: "{{ doc('multi_platform_actions') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('multi_platform_post_impression_conversions') }}"
+      - name: purchases
+        description: "{{ doc('multi_platform_purchases') }}"
+      - name: cv_purchased
+        description: "{{ doc('multi_platform_cv_purchased') }}"
+      - name: interactions
+        description: "{{ doc('multi_platform_interactions') }}"
+      - name: store_visits
+        description: "{{ doc('multi_platform_store_visits') }}"
+      - name: visits
+        description: "{{ doc('multi_platform_visits') }}"
+      - name: result
+        description: "{{ doc('multi_platform_result') }}"
+      - name: engaged_views
+        description: "{{ doc('multi_platform_engaged_views') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('multi_platform_insertion_timestamp') }}"

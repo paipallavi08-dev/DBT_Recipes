@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_reddit__advertiser
+    description: 'Dimensional model for reddit ads advertiser'
+    columns:
+      - name: advertiser_id
+        description: '{{ doc("reddit_advertiser_id") }}'
+      - name: advertiser_name
+        description: '{{ doc("reddit_advertiser_name") }}'
+      - name: advertiser_name_harmonised
+        description: '{{ doc("reddit_advertiser_name_harmonised") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("reddit_insertion_timestamp") }}'

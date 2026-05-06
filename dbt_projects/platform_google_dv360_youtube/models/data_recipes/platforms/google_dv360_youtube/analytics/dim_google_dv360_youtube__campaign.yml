@@ -1,0 +1,28 @@
+---
+version: 2
+models:
+  - name: dim_google_dv360_youtube__campaign
+    description: "Each record in this table represents dimensions for campaigns."
+    columns:
+      - name: campaign_id
+        description: '{{ doc("google_dv360_youtube_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("google_dv360_youtube_campaign_name") }}'
+      - name: campaign_name_harmonised
+        description: '{{ doc("google_dv360_youtube_campaign_name_harmonised") }}'
+      - name: campaign_budget
+        description: '{{ doc("google_dv360_youtube_campaign_budget") }}'
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: campaign_partner_id
+        description: '{{ doc("google_dv360_youtube_campaign_partner_id") }}'
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: campaign_partner_name
+        description: '{{ doc("google_dv360_youtube_campaign_partner_name") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("google_dv360_youtube_insertion_timestamp") }}'

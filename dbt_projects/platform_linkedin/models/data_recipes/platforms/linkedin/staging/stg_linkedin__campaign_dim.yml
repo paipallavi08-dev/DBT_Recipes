@@ -1,0 +1,64 @@
+---
+version: 2
+models:
+  - name: stg_linkedin__campaign_dim
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+              A unique identifier assigned to each campaign.
+              This key is generated based on the combination of;
+              advertiser_id, media_buy_id, campaign_name and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: advertiser_id
+        description: "{{ doc('linkedin_advertiser_id') }}"
+      - name: media_buy_id
+        description: "{{ doc('linkedin_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('linkedin_media_buy_name') }}"
+      - name: campaign_name
+        description: "{{ doc('linkedin_campaign_name') }}"
+      - name: campaign_category
+        description: "{{ doc('linkedin_campaign_category') }}"
+      - name: campaign_status
+        description: "{{ doc('linkedin_campaign_status') }}"
+      - name: campaign_type
+        description: "{{ doc('linkedin_campaign_type') }}"
+      - name: campaign_budget
+        description: "{{ doc('linkedin_campaign_budget') }}"
+      - name: campaign_daily_budget_currency
+        description: "{{ doc('linkedin_campaign_daily_budget_currency') }}"
+      - name: campaign_start_date
+        description: "{{ doc('linkedin_campaign_start_date') }}"
+      - name: campaign_end_date
+        description: "{{ doc('linkedin_campaign_end_date') }}"
+      - name: campaign_start_time
+        description: "{{ doc('linkedin_campaign_start_time') }}"
+      - name: campaign_end_time
+        description: "{{ doc('linkedin_campaign_end_time') }}"
+      - name: campaign_serving_statuses
+        description: "{{ doc('linkedin_campaign_serving_statuses') }}"
+      - name: campaign_locale_country
+        description: "{{ doc('linkedin_campaign_locale_country') }}"
+      - name: campaign_locale_language
+        description: "{{ doc('linkedin_campaign_locale_language') }}"
+      - name: campaign_cost_type
+        description: "{{ doc('linkedin_campaign_cost_type') }}"
+      - name: campaign_unit_cost
+        description: "{{ doc('linkedin_campaign_unit_cost') }}"
+      - name: campaign_unit_cost_currency
+        description: "{{ doc('linkedin_campaign_unit_cost_currency') }}"
+      - name: change_audit_stamps_created_date
+        description: "{{ doc('linkedin_change_audit_stamps_created_date') }}"
+      - name: change_audit_stamps_created_time
+        description: "{{ doc('linkedin_change_audit_stamps_created_time') }}"
+      - name: table_suffix
+        description: "{{ doc('linkedin_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('linkedin_insertion_timestamp') }}"

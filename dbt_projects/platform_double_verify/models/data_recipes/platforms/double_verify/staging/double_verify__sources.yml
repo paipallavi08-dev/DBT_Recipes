@@ -1,0 +1,157 @@
+---
+version: 2
+
+sources:
+  - name: raw_double_verify
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_double_verify', false) }}"
+    tables:
+      - name: raw_double-verify_ads_*
+      - name: raw_double-verify_ads_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: media_type
+            data_type: string
+          - name: media_property
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: placement_name
+            data_type: string
+          - name: advertiser_name
+            data_type: string
+          - name: date
+            data_type: date
+          - name: device_delivery_type
+            data_type: string
+          - name: ad_server_placement_code
+            data_type: string
+          - name: placement_size
+            data_type: string
+          - name: brand_suitability_incidents
+            data_type: string
+          - name: out_of_geo_incidents
+            data_type: string
+          - name: out_of_geo_blocks
+            data_type: string
+          - name: fraud_sivt_free_ads
+            data_type: string
+          - name: requests
+            data_type: string
+          - name: brand_suitable_ads
+            data_type: string
+          - name: in_geo_ads
+            data_type: string
+          - name: brand_suitability_blocks
+            data_type: string
+          - name: fraud_sivt_incidents
+            data_type: string
+          - name: blocks
+            data_type: string
+          - name: monitored_ads
+            data_type: string
+          - name: authentic_ads
+            data_type: string
+          - name: measured_impressions
+            data_type: string
+          - name: fraud_sivt_blocks
+            data_type: string
+          - name: unique_incidents
+            data_type: string
+          - name: viewable_impressions
+            data_type: string
+          - name: completed_impressions
+            data_type: string
+          - name: q1_completed_impressions
+            data_type: string
+          - name: q2_completed_impressions
+            data_type: string
+          - name: q1_viewable_impressions
+            data_type: string
+          - name: q2_viewable_impressions
+            data_type: string
+          - name: q3_completed_impressions
+            data_type: string
+          - name: q4_viewable_impressions
+            data_type: string
+          - name: q3_viewable_impressions
+            data_type: string
+          - name: total_time__hr____authentic_viewable_impressions
+            data_type: string
+          - name: total_time__hr____viewable_impressions
+            data_type: string
+          - name: creative_code
+            data_type: string
+      - name: raw_double-verify_youtube_*
+      - name: raw_double-verify_youtube_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: media_type
+            data_type: string
+          - name: platform_account_id
+            data_type: string
+          - name: platform_account_name
+            data_type: string
+          - name: platform_campaign_id
+            data_type: string
+          - name: platform_campaign_name
+            data_type: string
+          - name: date
+            data_type: date
+          - name: advertiser_name
+            data_type: string
+          - name: platform_line_item_id
+            data_type: string
+          - name: platform_line_item_name
+            data_type: string
+          - name: audible_impressions
+            data_type: string
+          - name: authentic_viewable_impressions
+            data_type: string
+          - name: fraud_sivt_free_ads
+            data_type: string
+          - name: audible_viewable_impressions
+            data_type: string
+          - name: fraud_sivt_incidents
+            data_type: string
+          - name: monitored_ads
+            data_type: string
+          - name: authentic_ads
+            data_type: string
+          - name: viewable_impressions
+            data_type: string
+          - name: brand_safe_ads
+            data_type: string
+          - name: viewability_measured_impressions
+            data_type: string
+          - name: q1_completed_and_viewable_impressions
+            data_type: string
+          - name: q1_completed_impressions
+            data_type: string
+          - name: q2_completed_and_viewable_impressions
+            data_type: string
+          - name: q2_completed_impressions
+            data_type: string
+          - name: q3_completed_and_viewable_impressions
+            data_type: string
+          - name: q3_completed_impressions
+            data_type: string
+          - name: q4_completed_and_viewable_impressions
+            data_type: string
+          - name: brand_suitability_incidents
+            data_type: string
+          - name: brand_suitable_ads
+            data_type: string
+          - name: device_delivery_type
+            data_type: string
+          - name: creative_code
+            data_type: string

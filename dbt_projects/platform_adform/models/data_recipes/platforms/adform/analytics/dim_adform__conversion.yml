@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_adform__conversion
+    description: ''
+    columns:
+      - name: conversion_id
+        description: "{{ doc('adform_conversion_id') }}"
+      - name: conversion_name
+        description: "{{ doc('adform_conversion_name') }}"
+      - name: conversion_name_harmonised
+        description: "{{ doc('adform_conversion_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('adform_insertion_timestamp') }}"

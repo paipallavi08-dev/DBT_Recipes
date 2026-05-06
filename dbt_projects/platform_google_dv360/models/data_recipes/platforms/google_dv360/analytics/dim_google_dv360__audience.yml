@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_google_dv360__audience
+    description: ""
+    columns:
+      - name: audience_id
+        description: "{{ doc('google_dv360_audience_id') }}"
+      - name: audience_name
+        description: "{{ doc('google_dv360_audience_name') }}"
+      - name: audience_type
+        description: "{{ doc('google_dv360_audience_type') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_dv360_insertion_timestamp') }}"

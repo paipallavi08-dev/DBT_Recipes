@@ -1,0 +1,69 @@
+---
+version: 2
+models:
+  - name: stg_gemius__ad
+    description: 'Staging model for Gemius ads'
+    columns:
+      - name: unique_identifier_key
+        description: '{{ doc("gemius_unique_identifier_key") }}'
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("gemius_event_date") }}'
+      - name: campaign_id
+        description: '{{ doc("gemius_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("gemius_campaign_name") }}'
+      - name: creative_id
+        description: '{{ doc("gemius_creative_id") }}'
+      - name: creative_name
+        description: '{{ doc("gemius_creative_name") }}'
+      - name: creative_form_id
+        description: '{{ doc("gemius_creative_form_id") }}'
+      - name: creative_form_name
+        description: '{{ doc("gemius_creative_form_name") }}'
+      - name: creative_type_id
+        description: '{{ doc("gemius_creative_type_id") }}'
+      - name: creative_type_name
+        description: '{{ doc("gemius_creative_type_name") }}'
+      - name: media_buy_id
+        description: '{{ doc("gemius_media_buy_id") }}'
+      - name: media_buy_name
+        description: '{{ doc("gemius_media_buy_name") }}'
+      - name: media_buy_full_name
+        description: '{{ doc("gemius_media_buy_full_name") }}'
+      - name: media_buy_category_id
+        description: '{{ doc("gemius_media_buy_category_id") }}'
+      - name: media_buy_category_name
+        description: '{{ doc("gemius_media_buy_category_name") }}'
+      - name: site_id
+        description: '{{ doc("gemius_site_id") }}'
+      - name: site_name
+        description: '{{ doc("gemius_site_name") }}'
+      - name: period_name
+        description: '{{ doc("gemius_period_name") }}'
+      - name: actions
+        description: '{{ doc("gemius_actions") }}'
+      - name: clicks
+        description: '{{ doc("gemius_clicks") }}'
+      - name: impressions
+        description: '{{ doc("gemius_impressions") }}'
+      - name: leads
+        description: '{{ doc("gemius_leads") }}'
+      - name: interactions
+        description: '{{ doc("gemius_interactions") }}'
+      - name: frequency
+        description: '{{ doc("gemius_frequency") }}'
+      - name: in_screens
+        description: '{{ doc("gemius_in_screens") }}'
+      - name: reach
+        description: '{{ doc("gemius_reach") }}'
+      - name: real_users_reach_flag
+        description: '{{ doc("gemius_real_users_reach_flag") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("gemius_insertion_timestamp") }}'

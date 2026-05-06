@@ -1,0 +1,286 @@
+page_id,page,measure,type
+7,Ad Server,ROAS (Post Imp),platform
+7,Ad Server,Spend,platform
+7,Ad Server,Video Views,platform
+7,Ad Server,Revenue,platform
+7,Ad Server,VTR,platform
+7,Ad Server,Engagements,platform
+7,Ad Server,ROAS,platform
+7,Ad Server,Impressions,platform
+7,Ad Server,Video Starts,platform
+7,Ad Server,Measurable Impressions,platform
+7,Ad Server,CTR,platform
+7,Ad Server,Viewable Impressions,platform
+7,Ad Server,Viewability Rate,platform
+7,Ad Server,CPV,platform
+7,Ad Server,Post Click Conversions,platform
+7,Ad Server,Revenue,platform
+7,Ad Server,vCPM,platform
+7,Ad Server,CPM,platform
+7,Ad Server,Conversion Rate,platform
+7,Ad Server,CPE,platform
+7,Ad Server,75% Video View,platform
+7,Ad Server,100% Video View,platform
+7,Ad Server,CPCV,platform
+7,Ad Server,25% Video View,platform
+7,Ad Server,CPC,platform
+7,Ad Server,CPA,platform
+7,Ad Server,Conversion Rate (Post Click),platform
+7,Ad Server,Post Impression Revenue,platform
+7,Ad Server,50% Video View,platform
+7,Ad Server,Clicks,platform
+7,Ad Server,App Installs,platform
+7,Ad Server,Conversions Value,platform
+7,Ad Server,CPA (Post Click),platform
+7,Ad Server,ROAS (Post Click),platform
+7,Ad Server,Conversion Rate (Post Imp),platform
+7,Ad Server,Post Click Revenue,platform
+7,Ad Server,Conversions,platform
+7,Ad Server,Conversions,platform
+7,Ad Server,Post Impression Conversions,platform
+7,Ad Server,CPA (Post Imp),platform
+6,Direct Buy,CPV,platform
+6,Direct Buy,CPA (Post Imp),platform
+6,Direct Buy,Viewability Rate,platform
+6,Direct Buy,Post Impression Revenue,platform
+6,Direct Buy,Conversions,platform
+6,Direct Buy,Conversion Rate (Post Imp),platform
+6,Direct Buy,Clicks,platform
+6,Direct Buy,Revenue,platform
+6,Direct Buy,ROAS (Post Imp),platform
+6,Direct Buy,vCPM,platform
+6,Direct Buy,CPM,platform
+6,Direct Buy,CPCV,platform
+6,Direct Buy,CPE,platform
+6,Direct Buy,ROAS (Post Click),platform
+6,Direct Buy,100% Video View,platform
+6,Direct Buy,Conversion Rate,platform
+6,Direct Buy,Viewable Impressions,platform
+6,Direct Buy,Post Impression Conversions,platform
+6,Direct Buy,CTR,platform
+6,Direct Buy,Post Click Conversions,platform
+6,Direct Buy,Spend,platform
+6,Direct Buy,Conversions Value,platform
+6,Direct Buy,Conversion Rate (Post Click),platform
+6,Direct Buy,Video Views,platform
+6,Direct Buy,Revenue,platform
+6,Direct Buy,CPA,platform
+6,Direct Buy,CPC,platform
+6,Direct Buy,Engagements,platform
+6,Direct Buy,Post Click Revenue,platform
+6,Direct Buy,VTR,platform
+6,Direct Buy,50% Video View,platform
+6,Direct Buy,CPA (Post Click),platform
+6,Direct Buy,ROAS,platform
+6,Direct Buy,Impressions,platform
+6,Direct Buy,Conversions,platform
+6,Direct Buy,Video Starts,platform
+6,Direct Buy,Measurable Impressions,platform
+6,Direct Buy,25% Video View,platform
+6,Direct Buy,75% Video View,platform
+2,Paid Search,CPA,platform
+2,Paid Search,Conversions (kw),platform
+2,Paid Search,Post Impression Conversions,platform
+2,Paid Search,Conversion Rate,platform
+2,Paid Search,Imp Share,platform
+2,Paid Search,Spend (kw),platform
+2,Paid Search,Conversions,platform
+2,Paid Search,Clicks (kw),platform
+2,Paid Search,Post Impression Revenue,platform
+2,Paid Search,Revenue,platform
+2,Paid Search,Post Click Conversions,platform
+2,Paid Search,Impressions (kw),platform
+2,Paid Search,CPV,platform
+2,Paid Search,Post Click Revenue,platform
+2,Paid Search,Conversion Rate (Post Imp),platform
+2,Paid Search,CPC,platform
+2,Paid Search,Conversion Rate (Post Click),platform
+2,Paid Search,Conversions Value,platform
+2,Paid Search,CPA (Post Imp),platform
+2,Paid Search,Impressions,platform
+2,Paid Search,Conversions,platform
+2,Paid Search,CPA (Post Click),platform
+2,Paid Search,ROAS (Post Click),platform
+2,Paid Search,ROAS,platform
+2,Paid Search,Revenue,platform
+2,Paid Search,Clicks,platform
+2,Paid Search,App Installs,platform
+2,Paid Search,ROAS (Post Imp),platform
+2,Paid Search,CPE,platform
+2,Paid Search,CTR,platform
+2,Paid Search,Spend,platform
+3,Paid Social,ROAS (Post Click),platform
+3,Paid Social,Post Impression Conversions,platform
+3,Paid Social,CPA (Post Imp),platform
+3,Paid Social,CPA (Post Click),platform
+3,Paid Social,Post Click Revenue,platform
+3,Paid Social,ROAS (Post Imp),platform
+3,Paid Social,Conversion Rate (Post Click),platform
+3,Paid Social,Conversion Rate (Post Imp),platform
+3,Paid Social,Revenue,platform
+3,Paid Social,Follow Rate,platform
+3,Paid Social,Engagement Rate,platform
+3,Paid Social,Comment Rate,platform
+3,Paid Social,VTR,platform
+3,Paid Social,ROAS,platform
+3,Paid Social,CTR,platform
+3,Paid Social,Conversion Rate,platform
+3,Paid Social,CPV,platform
+3,Paid Social,CPM,platform
+3,Paid Social,CPE,platform
+3,Paid Social,CPCV,platform
+3,Paid Social,CPA,platform
+3,Paid Social,Post Impression Revenue,platform
+3,Paid Social,CPC,platform
+3,Paid Social,Add to Cart Items,platform
+3,Paid Social,Conversions,platform
+3,Paid Social,Video Starts,platform
+3,Paid Social,100% Video View,platform
+3,Paid Social,25% Video View,platform
+3,Paid Social,Thruplays,platform
+3,Paid Social,Impressions,platform
+3,Paid Social,Earned Saves,platform
+3,Paid Social,Video Views,platform
+3,Paid Social,50% Video View,platform
+3,Paid Social,Likes,platform
+3,Paid Social,Comments,platform
+3,Paid Social,Follows,platform
+3,Paid Social,Shares,platform
+3,Paid Social,Video Views 2s,platform
+3,Paid Social,Engagements,platform
+3,Paid Social,Earned Impressions,platform
+3,Paid Social,Revenue,platform
+3,Paid Social,Earned Clicks,platform
+3,Paid Social,Redeems,platform
+3,Paid Social,App Clicks,platform
+3,Paid Social,Post Click Conversions,platform
+3,Paid Social,Registrations,platform
+3,Paid Social,Spend,platform
+3,Paid Social,Clicks,platform
+3,Paid Social,Conversions Value,platform
+3,Paid Social,Paid Saves,platform
+3,Paid Social,Conversions,platform
+3,Paid Social,75% Video View,platform
+3,Paid Social,Website Clicks,platform
+3,Paid Social,Video Views 6s,platform
+3,Paid Social,App Installs,platform
+5,Programmatic,CPCV,platform
+5,Programmatic,Conversion Rate (Post Click),platform
+5,Programmatic,100% Video View,platform
+5,Programmatic,25% Video View,platform
+5,Programmatic,Post Click Conversions,platform
+5,Programmatic,Engagements,platform
+5,Programmatic,VTR,platform
+5,Programmatic,CPM,platform
+5,Programmatic,vCPM,platform
+5,Programmatic,Impressions,platform
+5,Programmatic,Revenue,platform
+5,Programmatic,ROAS,platform
+5,Programmatic,Measurable Impressions,platform
+5,Programmatic,CPV,platform
+5,Programmatic,Viewability Rate,platform
+5,Programmatic,CTR,platform
+5,Programmatic,CPE,platform
+5,Programmatic,CPC,platform
+5,Programmatic,Conversion Rate (Post Imp),platform
+5,Programmatic,Revenue,platform
+5,Programmatic,ROAS (Post Imp),platform
+5,Programmatic,Post Click Revenue,platform
+5,Programmatic,Conversions,platform
+5,Programmatic,Post Impression Conversions,platform
+5,Programmatic,ROAS (Post Click),platform
+5,Programmatic,Post Impression Revenue,platform
+5,Programmatic,Clicks,platform
+5,Programmatic,Video Views,platform
+5,Programmatic,CPA (Post Imp),platform
+5,Programmatic,Spend,platform
+5,Programmatic,Video Unmutes,platform
+5,Programmatic,Video Starts,platform
+5,Programmatic,Conversions,platform
+5,Programmatic,Viewable Impressions,platform
+5,Programmatic,CPA (Post Click),platform
+5,Programmatic,Conversion Rate,platform
+5,Programmatic,50% Video View,platform
+5,Programmatic,Video Pauses,platform
+5,Programmatic,CPA,platform
+5,Programmatic,Video Mutes,platform
+5,Programmatic,75% Video View,platform
+5,Programmatic,Conversions Value,platform
+1,Summary,Impressions,platform
+1,Summary,App Installs,platform
+1,Summary,ROAS (Post Imp),platform
+1,Summary,Viewable Impressions,platform
+1,Summary,ROAS,platform
+1,Summary,Spend,platform
+1,Summary,CPA (Post Click),platform
+1,Summary,Conversions Value,platform
+1,Summary,ROAS (Post Click),platform
+1,Summary,Conversions,platform
+1,Summary,Conversion Rate (Post Click),platform
+1,Summary,VTR,platform
+1,Summary,Engagements,platform
+1,Summary,CPA (Post Imp),platform
+1,Summary,Clicks,platform
+1,Summary,Conversion Rate (Post Imp),platform
+1,Summary,CPV,platform
+1,Summary,CTR,platform
+1,Summary,CPCV,platform
+1,Summary,50% Video View,platform
+1,Summary,CPC,platform
+1,Summary,CPA,platform
+1,Summary,Video Starts,platform
+1,Summary,Conversion Rate,platform
+1,Summary,CPE,platform
+1,Summary,Video Views,platform
+1,Summary,Revenue,platform
+1,Summary,Video Views 6s,platform
+1,Summary,Post Impression Revenue,platform
+1,Summary,Conversions,platform
+1,Summary,Post Click Conversions,platform
+1,Summary,Post Impression Conversions,platform
+1,Summary,Video Views 2s,platform
+1,Summary,25% Video View,platform
+1,Summary,75% Video View,platform
+1,Summary,Post Click Revenue,platform
+1,Summary,CPM,platform
+1,Summary,100% Video View,platform
+1,Summary,Revenue,platform
+4,YouTube,Video Views,platform
+4,YouTube,CPA (Post Imp),platform
+4,YouTube,Revenue,platform
+4,YouTube,Revenue,platform
+4,YouTube,ROAS,platform
+4,YouTube,Measurable Impressions,platform
+4,YouTube,Clicks,platform
+4,YouTube,Post Impression Revenue,platform
+4,YouTube,CPV,platform
+4,YouTube,Conversions,platform
+4,YouTube,Conversions,platform
+4,YouTube,Viewability Rate,platform
+4,YouTube,Viewable Impressions,platform
+4,YouTube,Post Click Conversions,platform
+4,YouTube,ROAS (Post Imp),platform
+4,YouTube,Post Click Revenue,platform
+4,YouTube,ROAS (Post Click),platform
+4,YouTube,Engagements,platform
+4,YouTube,Video Starts,platform
+4,YouTube,Impressions,platform
+4,YouTube,100% Video View,platform
+4,YouTube,25% Video View,platform
+4,YouTube,CPCV,platform
+4,YouTube,Conversion Rate (Post Click),platform
+4,YouTube,CPC,platform
+4,YouTube,50% Video View,platform
+4,YouTube,Spend,platform
+4,YouTube,VTR,platform
+4,YouTube,Conversion Rate (Post Imp),platform
+4,YouTube,CTR,platform
+4,YouTube,CPA,platform
+4,YouTube,75% Video View,platform
+4,YouTube,CPM,platform
+4,YouTube,Conversions Value,platform
+4,YouTube,Conversion Rate,platform
+4,YouTube,CPA (Post Click),platform
+4,YouTube,vCPM,platform
+4,YouTube,CPE,platform
+4,YouTube,Post Impression Conversions,platform

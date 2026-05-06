@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_line_ads__media_buy
+    description: 'Dimensional model for line_ads media buy'
+    columns:
+      - name: media_buy_id
+        description: '{{ doc("line_ads_media_buy_id") }}'
+      - name: media_buy_name
+        description: '{{ doc("line_ads_media_buy_name") }}'
+      - name: media_buy_name_harmonised
+        description: '{{ doc("line_ads_media_buy_name_harmonised") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("line_ads_insertion_timestamp") }}'

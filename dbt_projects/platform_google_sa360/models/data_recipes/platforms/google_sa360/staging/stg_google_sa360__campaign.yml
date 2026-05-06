@@ -1,0 +1,93 @@
+---
+version: 2
+models:
+  - name: stg_google_sa360__campaign
+    description: ""
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign interaction.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, site_id, device_id, exchange_id, currency and table_suffix
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('google_sa360_event_date') }}"
+      - name: site_id
+        description: "{{ doc('google_sa360_site_id') }}"
+      - name: site_name
+        description: "{{ doc('google_sa360_site_name') }}"
+      - name: device_id
+        description: "{{ doc('google_sa360_device_id') }}"
+      - name: device_category
+        description: "{{ doc('google_sa360_device_category') }}"
+      - name: exchange_id
+        description: "{{ doc('google_sa360_exchange_id') }}"
+      - name: exchange_name
+        description: "{{ doc('google_sa360_exchange_name') }}"
+      - name: advertiser_id
+        description: "{{ doc('google_sa360_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('google_sa360_advertiser_name') }}"
+      - name: customer_manager_id
+        description: "{{ doc('google_sa360_customer_manager_id') }}"
+      - name: campaign_agency
+        description: "{{ doc('google_sa360_campaign_agency') }}"
+      - name: campaign_advertiser_id
+        description: "{{ doc('google_sa360_campaign_advertiser_id') }}"
+      - name: campaign_advertiser_name
+        description: "{{ doc('google_sa360_campaign_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('google_sa360_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('google_sa360_campaign_name') }}"
+      - name: campaign_status
+        description: "{{ doc('google_sa360_campaign_status') }}"
+      - name: campaign_type
+        description: "{{ doc('google_sa360_campaign_type') }}"
+      - name: campaign_start_date
+        description: "{{ doc('google_sa360_campaign_start_date') }}"
+      - name: campaign_end_date
+        description: "{{ doc('google_sa360_campaign_end_date') }}"
+      - name: campaign_budget
+        description: "{{ doc('google_sa360_campaign_budget') }}"
+      - name: currency
+        description: "{{ doc('google_sa360_currency') }}"
+      - name: costs
+        description: "{{ doc('google_sa360_costs') }}"
+      - name: clicks
+        description: "{{ doc('google_sa360_clicks') }}"
+      - name: impressions
+        description: "{{ doc('google_sa360_impressions') }}"
+      - name: search_lost_impression_share_budget
+        description: "{{ doc('google_sa360_search_lost_impression_share_budget') }}"
+      - name: search_lost_impression_share_rank
+        description: "{{ doc('google_sa360_search_lost_impression_share_rank') }}"
+      - name: search_absolute_top_impression_share
+        description: "{{ doc('google_sa360_search_absolute_top_impression_share') }}"
+      - name: absolute_top_impression_percentage
+        description: "{{ doc('google_sa360_absolute_top_impression_percentage') }}"
+      - name: top_impression_percentage
+        description: "{{ doc('google_sa360_top_impression_percentage') }}"
+      - name: search_impression_share
+        description: "{{ doc('google_sa360_search_impression_share') }}"
+      - name: search_top_impression_share
+        description: "{{ doc('google_sa360_search_top_impression_share') }}"
+      - name: content_impression_share
+        description: "{{ doc('google_sa360_content_impression_share') }}"
+      - name: content_lost_impression_share_budget
+        description: "{{ doc('google_sa360_content_lost_impression_share_budget') }}"
+      - name: content_lost_impression_share_rank
+        description: "{{ doc('google_sa360_content_lost_impression_share_rank') }}"
+      - name: search_lost_absolute_top_impression_share_rank
+        description: "{{ doc('google_sa360_search_lost_absolute_top_impression_share_rank') }}"
+      - name: conversions
+        description: "{{ doc('google_sa360_conversions') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('google_sa360_post_impression_conversions') }}"
+      - name: table_suffix
+        description: "{{ doc('google_sa360_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_sa360_insertion_timestamp') }}"

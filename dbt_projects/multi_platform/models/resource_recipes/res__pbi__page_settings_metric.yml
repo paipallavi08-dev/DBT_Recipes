@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: res__pbi__page_settings_metric
+    description: 'Metric settings for PowerBI dashboard pages'
+    columns:
+      - name: page
+        description: "{{ doc('resource_page') }}"
+      - name: measure
+        description: "{{ doc('resource_page_measure') }}"
+      - name: page_id
+        description: "{{ doc('resource_page_id') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('resource_insertion_timestamp') }}"

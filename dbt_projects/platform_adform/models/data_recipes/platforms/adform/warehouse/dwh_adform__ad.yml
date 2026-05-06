@@ -1,0 +1,59 @@
+---
+version: 2
+models:
+  - name: dwh_adform__ad
+    description: >
+      A combined table that merges standard ad performance metrics with video and viewability metrics from Adform.
+      This table combines data from stg_adform__ad and stg_adform__ad__video_viewability.
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, creative_id, creative_object_id, site_id and currency
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('adform_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('adform_advertiser_id') }}"
+      - name: campaign_id
+        description: "{{ doc('adform_campaign_id') }}"
+      - name: media_buy_id
+        description: "{{ doc('adform_media_buy_id') }}"
+      - name: creative_id
+        description: "{{ doc('adform_creative_id') }}"
+      - name: creative_object_id
+        description: "{{ doc('adform_creative_object_id') }}"
+      - name: site_id
+        description: "{{ doc('adform_site_id') }}"
+      - name: site_name
+        description: "{{ doc('adform_site_name') }}"
+      - name: currency
+        description: "{{ doc('adform_campaign_currency') }}"
+      - name: costs
+        description: "{{ doc('adform_costs') }}"
+      - name: clicks
+        description: "{{ doc('adform_clicks') }}"
+      - name: impressions
+        description: "{{ doc('adform_impressions') }}"
+      - name: mouse_overs
+        description: "{{ doc('adform_mouse_overs') }}"
+      - name: engagements
+        description: "{{ doc('adform_engagements') }}"
+      - name: video_completions_25_perc
+        description: "{{ doc('adform_video_completions_25_perc') }}"
+      - name: video_completions_50_perc
+        description: "{{ doc('adform_video_completions_50_perc') }}"
+      - name: video_completions_75_perc
+        description: "{{ doc('adform_video_completions_75_perc') }}"
+      - name: video_completions
+        description: "{{ doc('adform_video_completions') }}"
+      - name: video_plays
+        description: "{{ doc('adform_video_plays') }}"
+      - name: impressions_viewable
+        description: "{{ doc('adform_impressions_viewable') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('adform_insertion_timestamp') }}"

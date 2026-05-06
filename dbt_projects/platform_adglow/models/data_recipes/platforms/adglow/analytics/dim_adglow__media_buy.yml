@@ -1,0 +1,19 @@
+---
+version: 2
+models:
+  - name: dim_adglow__media_buy
+    description: 'Dimension table for Adglow ad sets'
+    columns:
+      - name: media_buy_id
+        description: "{{ doc('adglow_media_buy_id') }}"
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: media_buy_name
+        description: "{{ doc('adglow_media_buy_name') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('adglow_insertion_timestamp') }}"

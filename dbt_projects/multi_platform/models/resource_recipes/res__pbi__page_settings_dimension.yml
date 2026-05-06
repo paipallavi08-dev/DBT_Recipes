@@ -1,0 +1,18 @@
+---
+version: 2
+models:
+  - name: res__pbi__page_settings_dimension
+    description: 'Dimension settings for PowerBI dashboard pages'
+    columns:
+      - name: page
+        description: "{{ doc('resource_page') }}"
+      - name: dimension
+        description: "{{ doc('resource_page_dimension') }}"
+      - name: page_id
+        description: "{{ doc('resource_page_id') }}"
+      - name: type
+        description: "{{ doc('resource_type') }}"
+      - name: is_taxonomy_enabled
+        description: "{{ doc('resource_is_taxonomy_enabled') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('resource_insertion_timestamp') }}"

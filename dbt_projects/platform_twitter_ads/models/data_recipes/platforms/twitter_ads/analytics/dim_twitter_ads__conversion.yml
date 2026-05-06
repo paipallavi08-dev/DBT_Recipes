@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_twitter_ads__conversion
+    description: 'Dimensional model for twitter ads Conversions'
+    columns:
+      - name: conversion_id
+        description: '{{ doc("twitter_ads_conversion_id") }}'
+      - name: conversion_name
+        description: '{{ doc("twitter_ads_conversion_name") }}'
+      - name: conversion_name_harmonised
+        description: '{{ doc("twitter_ads_conversion_name_harmonised") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("twitter_ads_insertion_timestamp") }}'

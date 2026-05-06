@@ -1,0 +1,233 @@
+---
+version: 2
+sources:
+  - name: raw_pinterest
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_pinterest', false) }}"
+    tables:
+      - name: raw_pinterest_pin-promotion_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: date
+      - name: raw_pinterest_pin-promotion_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: ad_account_id
+            data_type: string
+          - name: advertiser_id
+            data_type: string
+          - name: earned_video_starts
+            data_type: string
+          - name: pin_promotion_destination_url
+            data_type: string
+          - name: checkout_value_from_click_conversions_micro
+            data_type: string
+          - name: spend_in_account_currency_micro
+            data_type: string
+          - name: paid_saves
+            data_type: string
+          - name: paid_video_views
+            data_type: string
+          - name: paid_video_watched_at_25_
+            data_type: string
+          - name: paid_clicks
+            data_type: string
+          - name: viewthrough_conversions__checkout_
+            data_type: string
+          - name: viewthrough_value_micro__add_to_cart_
+            data_type: string
+          - name: earned_engagements
+            data_type: string
+          - name: clickthrough_value_micro__page_visit_
+            data_type: string
+          - name: viewthrough_conversions__lead_
+            data_type: string
+          - name: earned_impressions
+            data_type: string
+          - name: paid_impression
+            data_type: string
+          - name: paid_impressions
+            data_type: string
+          - name: paid_video_watched_at_50_
+            data_type: string
+          - name: earned_video_views
+            data_type: string
+          - name: showcase_subpage_closeup
+            data_type: string
+          - name: ad_group_budget_in_micro_currency
+            data_type: string
+          - name: campaign_status
+            data_type: string
+          - name: viewthrough_value_micro__custom_
+            data_type: string
+          - name: campaign_objective_type
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: pin_promotion_id
+            data_type: string
+          - name: paid_video_watched_at_75_
+            data_type: string
+          - name: date
+            data_type: date
+          - name: viewthrough_conversions__category_view_
+            data_type: string
+          - name: viewthrough_conversions__app_install_
+            data_type: string
+          - name: advertiser_name
+            data_type: string
+          - name: viewthrough_conversions__unknown_
+            data_type: string
+          - name: showcase_subpin_repin
+            data_type: string
+          - name: pin_promotion_status
+            data_type: string
+          - name: paid_video_starts
+            data_type: string
+          - name: ad_group_name
+            data_type: string
+          - name: showcase_subpage_repin
+            data_type: string
+          - name: pin_promotion_pin_id
+            data_type: string
+          - name: viewthrough_conversions__custom_
+            data_type: string
+          - name: viewthrough_conversions__page_visit_
+            data_type: string
+          - name: clickthrough_conversions__add_to_cart_
+            data_type: string
+          - name: pin_promotion_click_tracking_url
+            data_type: string
+          - name: viewthrough_conversions__signup_
+            data_type: string
+          - name: clickthrough_conversions__custom_
+            data_type: string
+          - name: total_conversion_value_micro
+            data_type: string
+          - name: earned_clicks
+            data_type: string
+          - name: clickthrough_conversions__page_visit_
+            data_type: string
+          - name: viewthrough_value_micro__page_visit_
+            data_type: string
+          - name: conversions
+            data_type: string
+          - name: conversions__lead_
+            data_type: string
+          - name: pin_promotion_name
+            data_type: string
+          - name: ad_group_id
+            data_type: string
+          - name: clickthrough_conversions__checkout_
+            data_type: string
+          - name: paid_engagements
+            data_type: string
+          - name: engagements
+            data_type: string
+          - name: pin_promotion_creative_type
+            data_type: string
+          - name: earned_saves
+            data_type: string
+          - name: clickthrough_value_micro__custom_
+            data_type: string
+          - name: clickthrough_value_micro__add_to_cart_
+            data_type: string
+          - name: viewthrough_conversions__add_to_cart_
+            data_type: string
+          - name: viewthrough_conversions__watch_video_
+            data_type: string
+          - name: earned_outbound_clicks
+            data_type: string
+          - name: ad_account_name
+            data_type: string
+          - name: paid_video_watched_at_100_
+            data_type: string
+          - name: viewthrough_conversions__website_search_
+            data_type: string
+          - name: checkout_value_from_view_conversions_micro
+            data_type: string
+          - name: ad_group_targeting_spec
+            data_type: string
+          - name: ad_group_status
+            data_type: string
+          - name: campaign_lifetime_spend_cap
+            data_type: string
+          - name: ad_account_currency
+            data_type: string
+          - name: total_page_visit
+            data_type: string
+          - name: outbound_clicks
+            data_type: string
+          - name: cost_per_2second_50__viewability_video_view_micro
+            data_type: string
+          - name: cost_per_at_least_95__completed_video_view_micro
+            data_type: string
+          - name: cost_per_completed_video_view_micro
+            data_type: string
+          - name: inapp_app_install_cost_per_action
+            data_type: string
+          - name: pinterest_checkout_cost_per_action
+            data_type: string
+          - name: conversion_quantity_from_page_visit_clicks
+            data_type: string
+          - name: total_inapp_app_install
+            data_type: string
+          - name: cpm_in_dollar
+            data_type: string
+          - name: cpm_in_micro_dollar
+            data_type: string
+          - name: video_length
+            data_type: string
+          - name: campaign_end_time
+            data_type: string
+          - name: ad_group_budget_type
+            data_type: string
+          - name: ad_group_type
+            data_type: string
+          - name: campaign_created_time
+            data_type: string
+          - name: campaign_start_time
+            data_type: string
+          - name: campaign_type
+            data_type: string
+          - name: spend_in_dollar
+            data_type: string
+          - name: ad_group_billable_event
+            data_type: string
+          - name: ad_group_start_time
+            data_type: string
+          - name: ad_group_end_time
+            data_type: string
+      - name: raw_pinterest_campaign-reach-and-frequency_*
+      - name: raw_pinterest_campaign-reach-and-frequency_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: ad_account_id
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: campaign_start_time
+            data_type: string
+          - name: campaign_end_time
+            data_type: string
+          - name: total_impression_user
+            data_type: string
+          - name: total_impression_frequency
+            data_type: string
+          - name: paid_impressions
+            data_type: string
+          - name: earned_impressions
+            data_type: string
+          - name: paid_impression
+            data_type: string

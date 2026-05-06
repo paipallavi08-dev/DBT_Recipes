@@ -1,0 +1,279 @@
+---
+version: 2
+sources:
+  - name: raw_xandr
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_xandr', false) }}"
+    tables:
+      - name: raw_xandr_advertiser-analytics_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: dt_created
+      - name: raw_xandr_advertiser-analytics_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: day
+              data_type: date
+        columns:
+          - name: advertiser_id
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: day
+            data_type: date
+          - name: imps
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: geo_country
+            data_type: string
+          - name: geo_country_name
+            data_type: string
+          - name: advertiser_code
+            data_type: string
+          - name: advertiser_currency
+            data_type: string
+          - name: line_item_id
+            data_type: string
+          - name: line_item_name
+            data_type: string
+          - name: total_convs
+            data_type: string
+          - name: post_view_convs
+            data_type: string
+          - name: post_click_convs
+            data_type: string
+          - name: post_click_revenue
+            data_type: string
+          - name: post_view_revenue
+            data_type: string
+          - name: creative_id
+            data_type: string
+          - name: creative_name
+            data_type: string
+          - name: media_type
+            data_type: string
+          - name: pixel_id
+            data_type: string
+          - name: size
+            data_type: string
+          - name: media_cost
+            data_type: string
+          - name: starts
+            data_type: string
+          - name: completions
+            data_type: string
+          - name: n25_pcts
+            data_type: string
+          - name: n50_pcts
+            data_type: string
+          - name: n75_pcts
+            data_type: string
+          - name: total_revenue
+            data_type: string
+          - name: imps_viewed
+            data_type: string
+          - name: view_measured_imps
+            data_type: string
+          - name: insertion_order_name
+            data_type: string
+          - name: insertion_order_id
+            data_type: string
+          - name: imp_type
+            data_type: string
+          - name: bid_type
+            data_type: string
+          - name: ecpm
+            data_type: string
+          - name: deal_id
+            data_type: string
+          - name: deal_name
+            data_type: string
+      - name: raw_xandr_network-device-analytics_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: dt_created
+      - name: raw_xandr_network-device-analytics_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: day
+              data_type: date
+        columns:
+          - name: advertiser_id
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: device_type
+            data_type: string
+          - name: insertion_order_id
+            data_type: string
+          - name: insertion_order_name
+            data_type: string
+          - name: advertiser_name
+            data_type: string
+          - name: line_item_name
+            data_type: string
+          - name: advertiser_currency
+            data_type: string
+          - name: pixel_id
+            data_type: string
+          - name: total_convs
+            data_type: string
+          - name: day
+            data_type: date
+          - name: n25_pcts
+            data_type: string
+          - name: n75_pcts
+            data_type: string
+          - name: n50_pcts
+            data_type: string
+          - name: starts
+            data_type: string
+          - name: completions
+            data_type: string
+          - name: booked_revenue
+            data_type: string
+          - name: cost
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: imps
+            data_type: string
+          - name: line_item_id
+            data_type: string
+          - name: media_type
+            data_type: string
+          - name: size
+            data_type: string
+          - name: geo_country
+            data_type: string
+          - name: post_click_convs
+            data_type: string
+          - name: post_view_convs
+            data_type: string
+          - name: revenue_buying_currency
+            data_type: string
+          - name: imp_type
+            data_type: string
+          - name: bid_type
+            data_type: string
+          - name: mediatype
+            data_type: string
+      - name: raw_xandr_network-analytics_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: day
+      - name: raw_xandr_network-analytics_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: day
+              data_type: date
+        columns:
+          - name: advertiser_id
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: day
+            data_type: date
+          - name: imps
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: geo_country
+            data_type: string
+          - name: geo_country_name
+            data_type: string
+          - name: advertiser_code
+            data_type: string
+          - name: advertiser_currency
+            data_type: string
+          - name: line_item_id
+            data_type: string
+          - name: line_item_name
+            data_type: string
+          - name: total_convs
+            data_type: string
+          - name: post_view_convs
+            data_type: string
+          - name: post_click_convs
+            data_type: string
+          - name: post_click_revenue
+            data_type: string
+          - name: post_view_revenue
+            data_type: string
+          - name: creative_id
+            data_type: string
+          - name: creative_name
+            data_type: string
+          - name: media_type
+            data_type: string
+          - name: pixel_id
+            data_type: string
+          - name: size
+            data_type: string
+          - name: starts
+            data_type: string
+          - name: completions
+            data_type: string
+          - name: n25_pcts
+            data_type: string
+          - name: n50_pcts
+            data_type: string
+          - name: n75_pcts
+            data_type: string
+          - name: imps_viewed
+            data_type: string
+          - name: view_measured_imps
+            data_type: string
+          - name: insertion_order_name
+            data_type: string
+          - name: insertion_order_id
+            data_type: string
+          - name: revenue_buying_currency
+            data_type: string
+          - name: advertiser_name
+            data_type: string
+          - name: pixel_name
+            data_type: string
+          - name: imp_type
+            data_type: string
+          - name: bid_type
+            data_type: string
+          - name: line_item_type
+            data_type: string
+          - name: brand_id
+            data_type: string
+          - name: brand_name
+            data_type: string
+          - name: data_costs_buying_currency
+            data_type: string
+          - name: line_item_status
+            data_type: string
+          - name: booked_revenue_ecpm
+            data_type: string
+          - name: site_name
+            data_type: string
+          - name: site_id
+            data_type: string
+      - name: raw_xandr_insertion-order-reach-and-frequency_*
+      - name: raw_xandr_insertion-order-reach-and-frequency_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: imps
+            data_type: string
+          - name: average_impression_frequency
+            data_type: string
+          - name: approx_users_count
+            data_type: string
+          - name: insertion_order_id
+            data_type: string

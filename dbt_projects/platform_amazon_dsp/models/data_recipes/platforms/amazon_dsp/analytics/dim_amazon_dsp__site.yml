@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+  - name: dim_amazon_dsp__site
+    description: 'Dimension table for Amazon DSP site'
+    columns:
+      - name: site_id
+        description: "{{ doc('amazon_dsp_site_id') }}"
+      - name: site_name
+        description: "{{ doc('amazon_dsp_site_name') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('amazon_dsp_insertion_timestamp') }}"

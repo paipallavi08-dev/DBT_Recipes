@@ -1,0 +1,18 @@
+---
+version: 2
+models:
+  - name: dim_linkedin__advertiser
+    description: ''
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('linkedin_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('linkedin_advertiser_name') }}"
+      - name: advertiser_name_harmonised
+        description: "{{ doc('linkedin_advertiser_name_harmonised') }}"
+      - name: advertiser_status
+        description: "{{ doc('linkedin_advertiser_status') }}"
+      - name: advertiser_currency
+        description: "{{ doc('linkedin_advertiser_currency') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('linkedin_insertion_timestamp') }}"

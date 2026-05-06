@@ -1,0 +1,104 @@
+---
+version: 2
+models:
+  - name: fct_google_dv360_youtube__adgroup
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: ''
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("google_dv360_youtube_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("google_dv360_youtube_advertiser_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_google_dv360_youtube__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+      - name: campaign_id
+        description: '{{ doc("google_dv360_youtube_campaign_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_google_dv360_youtube__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+      - name: media_buy_id
+        description: '{{ doc("google_dv360_youtube_media_buy_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_google_dv360_youtube__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+      - name: video_id
+        description: '{{ doc("google_dv360_youtube_video_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_google_dv360_youtube__video')
+              field: video_id
+              config:
+                severity: warn
+      - name: currency
+        description: '{{ doc("google_dv360_youtube_currency") }}'
+      - name: clicks
+        description: '{{ doc("google_dv360_youtube_clicks") }}'
+      - name: impressions
+        description: '{{ doc("google_dv360_youtube_impressions") }}'
+      - name: costs
+        description: '{{ doc("google_dv360_youtube_costs") }}'
+      - name: media_cost
+        description: '{{ doc("google_dv360_youtube_media_cost") }}'
+      - name: cpm_fee_1
+        description: '{{ doc("google_dv360_youtube_cpm_fee_1") }}'
+      - name: cpm_fee_2
+        description: '{{ doc("google_dv360_youtube_cpm_fee_2") }}'
+      - name: cpm_fee_3
+        description: '{{ doc("google_dv360_youtube_cpm_fee_3") }}'
+      - name: cpm_fee_4
+        description: '{{ doc("google_dv360_youtube_cpm_fee_4") }}'
+      - name: cpm_fee_5
+        description: '{{ doc("google_dv360_youtube_cpm_fee_5") }}'
+      - name: data_fees
+        description: '{{ doc("google_dv360_youtube_data_fees") }}'
+      - name: media_fee_1
+        description: '{{ doc("google_dv360_youtube_media_fee_1") }}'
+      - name: media_fee_2
+        description: '{{ doc("google_dv360_youtube_media_fee_2") }}'
+      - name: media_fee_3
+        description: '{{ doc("google_dv360_youtube_media_fee_3") }}'
+      - name: media_fee_4
+        description: '{{ doc("google_dv360_youtube_media_fee_4") }}'
+      - name: media_fee_5
+        description: '{{ doc("google_dv360_youtube_media_fee_5") }}'
+      - name: video_completions_25_perc
+        description: '{{ doc("google_dv360_youtube_video_completions_25_perc") }}'
+      - name: video_completions_50_perc
+        description: '{{ doc("google_dv360_youtube_video_completions_50_perc") }}'
+      - name: video_completions_75_perc
+        description: '{{ doc("google_dv360_youtube_video_completions_75_perc") }}'
+      - name: video_completions
+        description: '{{ doc("google_dv360_youtube_video_completions") }}'
+      - name: video_views
+        description: '{{ doc("google_dv360_youtube_video_views") }}'
+      - name: video_starts
+        description: '{{ doc("google_dv360_youtube_video_starts") }}'
+      - name: impressions_viewable
+        description: '{{ doc("google_dv360_youtube_impressions_viewable") }}'
+      - name: impressions_measurable
+        description: '{{ doc("google_dv360_youtube_impressions_measurable") }}'
+      - name: conversions
+        description: '{{ doc("google_dv360_youtube_conversions") }}'
+      - name: post_impression_conversions
+        description: '{{ doc("google_dv360_youtube_post_impression_conversions") }}'
+      - name: store_visit_conversions
+        description: '{{ doc("google_dv360_youtube_store_visit_conversions") }}'
+      - name: total_conversion_value
+        description: '{{ doc("google_dv360_youtube_total_conversion_value") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("google_dv360_youtube_insertion_timestamp") }}'

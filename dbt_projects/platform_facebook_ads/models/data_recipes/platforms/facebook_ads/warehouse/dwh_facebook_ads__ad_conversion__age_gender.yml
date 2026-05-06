@@ -1,0 +1,157 @@
+---
+version: 2
+models:
+  - name: dwh_facebook_ads__ad_conversion__age_gender
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: ''
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('facebook_ads_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('facebook_ads_advertiser_id') }}"
+      - name: campaign_id
+        description: "{{ doc('facebook_ads_campaign_id') }}"
+      - name: media_buy_id
+        description: "{{ doc('facebook_ads_media_buy_id') }}"
+      - name: creative_id
+        description: "{{ doc('facebook_ads_creative_id') }}"
+      - name: conversion_id
+        description: "{{ doc('facebook_ads_conversion_id') }}"
+      - name: platform_attributes_id
+        description: "{{ doc('facebook_ads_platform_attributes_id') }}"
+      - name: age
+        description: "{{ doc('facebook_ads_age') }}"
+      - name: gender
+        description: "{{ doc('facebook_ads_gender') }}"
+      - name: currency
+        description: "{{ doc('facebook_ads_currency') }}"
+      - name: impressions
+        description: "{{ doc('facebook_ads_impressions') }}"
+      - name: social_clicks
+        description: "{{ doc('facebook_ads_social_clicks') }}"
+      - name: inline_link_clicks
+        description: "{{ doc('facebook_ads_inline_link_clicks') }}"
+      - name: outbound_clicks
+        description: "{{ doc('facebook_ads_outbound_clicks') }}"
+      - name: costs
+        description: "{{ doc('facebook_ads_costs') }}"
+      - name: media_buy_booked_cost
+        description: "{{ doc('facebook_ads_media_buy_booked_cost') }}"
+      - name: estimated_ad_recall_rate
+        description: "{{ doc('facebook_ads_estimated_ad_recall_rate') }}"
+      - name: estimated_ad_recallers
+        description: "{{ doc('facebook_ads_estimated_ad_recallers') }}"
+      - name: video_plays
+        description: "{{ doc('facebook_ads_video_plays') }}"
+      - name: views_15_seconds
+        description: "{{ doc('facebook_ads_views_15_seconds') }}"
+      - name: views_30_seconds
+        description: "{{ doc('facebook_ads_views_30_seconds') }}"
+      - name: video_views_2_seconds
+        description: "{{ doc('facebook_ads_video_views_2_seconds') }}"
+      - name: video_completions_25_perc
+        description: "{{ doc('facebook_ads_video_completions_25_perc') }}"
+      - name: video_completions_50_perc
+        description: "{{ doc('facebook_ads_video_completions_50_perc') }}"
+      - name: video_completions_75_perc
+        description: "{{ doc('facebook_ads_video_completions_75_perc') }}"
+      - name: video_completions
+        description: "{{ doc('facebook_ads_video_completions') }}"
+      - name: video_average_duration_seconds
+        description: "{{ doc('facebook_ads_video_average_duration_seconds') }}"
+      - name: video_thruplay
+        description: "{{ doc('facebook_ads_video_thruplay')}}"
+        data_tests:
+          - video_thruplay_aggregation:
+              staging_model: ref('stg_facebook_ads__ad_conversion__age_gender')
+              join_keys: [event_date, advertiser_id, campaign_id, media_buy_id, creative_id, conversion_id, platform_attributes_id, currency]
+              config:
+                severity: warn
+      - name: canvas_average_view_percent
+        description: "{{ doc('facebook_ads_canvas_average_view_percent') }}"
+      - name: canvas_average_view_time
+        description: "{{ doc('facebook_ads_canvas_average_view_time') }}"
+      - name: app_installs_1_day_click
+        description: "{{ doc('facebook_ads_app_installs_1_day_click') }}"
+      - name: app_installs_7_day_click
+        description: "{{ doc('facebook_ads_app_installs_7_day_click') }}"
+      - name: app_installs_28_day_click
+        description: "{{ doc('facebook_ads_app_installs_28_day_click') }}"
+      - name: link_clicks
+        description: "{{ doc('facebook_ads_link_clicks') }}"
+      - name: mobile_app_installs
+        description: "{{ doc('facebook_ads_mobile_app_installs') }}"
+      - name: mobile_purchase
+        description: "{{ doc('facebook_ads_mobile_purchase') }}"
+      - name: social_app_installs
+        description: "{{ doc('facebook_ads_social_app_installs') }}"
+      - name: social_post_comments
+        description: "{{ doc('facebook_ads_social_post_comments') }}"
+      - name: social_post_reactions
+        description: "{{ doc('facebook_ads_social_post_reactions') }}"
+      - name: social_post_shares
+        description: "{{ doc('facebook_ads_social_post_shares') }}"
+      - name: social_event_responses
+        description: "{{ doc('facebook_ads_social_event_responses') }}"
+      - name: social_page_likes
+        description: "{{ doc('facebook_ads_social_page_likes') }}"
+      - name: social_post_engagement
+        description: "{{ doc('facebook_ads_social_post_engagement') }}"
+      - name: page_engagements
+        description: "{{ doc('facebook_ads_page_engagements') }}"
+      - name: store_visits
+        description: "{{ doc('facebook_ads_store_visits') }}"
+      - name: landing_page_views
+        description: "{{ doc('facebook_ads_landing_page_views') }}"
+      - name: leads
+        description: "{{ doc('facebook_ads_leads') }}"
+      - name: photo_views
+        description: "{{ doc('facebook_ads_photo_views') }}"
+      - name: video_views
+        description: "{{ doc('facebook_ads_video_views') }}"
+      - name: redeems
+        description: "{{ doc('facebook_ads_redeems') }}"
+      - name: registrations
+        description: "{{ doc('facebook_ads_registrations') }}"
+      - name: conversions
+        description: "{{ doc('facebook_ads_conversions') }}"
+      - name: actions
+        description: "{{ doc('facebook_ads_actions') }}"
+      - name: action_1_day_view
+        description: "{{ doc('facebook_ads_action_1_day_view') }}"
+      - name: action_7_day_view
+        description: "{{ doc('facebook_ads_action_7_day_view') }}"
+      - name: action_28_day_view
+        description: "{{ doc('facebook_ads_action_28_day_view') }}"
+      - name: action_1_day_click
+        description: "{{ doc('facebook_ads_action_1_day_click') }}"
+      - name: action_7_day_click
+        description: "{{ doc('facebook_ads_action_7_day_click') }}"
+      - name: action_28_day_click
+        description: "{{ doc('facebook_ads_action_28_day_click') }}"
+      - name: post_click_conversions
+        description: "{{ doc('facebook_ads_post_click_conversions') }}"
+      - name: post_click_conversions_7_days
+        description: "{{ doc('facebook_ads_post_click_conversions_7_days') }}"
+      - name: post_click_conversions_28_days
+        description: "{{ doc('facebook_ads_post_click_conversions_28_days') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('facebook_ads_post_impression_conversions') }}"
+      - name: post_impression_conversions_7_days
+        description: "{{ doc('facebook_ads_post_impression_conversions_7_days') }}"
+      - name: post_impression_conversions_28_days
+        description: "{{ doc('facebook_ads_post_impression_conversions_28_days') }}"
+      - name: revenue
+        description: "{{ doc('facebook_ads_revenue') }}"
+      - name: lead
+        description: "{ doc('facebook_ads_lead') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('facebook_ads_insertion_timestamp') }}"

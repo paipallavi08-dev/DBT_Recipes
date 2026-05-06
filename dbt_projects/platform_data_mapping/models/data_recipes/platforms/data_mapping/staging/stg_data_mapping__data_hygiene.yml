@@ -1,0 +1,25 @@
+---
+version: 2
+models:
+  - name: stg_data_mapping__data_hygiene
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each lookup mapping.
+          This key is generated based on the combination of;
+          lookup_dimension and source_value
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: lookup_dimension
+        description: '{{ doc("data_mapping_lookup_dimension") }}'
+      - name: source_value
+        description: '{{ doc("data_mapping_source_value") }}'
+      - name: target_value
+        description: '{{ doc("data_mapping_target_value") }}'
+      - name: table_suffix
+        description: '{{ doc("data_mapping_table_suffix") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("data_mapping_insertion_timestamp") }}'

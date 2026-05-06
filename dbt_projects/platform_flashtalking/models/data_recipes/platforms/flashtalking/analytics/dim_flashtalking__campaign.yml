@@ -1,0 +1,18 @@
+---
+version: 2
+models:
+  - name: dim_flashtalking__campaign
+    description: "Dimension table for Campaign"
+    columns:
+      - name: campaign_id
+        description: "{{ doc('flashtalking_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('flashtalking_campaign_name') }}"
+      - name: campaign_name_harmonised
+        description: "{{ doc('flashtalking_campaign_name_harmonised') }}"
+      - name: campaign_start_date
+        description: "{{ doc('flashtalking_campaign_start_date') }}"
+      - name: campaign_end_date
+        description: "{{ doc('flashtalking_campaign_end_date') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('flashtalking_insertion_timestamp') }}"

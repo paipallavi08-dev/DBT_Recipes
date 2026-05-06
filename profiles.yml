@@ -1,0 +1,16 @@
+---
+# The dev output is an example config for your local dbt profiles.yml
+# For automation, cloud_run_job_automation is used
+# Windows: C:\users\...\.dbt\profiles.yml
+# Mac: Run "open ~/.dbt/profiles.yml"
+
+shared_global_data_recipes:
+  target: cloud_run_job_automation
+  outputs:
+    cloud_run_job_automation:
+      type: bigquery
+      method: oauth
+      use_colors: false
+      project: "{{env_var('PROJECT_ID', 'prj-cgh-mp-sandbox-dev')}}"
+      dataset: chor
+      threads: 8

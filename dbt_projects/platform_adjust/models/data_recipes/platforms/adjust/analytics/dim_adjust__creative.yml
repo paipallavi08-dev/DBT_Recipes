@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_adjust__creative
+    description: ''
+    columns:
+      - name: creative_id
+        description: "{{ doc('adjust_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('adjust_creative_name') }}"
+      - name: creative_name_harmonised
+        description: "{{ doc('adjust_creative_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('adjust_insertion_timestamp') }}"

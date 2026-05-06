@@ -1,0 +1,292 @@
+---
+version: 2
+sources:
+  - name: raw_google_dv360_youtube
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_google_dv360_youtube', false) }}"
+    tables:
+      - name: raw_google-dv360_trueview-ad-performance_*
+      - name: raw_google-dv360_trueview-ad-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: advertiser
+            data_type: string
+          - name: advertiser_currency
+            data_type: string
+          - name: advertiser_id
+            data_type: string
+          - name: date
+            data_type: date
+          - name: insertion_order
+            data_type: string
+          - name: insertion_order_id
+            data_type: string
+          - name: line_item
+            data_type: string
+          - name: line_item_id
+            data_type: string
+          - name: partner
+            data_type: string
+          - name: partner_id
+            data_type: string
+          - name: youtube_ad
+            data_type: string
+          - name: youtube_ad_group
+            data_type: string
+          - name: youtube_ad_group_id
+            data_type: string
+          - name: youtube_ad_id
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: first_quartile_views__video_
+            data_type: string
+          - name: midpoint_views__video_
+            data_type: string
+          - name: third_quartile_views__video_
+            data_type: string
+          - name: complete_views__video_
+            data_type: string
+          - name: revenue__adv_currency_
+            data_type: string
+          - name: active_view__viewable_impressions
+            data_type: string
+          - name: trueview__views
+            data_type: string
+          - name: active_view__measurable_impressions
+            data_type: string
+          - name: cpm_fee_1__adv_currency_
+            data_type: string
+          - name: cpm_fee_2__adv_currency_
+            data_type: string
+          - name: cpm_fee_3__adv_currency_
+            data_type: string
+          - name: cpm_fee_4__adv_currency_
+            data_type: string
+          - name: cpm_fee_5__adv_currency_
+            data_type: string
+          - name: data_fees__adv_currency_
+            data_type: string
+          - name: media_fee_1__adv_currency_
+            data_type: string
+          - name: media_fee_2__adv_currency_
+            data_type: string
+          - name: media_fee_3__adv_currency_
+            data_type: string
+          - name: media_fee_4__adv_currency_
+            data_type: string
+          - name: media_fee_5__adv_currency_
+            data_type: string
+          - name: start_date
+            data_type: string
+          - name: end_date
+            data_type: string
+          - name: line_item_start_date
+            data_type: string
+          - name: line_item_end_date
+            data_type: string
+          - name: insertion_order_pacing_amount
+            data_type: string
+          - name: line_item_budget_amount
+            data_type: string
+          - name: media_cost__advertiser_currency_
+            data_type: string
+
+      - name: raw_google-dv360_trueview-age-and-gender_*
+      - name: raw_google-dv360_trueview-age-and-gender_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: advertiser
+            data_type: string
+          - name: advertiser_currency
+            data_type: string
+          - name: advertiser_id
+            data_type: string
+          - name: insertion_order
+            data_type: string
+          - name: insertion_order_id
+            data_type: string
+          - name: line_item
+            data_type: string
+          - name: line_item_id
+            data_type: string
+          - name: partner
+            data_type: string
+          - name: partner_id
+            data_type: string
+          - name: youtube_ad_group
+            data_type: string
+          - name: youtube_ad_group_id
+            data_type: string
+          - name: age__youtube_
+            data_type: string
+          - name: gender
+            data_type: string
+          - name: date
+            data_type: date
+          - name: impressions
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: revenue__adv_currency_
+            data_type: string
+          - name: first_quartile_views__video_
+            data_type: string
+          - name: midpoint_views__video_
+            data_type: string
+          - name: third_quartile_views__video_
+            data_type: string
+          - name: complete_views__video_
+            data_type: string
+          - name: trueview__views
+            data_type: string
+          - name: start_date
+            data_type: string
+          - name: end_date
+            data_type: string
+
+      - name: raw_google-dv360_trueview-conversion-report_*
+      - name: raw_google-dv360_trueview-conversion-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: advertiser
+            data_type: string
+          - name: advertiser_currency
+            data_type: string
+          - name: advertiser_id
+            data_type: string
+          - name: date
+            data_type: date
+          - name: insertion_order
+            data_type: string
+          - name: insertion_order_id
+            data_type: string
+          - name: line_item
+            data_type: string
+          - name: line_item_id
+            data_type: string
+          - name: partner
+            data_type: string
+          - name: partner_id
+            data_type: string
+          - name: youtube_ad
+            data_type: string
+          - name: youtube_ad_group
+            data_type: string
+          - name: youtube_ad_group_id
+            data_type: string
+          - name: youtube_ad_id
+            data_type: string
+          - name: conversions
+            data_type: string
+          - name: view_through_conversion
+            data_type: string
+          - name: store_visit_conversions
+            data_type: string
+          - name: total_conversion_value__adv_currency_
+            data_type: string
+          - name: start_date
+            data_type: string
+          - name: end_date
+            data_type: string
+          - name: line_item_start_date
+            data_type: string
+          - name: line_item_end_date
+            data_type: string
+          - name: insertion_order_pacing_amount
+            data_type: string
+          - name: line_item_budget_amount
+            data_type: string
+
+      - name: raw_google-dv360_trueview-ad-performance-ad-type_*
+      - name: raw_google-dv360_trueview-ad-performance-ad-type_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: advertiser
+            data_type: string
+          - name: advertiser_id
+            data_type: string
+          - name: date
+            data_type: date
+          - name: insertion_order
+            data_type: string
+          - name: youtube_ad_type
+            data_type: string
+          - name: line_item
+            data_type: string
+          - name: insertion_order_id
+            data_type: string
+          - name: line_item_id
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: start_date
+            data_type: string
+          - name: end_date
+            data_type: string
+          - name: partner
+            data_type: string
+          - name: partner_id
+            data_type: string
+
+      - name: raw_google-dv360_trueview-ad-performance-video-level_*
+      - name: raw_google-dv360_trueview-ad-performance-video-level_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: advertiser
+            data_type: string
+          - name: advertiser_id
+            data_type: string
+          - name: date
+            data_type: date
+          - name: insertion_order
+            data_type: string
+          - name: line_item
+            data_type: string
+          - name: insertion_order_id
+            data_type: string
+          - name: line_item_id
+            data_type: string
+          - name: video_id
+            data_type: string
+          - name: video_title
+            data_type: string
+          - name: video_duration
+            data_type: string
+          - name: start_date
+            data_type: string
+          - name: end_date
+            data_type: string
+          - name: partner
+            data_type: string
+          - name: partner_id
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: impressions
+            data_type: string

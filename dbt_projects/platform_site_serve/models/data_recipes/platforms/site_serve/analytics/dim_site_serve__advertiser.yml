@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+  - name: dim_site_serve__advertiser
+    description: 'Dimensional model for site serve advertiser'
+    columns:
+      - name: advertiser_id
+        description: '{{ doc("site_serve_advertiser_id") }}'
+      - name: advertiser_name
+        description: '{{ doc("site_serve_advertiser_name") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("site_serve_insertion_timestamp") }}'

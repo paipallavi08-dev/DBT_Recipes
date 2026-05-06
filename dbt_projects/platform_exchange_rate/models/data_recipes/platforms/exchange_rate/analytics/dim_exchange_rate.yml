@@ -1,0 +1,18 @@
+---
+version: 2
+models:
+  - name: dim_exchange_rate
+    description: ''
+    columns:
+      - name: source_currency
+        description: '{{ doc("exchange_rate_source_currency") }}'
+      - name: target_currency
+        description: '{{ doc("exchange_rate_target_currency") }}'
+      - name: exchange_rate
+        description: '{{ doc("exchange_rate_exchange_rate") }}'
+      - name: valid_from
+        description: '{{ doc("exchange_rate_valid_from") }}'
+      - name: valid_to
+        description: '{{ doc("exchange_rate_valid_to") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("exchange_rate_insertion_timestamp") }}'

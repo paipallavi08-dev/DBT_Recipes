@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_ias__advertiser
+    description: 'Dimension table for advertiser'
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('ias_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('ias_advertiser_name') }}"
+      - name: advertiser_name_harmonised
+        description: "{{ doc('ias_advertiser_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('ias_insertion_timestamp') }}"

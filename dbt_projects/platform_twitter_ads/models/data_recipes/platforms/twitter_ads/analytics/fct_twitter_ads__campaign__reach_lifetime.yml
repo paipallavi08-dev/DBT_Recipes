@@ -1,0 +1,30 @@
+---
+version: 2
+models:
+  - name: fct_twitter_ads__campaign__reach_lifetime
+    description: ''
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('twitter_ads_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_twitter_ads__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+                enabled: true
+      - name: campaign_id
+        description: "{{ doc('twitter_ads_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_twitter_ads__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+                enabled: true
+      - name: reach
+        description: "{{ doc('twitter_ads_reach') }}"
+      - name: frequency
+        description: "{{ doc('twitter_ads_frequency') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('twitter_ads_insertion_timestamp') }}"

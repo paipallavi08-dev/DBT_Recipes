@@ -1,0 +1,16 @@
+---
+version: 2
+models:
+  - name: opb_sa360__campaign_performance
+    description: "SA360 campaign performance view for Olive passback"
+    columns:
+      - name: client
+        description: "{{ doc('google_sa360_client') }}"
+      - name: campaign_id
+        description: "{{ doc('google_sa360_campaign_id') }}"
+      - name: cost
+        description: "{{ doc('google_sa360_costs') }}"
+      - name: day
+        description: "{{ doc('google_sa360_event_date') }}"
+      - name: load_datetime
+        description: "{{ doc('google_sa360_insertion_timestamp') }}"

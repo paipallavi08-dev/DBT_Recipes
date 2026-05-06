@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_xandr__campaign
+    description: ''
+    columns:
+      - name: campaign_id
+        description: "{{ doc('xandr_insertion_order_id') }}"
+      - name: campaign_name
+        description: "{{ doc('xandr_insertion_order_name') }}"
+      - name: campaign_name_harmonised
+        description: "{{ doc('xandr_campaign_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('xandr_insertion_timestamp') }}"

@@ -1,0 +1,34 @@
+---
+version: 2
+models:
+  - name: opb_dv360__performance_metrics
+    description: "DV360 performance metrics for Olive passback"
+    columns:
+      - name: client
+        description: '{{ doc("google_dv360_client") }}'
+      - name: activity_date
+        description: '{{ doc("google_dv360_event_date") }}'
+      - name: creative
+        description: '{{ doc("google_dv360_creative_name") }}'
+      - name: creative_id
+        description: '{{ doc("google_dv360_creative_id") }}'
+      - name: advertiser_id
+        description: '{{ doc("google_dv360_advertiser_id") }}'
+      - name: advertiser
+        description: '{{ doc("google_dv360_advertiser_name") }}'
+      - name: dcm_placement_id
+        description: '{{ doc("google_dv360_cm360_placement_id") }}'
+      - name: insertion_order_id
+        description: '{{ doc("google_dv360_campaign_id") }}'
+      - name: insertion_order
+        description: '{{ doc("google_dv360_campaign_name") }}'
+      - name: line_item
+        description: '{{ doc("google_dv360_media_buy_name") }}'
+      - name: line_item_id
+        description: '{{ doc("google_dv360_media_buy_id") }}'
+      - name: total_media_cost_usd
+        description: '{{ doc("google_dv360_total_media_cost_usd") }}'
+      - name: total_media_cost_advertiser_currency
+        description: '{{ doc("google_dv360_costs") }}'
+      - name: load_date
+        description: "{{ doc('google_dv360_insertion_timestamp') }}"

@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_apple_search_ads__device
+    description: 'Dimension table for Apple Search Device'
+    columns:
+      - name: device_id
+        description: "{{ doc('apple_search_ads_device_id') }}"
+      - name: device_category
+        description: "{{ doc('apple_search_ads_device_category') }}"
+      - name: device_category_harmonised
+        description: "{{ doc('apple_search_ads_device_category_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('apple_search_ads_insertion_timestamp') }}"

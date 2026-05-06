@@ -1,0 +1,45 @@
+---
+version: 2
+models:
+  - name: stg_adform__ad
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, creative_id, creative_object_id, site_id and table_suffix
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('adform_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('adform_advertiser_id') }}"
+      - name: campaign_id
+        description: "{{ doc('adform_campaign_id') }}"
+      - name: media_buy_id
+        description: "{{ doc('adform_media_buy_id') }}"
+      - name: creative_id
+        description: "{{ doc('adform_creative_id') }}"
+      - name: creative_object_id
+        description: "{{ doc('adform_creative_object_id') }}"
+      - name: site_id
+        description: "{{ doc('adform_site_id') }}"
+      - name: site_name
+        description: "{{ doc('adform_site_name') }}"
+      - name: costs
+        description: "{{ doc('adform_costs') }}"
+      - name: clicks
+        description: "{{ doc('adform_clicks') }}"
+      - name: impressions
+        description: "{{ doc('adform_impressions') }}"
+      - name: mouse_overs
+        description: "{{ doc('adform_mouse_overs') }}"
+      - name: engagements
+        description: "{{ doc('adform_engagements') }}"
+      - name: table_suffix
+        description: "{{ doc('adform_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('adform_insertion_timestamp') }}"

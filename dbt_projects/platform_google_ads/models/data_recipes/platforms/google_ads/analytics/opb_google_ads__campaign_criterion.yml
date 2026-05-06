@@ -1,0 +1,16 @@
+---
+version: 2
+models:
+  - name: opb_google_ads__campaign_criterion
+    description: 'Google Ads Campaign Criterion dimension for Olive manual mapping purposes'
+    columns:
+      - name: campaign_criterion_criterion_id
+        description: "{{ doc('google_ads_campaign_criterion_id') }}"
+      - name: campaign_criterion_negative
+        description: "{{ doc('google_ads_campaign_criterion_is_negative') }}"
+      - name: customer_id
+        description: "{{ doc('google_ads_advertiser_id') }}"
+      - name: campaign_criterion_type
+        description: "{{ doc('google_ads_campaign_criterion_type') }}"
+      - name: campaign_id
+        description: "{{ doc('google_ads_campaign_id') }}"

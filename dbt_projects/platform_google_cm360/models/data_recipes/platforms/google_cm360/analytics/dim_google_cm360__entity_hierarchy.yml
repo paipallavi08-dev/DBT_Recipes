@@ -1,0 +1,26 @@
+---
+version: 2
+models:
+  - name: dim_google_cm360__entity_hierarchy
+    description: 'Dimension table for entity hierarchy'
+    columns:
+      - name: entity_hierarchy_id
+        description: "{{ doc('google_cm360_entity_hierarchy_id') }}"
+      - name: advertiser_id
+        description: "{{ doc('google_cm360_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('google_cm360_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('google_cm360_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('google_cm360_campaign_name') }}"
+      - name: media_buy_id
+        description: "{{ doc('google_cm360_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('google_cm360_media_buy_name') }}"
+      - name: creative_id
+        description: "{{ doc('google_cm360_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('google_cm360_creative_name') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_cm360_insertion_timestamp') }}"

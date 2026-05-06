@@ -1,0 +1,22 @@
+---
+version: 2
+models:
+  - name: dim_google_ads__keyword
+    description: "Each record in this table represents dimensions for keywords."
+    columns:
+      - name: keyword_id
+        description: "{{ doc('google_ads_keyword_id') }}"
+      - name: keyword_name
+        description: "{{ doc('google_ads_keyword_name') }}"
+      - name: keyword_status
+        description: "{{ doc('google_ads_keyword_status') }}"
+      - name: keyword_type
+        description: "{{ doc('google_ads_keyword_type') }}"
+      - name: keyword_quality_score
+        description: "{{ doc('google_ads_keyword_quality_score') }}"
+      - name: keyword_match_type
+        description: "{{ doc('google_ads_keyword_match_type') }}"
+      - name: landing_page_experience
+        description: "{{ doc('google_ads_landing_page_experience') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_insertion_timestamp') }}"

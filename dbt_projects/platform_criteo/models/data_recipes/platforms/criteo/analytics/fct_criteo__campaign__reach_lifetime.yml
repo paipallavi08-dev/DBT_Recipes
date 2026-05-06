@@ -1,0 +1,32 @@
+---
+version: 2
+models:
+  - name: fct_criteo__campaign__reach_lifetime
+    description: ''
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('criteo_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_criteo__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+                enabled: true
+      - name: campaign_id
+        description: "{{ doc('criteo_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_criteo__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+                enabled: true
+      - name: reach
+        description: "{{ doc('criteo_reach') }}"
+      - name: frequency
+        description: "{{ doc('criteo_frequency') }}"
+      - name: impressions
+        description: "{{ doc('criteo_impressions') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('criteo_insertion_timestamp') }}"

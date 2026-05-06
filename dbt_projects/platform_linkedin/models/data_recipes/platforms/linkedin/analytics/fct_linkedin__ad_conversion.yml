@@ -1,0 +1,74 @@
+---
+version: 2
+models:
+  - name: fct_linkedin__ad_conversion
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, creative_id, conversion_id and currency.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: entity_hierarchy_id
+        description: "{{ doc('linkedin_entity_hierarchy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_linkedin__entity_hierarchy')
+              field: entity_hierarchy_id
+              config:
+                enabled: true
+                severity: warn
+      - name: event_date
+        description: "{{ doc('linkedin_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('linkedin_advertiser_id') }}"
+      - name: campaign_id
+        description: "{{ doc('linkedin_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_linkedin__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+      - name: creative_id
+        description: "{{ doc('linkedin_creative_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_linkedin__creative')
+              field: creative_id
+              config:
+                severity: warn
+      - name: media_buy_id
+        description: "{{ doc('linkedin_media_buy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_linkedin__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+      - name: conversion_id
+        description: "{{ doc('linkedin_conversion_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_linkedin__conversion')
+              field: conversion_id
+              config:
+                severity: warn
+      - name: currency
+        description: "{{ doc('linkedin_currency') }}"
+      - name: post_click_conversions
+        description: "{{ doc('linkedin_post_click_conversions') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('linkedin_post_impression_conversions') }}"
+      - name: revenue
+        description: "{{ doc('linkedin_revenue') }}"
+      - name: conversions
+        description: "{{ doc('linkedin_conversions') }}"
+      - name: lead_form_opens
+        description: "{{ doc('linkedin_lead_form_opens') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('linkedin_insertion_timestamp') }}"

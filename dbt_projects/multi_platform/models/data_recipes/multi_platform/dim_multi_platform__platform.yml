@@ -1,0 +1,21 @@
+---
+version: 2
+models:
+  - name: dim_multi_platform__platform
+    description: ''
+    columns:
+      - name: platform_id
+        description: "{{ doc('multi_platform_platform_id') }}"
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: platform
+        description: "{{ doc('multi_platform_platform') }}"
+      - name: medium
+        description: "{{ doc('multi_platform_medium')}}"
+      - name: insertion_timestamp
+        description: "{{ doc('multi_platform_insertion_timestamp') }}"

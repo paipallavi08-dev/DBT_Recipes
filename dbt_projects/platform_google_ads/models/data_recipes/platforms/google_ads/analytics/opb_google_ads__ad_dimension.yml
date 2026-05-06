@@ -1,0 +1,32 @@
+---
+version: 2
+models:
+  - name: opb_google_ads__ad_dimension
+    description: 'Google Ads Ad dimension for Olive manual mapping purposes'
+    columns:
+      - name: client
+        description: "{{ doc('google_ads_client') }}"
+      - name: account
+        description: "{{ doc('google_ads_advertiser_name') }}"
+      - name: customer_id
+        description: "{{ doc('google_ads_advertiser_id') }}"
+      - name: manager_id
+        description: "{{ doc('google_ads_mcc_id') }}"
+      - name: ad_group_id
+        description: "{{ doc('google_ads_media_buy_id') }}"
+      - name: ad_group
+        description: "{{ doc('google_ads_media_buy_name') }}"
+      - name: campaign_id
+        description: "{{ doc('google_ads_campaign_id') }}"
+      - name: campaign
+        description: "{{ doc('google_ads_campaign_name') }}"
+      - name: ad_id
+        description: "{{ doc('google_ads_creative_id') }}"
+      - name: ad
+        description: "{{ doc('google_ads_creative_name') }}"
+      - name: olive_placement_id
+        description: "{{ doc('google_ads_olive_placement_id') }}"
+      - name: dcm_placement_id
+        description: "{{ doc('google_ads_dcm_placement_id') }}"
+      - name: load_date
+        description: "{{ doc('google_ads_insertion_timestamp') }}"

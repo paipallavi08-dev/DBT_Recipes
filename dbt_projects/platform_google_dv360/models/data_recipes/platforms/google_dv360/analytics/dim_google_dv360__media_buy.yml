@@ -1,0 +1,28 @@
+---
+version: 2
+models:
+  - name: dim_google_dv360__media_buy
+    description: ""
+    columns:
+      - name: media_buy_id
+        description: "{{ doc('google_dv360_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('google_dv360_media_buy_name') }}"
+      - name: media_buy_name_harmonised
+        description: "{{ doc('google_dv360_media_buy_name_harmonised') }}"
+      - name: media_buy_format
+        description: "{{ doc('google_dv360_media_buy_format') }}"
+      - name: media_buy_buying_type
+        description: "{{ doc('google_dv360_media_buy_buying_type') }}"
+      - name: media_buy_type
+        description: "{{ doc('google_dv360_media_buy_type') }}"
+      - name: media_buy_budget
+        description: "{{ doc('google_dv360_media_buy_budget') }}"
+      - name: media_buy_start_date
+        description: "{{ doc('google_dv360_media_buy_start_date') }}"
+      - name: media_buy_end_date
+        description: "{{ doc('google_dv360_media_buy_end_date') }}"
+      - name: media_buy_status
+        description: "{{ doc('google_dv360_media_buy_status') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_dv360_insertion_timestamp') }}"

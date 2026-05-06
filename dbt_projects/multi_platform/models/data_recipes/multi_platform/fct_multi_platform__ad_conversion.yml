@@ -1,0 +1,281 @@
+---
+version: 2
+models:
+  - name: fct_multi_platform__ad_conversion
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier based on the combination of;
+          platform_id, event_date, advertiser_id, campaign_id, media_buy_id, creative_id, site_id, device_id, conversion_id, exchange_id, platform_attributes_id and currency_local.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: platform_id
+        description: "{{ doc('multi_platform_platform_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__platform')
+              field: platform_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: is_direct_buy
+        description: "{{ doc('multi_platform_is_direct_buy') }}"
+      - name: event_date
+        description: "{{ doc('multi_platform_event_date') }}"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: entity_hierarchy_id
+        description: "{{ doc('multi_platform_entity_hierarchy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__entity_hierarchy')
+              field: entity_hierarchy_id
+              config:
+                enabled: true
+                severity: warn
+      - name: advertiser_id
+        description: "{{ doc('multi_platform_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: campaign_id
+        description: "{{ doc('multi_platform_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: media_buy_id
+        description: "{{ doc('multi_platform_media_buy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: creative_id
+        description: "{{ doc('multi_platform_creative_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__creative')
+              field: creative_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: site_id
+        description: "{{ doc('multi_platform_site_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__site')
+              field: site_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: device_id
+        description: "{{ doc('multi_platform_device_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__device')
+              field: device_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: conversion_id
+        description: >
+          A unique identifier for conversions, generated using a hash of the conversion_name.
+          Defaults to a hashed empty string if the conversion_name is missing.
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__conversion')
+              field: conversion_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: exchange_id
+        description: "{{ doc('multi_platform_exchange_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__exchange')
+              field: exchange_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: platform_attributes_id
+        description: "{{ doc('multi_platform_platform_attributes_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__platform_attributes')
+              field: platform_attributes_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: currency_local
+        description: "{{ doc('multi_platform_currency_local') }}"
+      - name: currency_base
+        description: "{{ doc('multi_platform_currency_base') }}"
+        data_tests:
+          - not_null_conditional:
+              name: currency_conversion_integrity_check
+              conditional_column: currency_local
+              config:
+                severity: warn
+      - name: revenue_local
+        description: "{{ doc('multi_platform_revenue_local') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: revenue_base
+        description: "{{ doc('multi_platform_revenue_base') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: post_click_conversions
+        description: "{{ doc('multi_platform_post_click_conversions') }}"
+      - name: post_click_revenue_local
+        description: "{{ doc('multi_platform_post_click_revenue_local') }}"
+      - name: post_click_revenue_base
+        description: "{{ doc('multi_platform_post_click_revenue_base') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('multi_platform_post_impression_conversions') }}"
+      - name: post_impression_revenue_local
+        description: "{{ doc('multi_platform_post_impression_revenue_local') }}"
+      - name: post_impression_revenue_base
+        description: "{{ doc('multi_platform_post_impression_revenue_base') }}"
+      - name: conversions
+        description: "{{ doc('multi_platform_conversions') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: conversions_value_local
+        description: "{{ doc('multi_platform_conversions_value_local') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: conversions_value_base
+        description: "{{ doc('multi_platform_conversions_value_base') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: actions
+        description: "{{ doc('multi_platform_actions') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: all_conversions
+        description: "{{ doc('multi_platform_all_conversions') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: all_conversions_value_local
+        description: "{{ doc('multi_platform_all_conversions_value_local') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: all_conversions_value_base
+        description: "{{ doc('multi_platform_all_conversions_value_base') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: cross_device_conversions
+        description: "{{ doc('multi_platform_cross_device_conversions') }}"
+      - name: cross_device_conversions_value_local
+        description: "{{ doc('multi_platform_cross_device_conversions_value_local') }}"
+      - name: cross_device_conversions_value_base
+        description: "{{ doc('multi_platform_cross_device_conversions_value_base') }}"
+      - name: segment_add_to_cart
+        description: "{{ doc('multi_platform_segment_add_to_cart') }}"
+      - name: segment_add_to_cart_value_local
+        description: "{{ doc('multi_platform_segment_add_to_cart_value_local') }}"
+      - name: segment_add_to_cart_value_base
+        description: "{{ doc('multi_platform_segment_add_to_cart_value_base') }}"
+      - name: segment_purchase
+        description: "{{ doc('multi_platform_segment_purchase') }}"
+      - name: segment_purchase_value_local
+        description: "{{ doc('multi_platform_segment_purchase_value_local') }}"
+      - name: segment_purchase_value_base
+        description: "{{ doc('multi_platform_segment_purchase_value_base') }}"
+      - name: segment_view_content
+        description: "{{ doc('multi_platform_segment_view_content') }}"
+      - name: segment_view_content_value_local
+        description: "{{ doc('multi_platform_segment_view_content_value_local') }}"
+      - name: segment_view_content_value_base
+        description: "{{ doc('multi_platform_segment_view_content_value_base') }}"
+      - name: segment_omni_purchase
+        description: "{{ doc('multi_platform_segment_omni_purchase') }}"
+      - name: segment_omni_purchase_value_local
+        description: "{{ doc('multi_platform_segment_omni_purchase_value_local') }}"
+      - name: segment_omni_purchase_value_base
+        description: "{{ doc('multi_platform_segment_omni_purchase_value_base') }}"
+      - name: segment_omni_add_to_cart
+        description: "{{ doc('multi_platform_segment_omni_add_to_cart') }}"
+      - name: segment_omni_add_to_cart_value_local
+        description: "{{ doc('multi_platform_segment_omni_add_to_cart_value_local') }}"
+      - name: segment_omni_add_to_cart_value_base
+        description: "{{ doc('multi_platform_segment_omni_add_to_cart_value_base') }}"
+      - name: engaged_views
+        description: "{{ doc('multi_platform_engaged_views') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('multi_platform_insertion_timestamp') }}"

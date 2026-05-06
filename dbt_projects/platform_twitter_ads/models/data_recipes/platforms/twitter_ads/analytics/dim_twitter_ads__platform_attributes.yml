@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_twitter_ads__platform_attributes
+    description: 'Dimension model for Twitter Ads platform attributes including age and gender demographics'
+    columns:
+      - name: platform_attributes_id
+        description: "{{ doc('twitter_ads_platform_attributes_id') }}"
+      - name: age
+        description: "{{ doc('twitter_ads_age') }}"
+      - name: gender
+        description: "{{ doc('twitter_ads_gender') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('twitter_ads_insertion_timestamp') }}"

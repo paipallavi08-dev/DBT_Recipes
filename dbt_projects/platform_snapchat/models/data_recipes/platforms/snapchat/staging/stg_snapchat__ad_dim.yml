@@ -1,0 +1,50 @@
+---
+version: 2
+models:
+  - name: stg_snapchat__ad_dim
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each Ad.
+          This key is generated based on the combination of;
+          media_buy_id, creative_id and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: media_buy_id
+        description: '{{ doc("snapchat_media_buy_id") }}'
+      - name: creative_id
+        description: '{{ doc("snapchat_creative_id") }}'
+      - name: creative_name
+        description: '{{ doc("snapchat_creative_name") }}'
+      - name: creative_type
+        description: '{{ doc("snapchat_creative_type") }}'
+      - name: creative_status
+        description: '{{ doc("snapchat_creative_status") }}'
+      - name: render_type
+        description: '{{ doc("snapchat_render_type") }}'
+      - name: review_status
+        description: '{{ doc("snapchat_review_status") }}'
+      - name: delivery_status
+        description: '{{ doc("snapchat_delivery_status") }}'
+      - name: review_status_reasons
+        description: '{{ doc("snapchat_review_status_reasons") }}'
+      - name: third_party_on_swipe_tracking_urls
+        description: '{{ doc("snapchat_third_party_on_swipe_tracking_urls") }}'
+      - name: container_chain_ids
+        description: '{{ doc("snapchat_container_chain_ids") }}'
+      - name: unlockable_id
+        description: '{{ doc("snapchat_unlockable_id") }}'
+      - name: updated_at
+        description: '{{ doc("snapchat_updated_at") }}'
+      - name: created_at
+        description: '{{ doc("snapchat_created_at") }}'
+      - name: table_suffix
+        description: '{{ doc("snapchat_table_suffix") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("snapchat_insertion_timestamp") }}'

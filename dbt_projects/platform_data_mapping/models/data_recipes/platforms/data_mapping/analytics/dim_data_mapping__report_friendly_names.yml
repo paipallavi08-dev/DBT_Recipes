@@ -1,0 +1,16 @@
+---
+version: 2
+models:
+  - name: dim_data_mapping__report_friendly_names
+    description: ''
+    columns:
+      - name: platform
+        description: '{{ doc("data_mapping_platform") }}'
+      - name: lookup_dimension
+        description: '{{ doc("data_mapping_lookup_dimension") }}'
+      - name: source_value
+        description: '{{ doc("data_mapping_source_value") }}'
+      - name: target_value
+        description: '{{ doc("data_mapping_target_value") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("data_mapping_insertion_timestamp") }}'

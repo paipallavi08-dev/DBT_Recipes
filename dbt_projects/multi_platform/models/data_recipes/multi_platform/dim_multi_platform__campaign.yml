@@ -1,0 +1,78 @@
+---
+version: 2
+models:
+  - name: dim_multi_platform__campaign
+    description: ''
+    columns:
+      - name: campaign_id
+        description: "{{ doc('multi_platform_campaign_id') }}"
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: campaign_name
+        description: "{{ doc('multi_platform_campaign_name') }}"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: campaign_name_harmonised
+        description: "{{ doc('multi_platform_campaign_name_harmonised') }}"
+      - name: campaign_status
+        description: "{{ doc('multi_platform_campaign_status') }}"
+        data_tests:
+          - accepted_values_case_insensitive:
+              accepted_values: ["ACTIVE", "PAUSED", "REMOVED", "ARCHIVED", "WITH_ISSUES", "N/A", "ENABLED", "COMPLETED"]
+              config:
+                severity: warn
+      - name: campaign_start_date
+        description: "{{ doc('multi_platform_campaign_start_date') }}"
+      - name: campaign_end_date
+        description: "{{ doc('multi_platform_campaign_end_date') }}"
+      - name: campaign_created_date
+        description: "{{ doc('multi_platform_campaign_created_date') }}"
+      - name: campaign_type
+        description: "{{ doc('multi_platform_campaign_type') }}"
+      - name: campaign_category
+        description: "{{ doc('multi_platform_campaign_category') }}"
+      - name: campaign_budget
+        description: "{{ doc('multi_platform_campaign_budget') }}"
+        data_tests:
+          - campaign_budget_outliers:
+              config:
+                severity: warn
+      - name: campaign_currency
+        description: "{{ doc('multi_platform_campaign_currency') }}"
+        data_tests:
+          - column_distinct_values_limit:
+              distinct_values_limit: 1
+              config:
+                severity: warn
+                enabled: false
+      - name: campaign_external_id
+        description: "{{ doc('multi_platform_campaign_external_id') }}"
+      - name: campaign_partner_id
+        description: "{{ doc('multi_platform_campaign_partner_id') }}"
+      - name: campaign_partner_name
+        description: "{{ doc('multi_platform_campaign_partner_name') }}"
+      - name: campaign_bid_strategy_type
+        description: '{{ doc("multi_platform_campaign_bid_strategy_type") }}'
+      - name: campaign_bid_strategy_type_harmonised
+        description: "{{ doc('multi_platform_campaign_bid_strategy_type_harmonised') }}"
+      - name: campaign_goal_type
+        description: '{{ doc("multi_platform_campaign_goal_type") }}'
+      - name: campaign_cost_type
+        description: "{{ doc('multi_platform_campaign_cost_type') }}"
+      - name: campaign_targeting_criteria_excluded
+        description: "{{ doc('multi_platform_campaign_targeting_criteria_excluded') }}"
+      - name: campaign_targeting_criteria_included
+        description: "{{ doc('multi_platform_campaign_targeting_criteria_included') }}"
+      - name: campaign_label
+        description: "{{ doc('multi_platform_campaign_label') }}"
+      - name: campaign_buying_type
+        description: "{{ doc('multi_platform_campaign_buying_type') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('multi_platform_insertion_timestamp') }}"

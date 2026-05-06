@@ -1,0 +1,47 @@
+---
+version: 2
+models:
+  - name: fct_ias__ad__fb_viewability
+    description: 'Fact model for IAS FB Viewability platform'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, meta_campaign_id,
+          creative_id, meta_ad_id, ias_placement_id, and device_id.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("ias_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("ias_advertiser_id") }}'
+      - name: campaign_id
+        description: '{{ doc("ias_campaign_id") }}'
+      - name: meta_campaign_id
+        description: '{{ doc("ias_meta_campaign_id") }}'
+      - name: media_buy_id
+        description: '{{ doc("ias_media_buy_id") }}'
+      - name: creative_id
+        description: '{{ doc("ias_creative_id") }}'
+      - name: meta_creative_id
+        description: '{{ doc("ias_meta_creative_id") }}'
+      - name: ias_placement_id
+        description: '{{ doc("ias_ias_placement_id") }}'
+      - name: device_id
+        description: '{{ doc("ias_device_id") }}'
+      - name: impressions
+        description: '{{ doc("ias_impressions") }}'
+      - name: base_impressions
+        description: '{{ doc("ias_base_impressions") }}'
+      - name: impressions_2_seconds
+        description: '{{ doc("ias_impressions_2_seconds") }}'
+      - name: impressions_measurable_duration
+        description: '{{ doc("ias_impressions_measurable_duration") }}'
+      - name: ias_on_screen_50_perc
+        description: '{{ doc("ias_on_screen_50_perc") }}'
+      - name: tracked_ads
+        description: '{{ doc("ias_tracked_ads") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("ias_insertion_timestamp") }}'

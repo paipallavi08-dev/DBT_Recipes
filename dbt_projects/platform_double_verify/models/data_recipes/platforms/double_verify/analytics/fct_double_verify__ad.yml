@@ -1,0 +1,127 @@
+---
+version: 2
+models:
+  - name: fct_double_verify__ad
+    description: 'Fact table for DoubleVerify Ad metrics aggregated at the media buy level per day'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          Surrogate key for the Ad fact table, generated from event_date, advertiser_id, campaign_id, media_buy_id and creative_id.
+        data_tests:
+          - unique:
+              config:
+                enabled: true
+                severity: warn
+      - name: event_date
+        description: '{{ doc("double_verify_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("double_verify_advertiser_id") }}'
+        tests:
+          - relationships:
+              to: ref('dim_double_verify__advertiser')
+              field: advertiser_id
+              config:
+                enabled: true
+                severity: warn
+      - name: campaign_id
+        description: '{{ doc("double_verify_campaign_id") }}'
+        tests:
+          - relationships:
+              to: ref('dim_double_verify__campaign')
+              field: campaign_id
+              config:
+                enabled: true
+                severity: warn
+      - name: media_buy_id
+        description: '{{ doc("double_verify_media_buy_id") }}'
+        tests:
+          - relationships:
+              to: ref('dim_double_verify__media_buy')
+              field: media_buy_id
+              config:
+                enabled: true
+                severity: warn
+      - name: creative_id
+        description: '{{ doc("double_verify_creative_id") }}'
+        tests:
+          - relationships:
+              to: ref('dim_double_verify__creative')
+              field: creative_id
+              config:
+                enabled: true
+                severity: warn
+      - name: device_id
+        description: '{{ doc("double_verify_device_id") }}'
+        tests:
+          - relationships:
+              to: ref('dim_double_verify__device')
+              field: device_id
+              config:
+                enabled: true
+                severity: warn
+
+      # Metrics
+      - name: brand_suitability_incidents
+        description: '{{ doc("double_verify_brand_suitability_incidents") }}'
+      - name: out_of_geo_incidents
+        description: '{{ doc("double_verify_out_of_geo_incidents") }}'
+      - name: out_of_geo_blocks
+        description: '{{ doc("double_verify_out_of_geo_blocks") }}'
+      - name: fraud_sivt_free_ads
+        description: '{{ doc("double_verify_fraud_sivt_free_ads") }}'
+      - name: requests
+        description: '{{ doc("double_verify_requests") }}'
+      - name: brand_suitable_ads
+        description: '{{ doc("double_verify_brand_suitable_ads") }}'
+      - name: in_geo_ads
+        description: '{{ doc("double_verify_in_geo_ads") }}'
+      - name: brand_suitability_blocked_ads
+        description: '{{ doc("double_verify_brand_suitability_blocked_ads") }}'
+      - name: fraud_sivt_incidents
+        description: '{{ doc("double_verify_fraud_sivt_incidents") }}'
+      - name: blocks
+        description: '{{ doc("double_verify_blocks") }}'
+      - name: monitored_ads
+        description: '{{ doc("double_verify_monitored_ads") }}'
+      - name: authentic_ads
+        description: '{{ doc("double_verify_authentic_ads") }}'
+      - name: measured_impressions
+        description: '{{ doc("double_verify_measured_impressions") }}'
+      - name: fraud_sivt_blocks
+        description: '{{ doc("double_verify_fraud_sivt_blocks") }}'
+      - name: unique_incidents
+        description: '{{ doc("double_verify_unique_incidents") }}'
+      - name: impressions_viewable
+        description: '{{ doc("double_verify_impressions_viewable") }}'
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: "<= measured_impressions"
+              config:
+                severity: warn
+      - name: completed_impressions
+        description: '{{ doc("double_verify_impressions_completed") }}'
+      - name: q1_completed_impressions
+        description: '{{ doc("double_verify_q1_completed_impressions") }}'
+      - name: q2_completed_impressions
+        description: '{{ doc("double_verify_q2_completed_impressions") }}'
+      - name: q3_completed_impressions
+        description: '{{ doc("double_verify_q3_completed_impressions") }}'
+      - name: q1_impressions_viewable
+        description: '{{ doc("double_verify_q1_impressions_viewable") }}'
+      - name: q2_impressions_viewable
+        description: '{{ doc("double_verify_q2_impressions_viewable") }}'
+      - name: q3_impressions_viewable
+        description: '{{ doc("double_verify_q3_impressions_viewable") }}'
+      - name: q4_impressions_viewable
+        description: '{{ doc("double_verify_q4_impressions_viewable") }}'
+      - name: total_time_hr_authentic_impressions_viewable
+        description: '{{ doc("double_verify_total_time_hr_authentic_impressions_viewable") }}'
+      - name: total_time_hr_impressions_viewable
+        description: '{{ doc("double_verify_total_time_hr_impressions_viewable") }}'
+
+      # Metadata
+      - name: insertion_timestamp
+        description: '{{ doc("double_verify_insertion_timestamp") }}'

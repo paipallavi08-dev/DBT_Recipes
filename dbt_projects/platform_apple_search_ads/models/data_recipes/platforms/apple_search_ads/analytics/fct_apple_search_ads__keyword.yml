@@ -1,0 +1,63 @@
+---
+version: 2
+models:
+  - name: fct_apple_search_ads__keyword
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-keyword interaction.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, keyword_id, device_id and currency.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('apple_search_ads_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('apple_search_ads_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_apple_search_ads__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+      - name: campaign_id
+        description: "{{ doc('apple_search_ads_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_apple_search_ads__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+      - name: media_buy_id
+        description: "{{ doc('apple_search_ads_media_buy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_apple_search_ads__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+      - name: keyword_id
+        description: "{{ doc('apple_search_ads_keyword_id') }}"
+      - name: device_id
+        description: "{{ doc('apple_search_ads_device_id') }}"
+      - name: currency
+        description: "{{ doc('apple_search_ads_currency') }}"
+      - name: costs
+        description: "{{ doc('apple_search_ads_costs') }}"
+      - name: clicks
+        description: "{{ doc('apple_search_ads_clicks') }}"
+      - name: impressions
+        description: "{{ doc('apple_search_ads_impressions') }}"
+      - name: app_installs
+        description: "{{ doc('apple_search_ads_app_installs') }}"
+      - name: conversions
+        description: "{{ doc('apple_search_ads_conversions') }}"
+      - name: conversion_rate
+        description: "{{ doc('apple_search_ads_conversion_rate') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('apple_search_ads_post_impression_conversions') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('apple_search_ads_insertion_timestamp') }}"

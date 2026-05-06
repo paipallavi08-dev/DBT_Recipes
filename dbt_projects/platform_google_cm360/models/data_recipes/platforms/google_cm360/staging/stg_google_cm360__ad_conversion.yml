@@ -1,0 +1,86 @@
+---
+version: 2
+models:
+  - name: stg_google_cm360__ad_conversion
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, campaign_id, media_buy_id, creative_id, ad_id, creative_size, conversion_id,
+          device_id, and table_suffix
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("google_cm360_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("google_cm360_advertiser_id") }}'
+      - name: advertiser_name
+        description: '{{ doc("google_cm360_advertiser_name") }}'
+      - name: campaign_id
+        description: '{{ doc("google_cm360_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("google_cm360_campaign_name") }}'
+      - name: media_buy_id
+        description: '{{ doc("google_cm360_media_buy_id") }}'
+      - name: placement_external_id
+        description: '{{ doc("google_cm360_media_buy_external_id") }}'
+      - name: media_buy_name
+        description: '{{ doc("google_cm360_media_buy_name") }}'
+      - name: ad_id
+        description: '{{ doc("google_cm360_ad_id") }}'
+      - name: ad_name
+        description: '{{ doc("google_cm360_ad_name") }}'
+      - name: site_id
+        description: '{{ doc("google_cm360_site_id") }}'
+      - name: site_name
+        description: '{{ doc("google_cm360_site_name") }}'
+      - name: site_keyname
+        description: '{{ doc("google_cm360_site_keyname") }}'
+      - name: site_directory
+        description: '{{ doc("google_cm360_site_directory") }}'
+      - name: site_directory_id
+        description: '{{ doc("google_cm360_site_directory_id") }}'
+      - name: creative_id
+        description: '{{ doc("google_cm360_creative_id") }}'
+      - name: creative_name
+        description: '{{ doc("google_cm360_creative_name") }}'
+      - name: creative_size
+        description: '{{ doc("google_cm360_creative_size") }}'
+      - name: conversion_id
+        description: '{{ doc("google_cm360_conversion_id") }}'
+      - name: conversion_name
+        description: '{{ doc("google_cm360_conversion_name") }}'
+      - name: conversion_category
+        description: '{{ doc("google_cm360_conversion_category") }}'
+      - name: conversion_category_id
+        description: '{{ doc("google_cm360_conversion_category_id") }}'
+      - name: device_id
+        description: '{{ doc("google_cm360_device_id") }}'
+      - name: device_category
+        description: '{{ doc("google_cm360_device_category") }}'
+      - name: currency
+        description: '{{ doc("google_cm360_currency") }}'
+      - name: conversions
+        description: '{{ doc("google_cm360_conversions") }}'
+      - name: revenue
+        description: '{{ doc("google_cm360_revenue") }}'
+      - name: post_impression_conversions
+        description: '{{ doc("google_cm360_post_impression_conversions") }}'
+      - name: post_impression_revenue
+        description: '{{ doc("google_cm360_post_impression_revenue") }}'
+      - name: post_click_conversions
+        description: '{{ doc("google_cm360_post_click_conversions") }}'
+      - name: post_click_revenue
+        description: '{{ doc("google_cm360_post_click_revenue") }}'
+      - name: table_suffix
+        description: '{{ doc("google_cm360_table_suffix") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("google_cm360_insertion_timestamp") }}'

@@ -1,0 +1,22 @@
+---
+version: 2
+models:
+  - name: dim_google_sa360__keyword
+    description: 'Each record in this table represents dimensions for ad group criterion.'
+    columns:
+      - name: site_id
+        description: "{{ doc('google_sa360_site_id') }}"
+      - name: keyword_id
+        description: "{{ doc('google_sa360_keyword_id') }}"
+      - name: keyword_name
+        description: "{{ doc('google_sa360_keyword_name') }}"
+      - name: keyword_status
+        description: "{{ doc('google_sa360_keyword_status') }}"
+      - name: keyword_final_urls
+        description: "{{ doc('google_sa360_keyword_final_urls') }}"
+      - name: keyword_match_type
+        description: "{{ doc('google_sa360_keyword_match_type') }}"
+      - name: keyword_quality_score
+        description: "{{ doc('google_sa360_keyword_quality_score') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_sa360_insertion_timestamp') }}"

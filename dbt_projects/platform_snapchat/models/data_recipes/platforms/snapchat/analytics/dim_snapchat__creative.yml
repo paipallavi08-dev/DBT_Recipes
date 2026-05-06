@@ -1,0 +1,18 @@
+---
+version: 2
+models:
+  - name: dim_snapchat__creative
+    description: ''
+    columns:
+      - name: creative_id
+        description: "{{ doc('snapchat_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('snapchat_creative_name') }}"
+      - name: creative_name_harmonised
+        description: "{{ doc('snapchat_creative_name_harmonised') }}"
+      - name: creative_type
+        description: "{{ doc('snapchat_creative_type') }}"
+      - name: creative_status
+        description: "{{ doc('snapchat_creative_status') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('snapchat_insertion_timestamp') }}"

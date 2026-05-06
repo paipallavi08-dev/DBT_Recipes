@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_line_ads__creative
+    description: 'Dimensional model for line_ads creative'
+    columns:
+      - name: creative_id
+        description: '{{ doc("line_ads_creative_id") }}'
+      - name: creative_name
+        description: '{{ doc("line_ads_creative_name") }}'
+      - name: creative_name_harmonised
+        description: '{{ doc("line_ads_creative_name_harmonised") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("line_ads_insertion_timestamp") }}'

@@ -1,0 +1,553 @@
+---
+version: 2
+sources:
+  - name: raw_snapchat
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_snapchat', false) }}"
+    tables:
+      - name: raw_snapchat_ad-performance_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: dt_created
+      - name: raw_snapchat_ad-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: impressions
+            data_type: string
+          - name: swipes
+            data_type: string
+          - name: quartile_1
+            data_type: string
+          - name: quartile_2
+            data_type: string
+          - name: quartile_3
+            data_type: string
+          - name: view_completion
+            data_type: string
+          - name: frequency
+            data_type: string
+          - name: spend
+            data_type: string
+          - name: native_leads
+            data_type: string
+          - name: view_time_millis
+            data_type: string
+          - name: video_views
+            data_type: string
+          - name: video_views_15s
+            data_type: string
+          - name: landing_page_views
+            data_type: string
+          - name: screen_time_millis
+            data_type: string
+          - name: shares
+            data_type: string
+          - name: total_installs
+            data_type: string
+          - name: conversion_purchases
+            data_type: string
+          - name: conversion_purchases_swipe_up
+            data_type: string
+          - name: conversion_purchases_view
+            data_type: string
+          - name: conversion_purchases_value
+            data_type: string
+          - name: conversion_purchases_value_swipe_up
+            data_type: string
+          - name: conversion_purchases_value_view
+            data_type: string
+          - name: conversion_save
+            data_type: string
+          - name: conversion_save_swipe_up
+            data_type: string
+          - name: conversion_save_view
+            data_type: string
+          - name: conversion_start_checkout
+            data_type: string
+          - name: conversion_start_checkout_swipe_up
+            data_type: string
+          - name: conversion_start_checkout_view
+            data_type: string
+          - name: conversion_add_cart
+            data_type: string
+          - name: conversion_add_cart_swipe_up
+            data_type: string
+          - name: conversion_add_cart_view
+            data_type: string
+          - name: conversion_view_content
+            data_type: string
+          - name: conversion_view_content_swipe_up
+            data_type: string
+          - name: conversion_view_content_view
+            data_type: string
+          - name: conversion_add_billing
+            data_type: string
+          - name: conversion_add_billing_swipe_up
+            data_type: string
+          - name: conversion_add_billing_view
+            data_type: string
+          - name: conversion_sign_ups
+            data_type: string
+          - name: conversion_sign_ups_swipe_up
+            data_type: string
+          - name: conversion_sign_ups_view
+            data_type: string
+          - name: conversion_searches
+            data_type: string
+          - name: conversion_searches_swipe_up
+            data_type: string
+          - name: conversion_searches_view
+            data_type: string
+          - name: conversion_page_views
+            data_type: string
+          - name: conversion_page_views_swipe_up
+            data_type: string
+          - name: conversion_page_views_view
+            data_type: string
+          - name: conversion_subscribe
+            data_type: string
+          - name: conversion_subscribe_swipe_up
+            data_type: string
+          - name: conversion_subscribe_view
+            data_type: string
+          - name: conversion_ad_click_swipe_up
+            data_type: string
+          - name: conversion_ad_view
+            data_type: string
+          - name: conversion_ad_view_swipe_up
+            data_type: string
+          - name: conversion_ad_view_view
+            data_type: string
+          - name: conversion_share
+            data_type: string
+          - name: conversion_share_swipe_up
+            data_type: string
+          - name: conversion_share_view
+            data_type: string
+          - name: conversion_add_to_wishlist
+            data_type: string
+          - name: conversion_add_to_wishlist_swipe_up
+            data_type: string
+          - name: conversion_add_to_wishlist_view
+            data_type: string
+          - name: custom_event_1
+            data_type: string
+          - name: custom_event_1_swipe_up
+            data_type: string
+          - name: custom_event_1_view
+            data_type: string
+          - name: custom_event_2
+            data_type: string
+          - name: custom_event_2_swipe_up
+            data_type: string
+          - name: custom_event_2_view
+            data_type: string
+          - name: custom_event_3
+            data_type: string
+          - name: custom_event_3_swipe_up
+            data_type: string
+          - name: custom_event_3_view
+            data_type: string
+          - name: custom_event_4
+            data_type: string
+          - name: custom_event_4_swipe_up
+            data_type: string
+          - name: custom_event_4_view
+            data_type: string
+          - name: custom_event_5
+            data_type: string
+          - name: custom_event_5_swipe_up
+            data_type: string
+          - name: custom_event_5_view
+            data_type: string
+          - name: start_time
+            data_type: string
+          - name: end_time
+            data_type: string
+          - name: ad_account_id
+            data_type: string
+          - name: ad_account_name
+            data_type: string
+          - name: ad_id
+            data_type: string
+          - name: ad_name
+            data_type: string
+          - name: ad_squad_name
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: ad_squad_id
+            data_type: string
+          - name: campaign_end_time
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: campaign_objective
+            data_type: string
+          - name: campaign_start_time
+            data_type: string
+          - name: creative_id
+            data_type: string
+          - name: campaign_status
+            data_type: string
+          - name: ad_squad_start_time
+            data_type: string
+          - name: ad_squad_end_time
+            data_type: string
+          - name: ad_squad_type
+            data_type: string
+          - name: ad_squad_targeting_demographics_gender
+            data_type: string
+          - name: ad_squad_targeting_locations
+            data_type: string
+          - name: ad_squad_targeting_interests_category_id
+            data_type: string
+          - name: ad_squad_optimization_goal
+            data_type: string
+          - name: ad_squad_targeting_demographics_max_age
+            data_type: string
+          - name: ad_squad_targeting_demographics_min_age
+            data_type: string
+          - name: ad_account_currency
+            data_type: string
+          - name: ad_type
+            data_type: string
+          - name: ad_account_advertiser
+            data_type: string
+          - name: date
+            data_type: date
+          - name: earned_impressions
+            data_type: string
+          - name: ad_squad_targeting_geos_included
+            data_type: string
+          - name: ad_squad_targeting_segments_included
+            data_type: string
+          - name: measured_impressions
+            data_type: string
+          - name: viewable_impressions
+            data_type: string
+          - name: conversion_visit
+            data_type: string
+      - name: raw_snapchat_campaign-reach-and-frequency_*
+      - name: raw_snapchat_campaign-reach-and-frequency_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: ad_account_id
+            data_type: string
+          - name: ad_account_name
+            data_type: string
+          - name: ad_account_type
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: campaign_status
+            data_type: string
+          - name: campaign_start_time
+            data_type: string
+          - name: campaign_end_time
+            data_type: string
+          - name: total_reach
+            data_type: string
+          - name: frequency
+            data_type: string
+          - name: impressions
+            data_type: string
+      - name: raw_snapchat_metadata-ad_*
+      - name: raw_snapchat_metadata-ad_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: id
+            data_type: string
+          - name: name
+            data_type: string
+          - name: updated_at
+            data_type: string
+          - name: created_at
+            data_type: string
+          - name: ad_squad_id
+            data_type: string
+          - name: creative_id
+            data_type: string
+          - name: status
+            data_type: string
+          - name: type
+            data_type: string
+          - name: render_type
+            data_type: string
+          - name: review_status
+            data_type: string
+          - name: delivery_status
+            data_type: string
+          - name: review_status_reasons
+            data_type: string
+          - name: third_party_on_swipe_tracking_urls
+            data_type: string
+          - name: container_chain_ids
+            data_type: string
+          - name: unlockable_id
+            data_type: string
+      - name: raw_snapchat_metadata-account_*
+      - name: raw_snapchat_metadata-account_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: id
+            data_type: string
+          - name: name
+            data_type: string
+          - name: updated_at
+            data_type: string
+          - name: created_at
+            data_type: string
+          - name: type
+            data_type: string
+          - name: status
+            data_type: string
+          - name: advertiser_organization_id
+            data_type: string
+          - name: organization_id
+            data_type: string
+          - name: funding_source_ids
+            data_type: string
+          - name: currency
+            data_type: string
+          - name: timezone
+            data_type: string
+          - name: billing_center_id
+            data_type: string
+          - name: billing_type
+            data_type: string
+          - name: agency_representing_client
+            data_type: string
+          - name: client_paying_invoices
+            data_type: string
+          - name: agency_client_metadata
+            data_type: string
+          - name: regulations
+            data_type: string
+          - name: po_number
+            data_type: string
+          - name: lifetime_spend_cap_micro
+            data_type: string
+      - name: raw_snapchat_metadata-campaign_*
+      - name: raw_snapchat_metadata-campaign_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: ad_account_id
+            data_type: string
+          - name: id
+            data_type: string
+          - name: name
+            data_type: string
+          - name: updated_at
+            data_type: string
+          - name: created_at
+            data_type: string
+          - name: status
+            data_type: string
+          - name: objective
+            data_type: string
+          - name: start_time
+            data_type: string
+          - name: end_time
+            data_type: string
+          - name: lifetime_spend_cap_micro
+            data_type: string
+          - name: buy_model
+            data_type: string
+          - name: delivery_status
+            data_type: string
+          - name: creation_state
+            data_type: string
+          - name: pacing_properties_version
+            data_type: string
+          - name: daily_budget_micro
+            data_type: string
+          - name: objective_v2_properties
+            data_type: string
+          - name: pacing_level
+            data_type: string
+          - name: regulations
+            data_type: string
+      - name: raw_snapchat_metadata-ad-squad_*
+      - name: raw_snapchat_metadata-ad-squad_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: campaign_id
+            data_type: string
+          - name: id
+            data_type: string
+          - name: name
+            data_type: string
+          - name: updated_at
+            data_type: string
+          - name: created_at
+            data_type: string
+          - name: status
+            data_type: string
+          - name: type
+            data_type: string
+          - name: start_time
+            data_type: string
+          - name: end_time
+            data_type: string
+          - name: targeting_demographics
+            data_type: string
+          - name: targeting_interests
+            data_type: string
+          - name: targeting_locations
+            data_type: string
+          - name: targeting_devices
+            data_type: string
+          - name: targeting_reach_status
+            data_type: string
+          - name: targeting_regulated_content
+            data_type: string
+          - name: placement
+            data_type: string
+          - name: billing_event
+            data_type: string
+          - name: auto_bid
+            data_type: string
+          - name: target_bid
+            data_type: string
+          - name: bid_strategy
+            data_type: string
+          - name: lifetime_budget_micro
+            data_type: string
+          - name: optimization_goal
+            data_type: string
+          - name: delivery_constraint
+            data_type: string
+          - name: pacing_type
+            data_type: string
+          - name: child_ad_type
+            data_type: string
+          - name: forced_view_setting
+            data_type: string
+          - name: creation_state
+            data_type: string
+          - name: delivery_status
+            data_type: string
+          - name: skadnetwork_properties
+            data_type: string
+          - name: targeting_geos
+            data_type: string
+          - name: targeting_enable_targeting_expansion
+            data_type: string
+          - name: targeting_auto_expansion_options
+            data_type: string
+          - name: cap_and_exclusion_config
+            data_type: string
+          - name: daily_budget_micro
+            data_type: string
+          - name: delivery_properties_version
+            data_type: string
+          - name: bid_micro
+            data_type: string
+          - name: brand_safety_config
+            data_type: string
+          - name: targeting_segments
+            data_type: string
+          - name: ad_scheduling_config
+            data_type: string
+          - name: targeting_maid_status_spec
+            data_type: string
+          - name: measurement_provider_names
+            data_type: string
+          - name: price_micro
+            data_type: string
+      - name: raw_snapchat_age-and-gender_*
+      - name: raw_snapchat_age-and-gender_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: impressions
+            data_type: string
+          - name: swipes
+            data_type: string
+          - name: quartile_1
+            data_type: string
+          - name: quartile_2
+            data_type: string
+          - name: quartile_3
+            data_type: string
+          - name: view_completion
+            data_type: string
+          - name: spend
+            data_type: string
+          - name: video_views
+            data_type: string
+          - name: gender
+            data_type: string
+          - name: start_time
+            data_type: string
+          - name: end_time
+            data_type: string
+          - name: ad_account_id
+            data_type: string
+          - name: ad_account_name
+            data_type: string
+          - name: ad_id
+            data_type: string
+          - name: ad_name
+            data_type: string
+          - name: ad_squad_name
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: ad_squad_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: ad_account_currency
+            data_type: string
+          - name: date
+            data_type: date
+          - name: age_bucket
+            data_type: string
+          - name: custom_event_1
+            data_type: string
+          - name: custom_event_2
+            data_type: string
+          - name: custom_event_3
+            data_type: string
+          - name: custom_event_4
+            data_type: string
+          - name: custom_event_5
+            data_type: string
+          - name: conversion_purchases
+            data_type: string
+          - name: conversion_save
+            data_type: string
+          - name: conversion_start_checkout
+            data_type: string
+          - name: conversion_add_cart
+            data_type: string
+          - name: conversion_view_content
+            data_type: string
+          - name: conversion_add_billing
+            data_type: string
+          - name: conversion_sign_ups
+            data_type: string
+          - name: conversion_searches
+            data_type: string
+          - name: conversion_page_views
+            data_type: string
+          - name: conversion_ad_view
+            data_type: string
+          - name: conversion_share
+            data_type: string
+          - name: conversion_add_to_wishlist
+            data_type: string
+          - name: conversion_subscribe
+            data_type: string

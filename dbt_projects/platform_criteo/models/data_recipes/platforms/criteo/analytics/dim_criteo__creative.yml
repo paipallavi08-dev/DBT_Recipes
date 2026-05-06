@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+  - name: dim_criteo__creative
+    description: 'Dimensional model for criteo creative'
+    columns:
+      - name: creative_id
+        description: '{{ doc("criteo_creative_id") }}'
+      - name: creative_name
+        description: '{{ doc("criteo_creative_name") }}'
+      - name: creative_name_harmonised
+        description: '{{ doc("criteo_creative_name_harmonised") }}'

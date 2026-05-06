@@ -1,0 +1,39 @@
+---
+packages:
+  - local: ../multi_platform
+  - local: ../platform_adform
+  - local: ../platform_adglow
+  - local: ../platform_adjust
+  - local: ../platform_amazon_dsp
+  - local: ../platform_apple_search_ads
+  - local: ../platform_criteo
+  - local: ../platform_data_classification
+  - local: ../platform_double_verify
+  - local: ../platform_exchange_rate
+  - local: ../platform_facebook_ads
+  - local: ../platform_gemius
+  - local: ../platform_google_ads
+  - local: ../platform_google_ads_youtube
+  - local: ../platform_google_analytics_4
+  - local: ../platform_google_cm360
+  - local: ../platform_google_dv360
+  - local: ../platform_google_dv360_youtube
+  - local: ../platform_google_sa360
+  - local: ../platform_line_ads
+  - local: ../platform_linkedin
+  - local: ../platform_microsoft_ads
+  - local: ../platform_pinterest
+  - local: ../platform_reddit
+  - local: ../platform_site_serve
+  - local: ../platform_sklik
+  - local: ../platform_snapchat
+  - local: ../platform_tiktok
+  - local: ../platform_twitter_ads
+  - local: ../platform_xandr
+  - local: ../platform_ttd
+  - local: ../platform_flashtalking
+  - local: ../platform_ias
+  - git: "https://gitlab.com/2sixty/measure/shared/data-recipes-packages-budget-css.git"
+    revision: "v1.122.0"
+    subdirectory: "dbt_projects/budget_css"
+  - local: ../platform_teads

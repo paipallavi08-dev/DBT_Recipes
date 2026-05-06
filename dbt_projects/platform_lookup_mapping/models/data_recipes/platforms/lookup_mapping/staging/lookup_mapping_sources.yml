@@ -1,0 +1,20 @@
+---
+version: 2
+sources:
+  - name: raw_lookup_mapping
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_lookup_mapping', false) }}"
+    tables:
+      - name: raw_lookup_mapping_*
+      - name: raw_lookup_mapping_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: platform
+            data_type: string
+          - name: lookup_dimension
+            data_type: string
+          - name: source_value
+            data_type: string
+          - name: target_value
+            data_type: string

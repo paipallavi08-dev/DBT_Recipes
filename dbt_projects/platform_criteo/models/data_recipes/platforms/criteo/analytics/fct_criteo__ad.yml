@@ -1,0 +1,75 @@
+---
+version: 2
+models:
+  - name: fct_criteo__ad
+    description: 'Fact model for Criteo platform'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each category-ad interaction.
+          This key is generated based on the combination of;
+          event_date, category, creative_id, and media_buy_id.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("criteo_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("criteo_advertiser_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_criteo__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+      - name: campaign_id
+        description: '{{ doc("criteo_campaign_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_criteo__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+      - name: creative_id
+        description: '{{ doc("criteo_creative_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_criteo__creative')
+              field: creative_id
+              config:
+                severity: warn
+      - name: media_buy_id
+        description: '{{ doc("criteo_media_buy_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_criteo__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+      - name: device_id
+        description: '{{ doc("criteo_device_id") }}'
+      - name: currency
+        description: '{{ doc("criteo_currency") }}'
+      - name: clicks
+        description: '{{ doc("criteo_clicks") }}'
+      - name: costs
+        description: '{{ doc("criteo_costs") }}'
+      - name: impressions
+        description: '{{ doc("criteo_impressions") }}'
+      - name: app_installs
+        description: '{{ doc("criteo_app_installs") }}'
+      - name: leads
+        description: '{{ doc("criteo_leads") }}'
+      - name: post_click_revenue
+        description: '{{ doc("criteo_post_click_revenue") }}'
+      - name: post_impression_revenue
+        description: '{{ doc("criteo_post_impression_revenue") }}'
+      - name: revenue
+        description: '{{ doc("criteo_revenue") }}'
+      - name: post_impression_conversions
+        description: '{{ doc("criteo_post_impression_conversions") }}'
+      - name: post_click_conversions
+        description: '{{ doc("criteo_post_click_conversions") }}'
+      - name: conversions
+        description: '{{ doc("criteo_conversions") }}'

@@ -1,0 +1,72 @@
+---
+version: 2
+models:
+  - name: stg_sklik__ad
+    description: 'Staging table for Sklik Ad performance data'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, creative_id and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("sklik_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("sklik_advertiser_id") }}'
+      - name: advertiser_name
+        description: '{{ doc("sklik_advertiser_name") }}'
+      - name: campaign_id
+        description: '{{ doc("sklik_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("sklik_campaign_name") }}'
+      - name: media_buy_id
+        description: '{{ doc("sklik_media_buy_id") }}'
+      - name: media_buy_name
+        description: '{{ doc("sklik_media_buy_name") }}'
+      - name: creative_id
+        description: '{{ doc("sklik_creative_id") }}'
+      - name: creative_name
+        description: '{{ doc("sklik_creative_name") }}'
+      - name: creative_type
+        description: '{{ doc("sklik_creative_type") }}'
+      - name: creative_1
+        description: '{{ doc("sklik_creative_1") }}'
+      - name: creative_2
+        description: '{{ doc("sklik_creative_2") }}'
+      - name: creative_3
+        description: '{{ doc("sklik_creative_3") }}'
+      - name: granularity
+        description: '{{ doc("sklik_granularity") }}'
+      - name: currency
+        description: '{{ doc("sklik_currency") }}'
+      - name: costs
+        description: '{{ doc("sklik_costs") }}'
+      - name: clicks
+        description: '{{ doc("sklik_clicks") }}'
+      - name: impressions
+        description: '{{ doc("sklik_impressions") }}'
+      - name: video_views
+        description: '{{ doc("sklik_video_views") }}'
+      - name: conversions
+        description: '{{ doc("sklik_conversions") }}'
+      - name: conversions_value
+        description: '{{ doc("sklik_conversions_value") }}'
+      - name: viewership_rate
+        description: '{{ doc("sklik_viewership_rate") }}'
+      - name: video_completions_25_perc
+        description: '{{ doc("sklik_video_completions_25_perc") }}'
+      - name: video_completions_50_perc
+        description: '{{ doc("sklik_video_completions_50_perc") }}'
+      - name: video_completions_75_perc
+        description: '{{ doc("sklik_video_completions_75_perc") }}'
+      - name: video_completions
+        description: '{{ doc("sklik_video_completions") }}'
+      - name: position
+        description: '{{ doc("sklik_position") }}'
+      - name: table_suffix
+        description: '{{ doc("sklik_table_suffix") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("sklik_insertion_timestamp") }}'

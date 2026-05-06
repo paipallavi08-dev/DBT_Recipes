@@ -1,0 +1,69 @@
+---
+version: 2
+models:
+  - name: dim_multi_platform__media_buy
+    description: ''
+    columns:
+      - name: media_buy_id
+        description: "{{ doc('multi_platform_media_buy_id') }}"
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: media_buy_name
+        description: "{{ doc('multi_platform_media_buy_name') }}"
+      - name: media_buy_name_harmonised
+        description: "{{ doc('multi_platform_media_buy_name_harmonised') }}"
+      - name: media_buy_status
+        description: "{{ doc('multi_platform_media_buy_status') }}"
+      - name: media_buy_start_date
+        description: "{{ doc('multi_platform_media_buy_start_date') }}"
+      - name: media_buy_end_date
+        description: "{{ doc('multi_platform_media_buy_end_date') }}"
+      - name: media_buy_type
+        description: "{{ doc('multi_platform_media_buy_type') }}"
+      - name: media_buy_section
+        description: "{{ doc('multi_platform_media_buy_section') }}"
+      - name: media_buy_cost_model
+        description: "{{ doc('multi_platform_media_buy_cost_model') }}"
+      - name: media_buy_external_id
+        description: "{{ doc('multi_platform_media_buy_external_id') }}"
+      - name: media_buy_targeting_type
+        description: "{{ doc('multi_platform_media_buy_targeting_type') }}"
+      - name: media_buy_targeting_age
+        description: "{{ doc('multi_platform_media_buy_targeting_age') }}"
+      - name: media_buy_targeting_demographics_min_age
+        description: "{{ doc('multi_platform_media_buy_targeting_demographics_min_age') }}"
+      - name: media_buy_targeting_demographics_max_age
+        description: "{{ doc('multi_platform_media_buy_targeting_demographics_max_age') }}"
+      - name: media_buy_targeting_interests
+        description: "{{ doc('multi_platform_media_buy_targeting_interests') }}"
+      - name: media_buy_targeting_gender
+        description: "{{ doc('multi_platform_media_buy_targeting_gender') }}"
+      - name: media_buy_targeting_location
+        description: "{{ doc('multi_platform_media_buy_targeting_location') }}"
+      - name: media_buy_targeting_country
+        description: "{{ doc('multi_platform_media_buy_targeting_country') }}"
+      - name: media_buy_targeting_country_harmonised
+        description: "{{ doc('multi_platform_media_buy_targeting_country_harmonised') }}"
+      - name: media_buy_targeting_device
+        description: "{{ doc('multi_platform_media_buy_targeting_device') }}"
+      - name: media_buy_targeting_language
+        description: "{{ doc('multi_platform_media_buy_targeting_language') }}"
+      - name: media_buy_targeting_audience
+        description: "{{ doc('multi_platform_media_buy_targeting_audience') }}"
+      - name: media_buy_budget
+        description: "{{ doc('multi_platform_media_buy_budget') }}"
+      - name: media_buy_budget_type
+        description: "{{ doc('multi_platform_media_buy_budget_type') }}"
+      - name: media_buy_label
+        description: "{{ doc('multi_platform_media_buy_label') }}"
+      - name: media_buy_billing_event
+        description: "{{ doc('multi_platform_media_buy_billing_event') }}"
+      - name: media_buy_tracking_tags
+        description: "{{ doc('multi_platform_media_buy_tracking_tags') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('multi_platform_insertion_timestamp') }}"

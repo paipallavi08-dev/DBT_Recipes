@@ -1,0 +1,364 @@
+---
+version: 2
+sources:
+  - name: raw_twitter_ads
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_twitter_ads', false) }}"
+    tables:
+      - name: raw_twitter-ads_promoted-tweets_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: dt_created
+      - name: raw_twitter-ads_promoted-tweets_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: account_id
+            data_type: string
+          - name: account_id_ui
+            data_type: string
+          - name: account_name
+            data_type: string
+          - name: account
+            data_type: string
+          - name: account_timezone
+            data_type: string
+          - name: placement
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: objective
+            data_type: string
+          - name: campaign_entity_status
+            data_type: string
+          - name: campaign_frequency_cap
+            data_type: string
+          - name: campaign_currency
+            data_type: string
+          - name: campaign_total_budget_amount_local_micro
+            data_type: string
+          - name: campaign_daily_budget_amount_local_micro
+            data_type: string
+          - name: line_item_id
+            data_type: string
+          - name: line_item_name
+            data_type: string
+          - name: line_item_start_time
+            data_type: string
+          - name: line_item_end_time
+            data_type: string
+          - name: line_item_bid_strategy
+            data_type: string
+          - name: line_item_product_type
+            data_type: string
+          - name: line_item_placements
+            data_type: string
+          - name: line_item_goal
+            data_type: string
+          - name: line_item_tracking_tags
+            data_type: string
+          - name: line_item_total_budget_amount_local_micro
+            data_type: string
+          - name: line_item_bid_amount_local_micro
+            data_type: string
+          - name: tweet_id
+            data_type: string
+          - name: tweet_name
+            data_type: string
+          - name: tweet
+            data_type: string
+          - name: tweet_created_at
+            data_type: string
+          - name: funding_instrument_id
+            data_type: string
+          - name: funding_instrument_description
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: engagements
+            data_type: string
+          - name: billed_engagements
+            data_type: string
+          - name: media_engagements
+            data_type: string
+          - name: card_engagements
+            data_type: string
+          - name: url_clicks
+            data_type: string
+          - name: app_clicks
+            data_type: string
+          - name: qualified_impressions
+            data_type: string
+          - name: likes
+            data_type: string
+          - name: retweets
+            data_type: string
+          - name: replies
+            data_type: string
+          - name: follows
+            data_type: string
+          - name: costs
+            data_type: string
+          - name: video_cta_clicks
+            data_type: string
+          - name: video_3s100pct_views
+            data_type: string
+          - name: video_6s_views
+            data_type: string
+          - name: video_15s_views
+            data_type: string
+          - name: video_views_25
+            data_type: string
+          - name: video_views_50
+            data_type: string
+          - name: video_views_75
+            data_type: string
+          - name: video_views_100
+            data_type: string
+          - name: video_total_views
+            data_type: string
+          - name: video_content_starts
+            data_type: string
+          - name: media_views
+            data_type: string
+          - name: timestamp
+            data_type: string
+          - name: mobile_conversion_installs
+            data_type: string
+          - name: mobile_conversion_shares
+            data_type: string
+          - name: media_type
+            data_type: string
+          - name: media_category
+            data_type: string
+          - name: creative_type
+            data_type: string
+      - name: raw_twitter-ads_conversion-tag_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: date
+      - name: raw_twitter-ads_conversion-tag_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: account_id
+            data_type: string
+          - name: account_id_ui
+            data_type: string
+          - name: account_name
+            data_type: string
+          - name: account
+            data_type: string
+          - name: account_timezone
+            data_type: string
+          - name: placement
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: objective
+            data_type: string
+          - name: campaign_entity_status
+            data_type: string
+          - name: campaign_frequency_cap
+            data_type: string
+          - name: campaign_currency
+            data_type: string
+          - name: campaign_total_budget_amount_local_micro
+            data_type: string
+          - name: campaign_daily_budget_amount_local_micro
+            data_type: string
+          - name: line_item_id
+            data_type: string
+          - name: line_item_name
+            data_type: string
+          - name: line_item_start_time
+            data_type: string
+          - name: line_item_end_time
+            data_type: string
+          - name: line_item_bid_strategy
+            data_type: string
+          - name: line_item_product_type
+            data_type: string
+          - name: line_item_placements
+            data_type: string
+          - name: line_item_goal
+            data_type: string
+          - name: line_item_total_budget_amount_local_micro
+            data_type: string
+          - name: line_item_bid_amount_local_micro
+            data_type: string
+          - name: tweet_id
+            data_type: string
+          - name: tweet_name
+            data_type: string
+          - name: tweet
+            data_type: string
+          - name: tweet_created_at
+            data_type: string
+          - name: funding_instrument_id
+            data_type: string
+          - name: funding_instrument_description
+            data_type: string
+          - name: segment_value
+            data_type: string
+          - name: segment_name
+            data_type: string
+          - name: timestamp
+            data_type: string
+          - name: conversion_custom_post_engagement
+            data_type: string
+          - name: conversion_custom_post_view
+            data_type: string
+          - name: conversion_purchases_sale_amount
+            data_type: string
+          - name: conversion_auto_created_conversion_landing_page_view
+            data_type: string
+          - name: conversion_site_visits
+            data_type: string
+      - name: raw_twitter-ads_campaign-reach-and-frequency_*
+      - name: raw_twitter-ads_campaign-reach-and-frequency_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: account_id
+            data_type: string
+          - name: account_name
+            data_type: string
+          - name: account_timezone
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: total_audience_reach
+            data_type: string
+          - name: average_frequency
+            data_type: string
+          - name: end_time
+            data_type: string
+          - name: date
+            data_type: string
+          - name: timestamp
+            data_type: string
+      - name: raw_twitter-ads_age-ad-group_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: dt_created
+      - name: raw_twitter-ads_age-ad-group_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: account_id
+            data_type: string
+          - name: account_name
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: campaign_currency
+            data_type: string
+          - name: line_item_id
+            data_type: string
+          - name: line_item_name
+            data_type: string
+          - name: tweet_id
+            data_type: string
+          - name: tweet_name
+            data_type: string
+          - name: segment_name
+            data_type: string
+          - name: segment_value
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: costs
+            data_type: string
+          - name: video_views_25
+            data_type: string
+          - name: video_views_50
+            data_type: string
+          - name: video_views_75
+            data_type: string
+          - name: video_views_100
+            data_type: string
+          - name: video_total_views
+            data_type: string
+      - name: raw_twitter-ads_gender-ad-group_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: dt_created
+      - name: raw_twitter-ads_gender-ad-group_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: account_id
+            data_type: string
+          - name: account_name
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: campaign_currency
+            data_type: string
+          - name: line_item_id
+            data_type: string
+          - name: line_item_name
+            data_type: string
+          - name: tweet_id
+            data_type: string
+          - name: tweet_name
+            data_type: string
+          - name: segment_name
+            data_type: string
+          - name: segment_value
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: costs
+            data_type: string
+          - name: video_views_25
+            data_type: string
+          - name: video_views_50
+            data_type: string
+          - name: video_views_75
+            data_type: string
+          - name: video_views_100
+            data_type: string
+          - name: video_total_views
+            data_type: string

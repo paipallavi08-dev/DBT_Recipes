@@ -1,0 +1,20 @@
+---
+version: 2
+models:
+  - name: dim_ias__campaign
+    description: 'Dimension table for Campaign'
+    columns:
+      - name: campaign_id
+        description: '{{ doc("ias_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("ias_campaign_name") }}'
+      - name: campaign_name_harmonised
+        description: '{{ doc("ias_campaign_name_harmonised") }}'
+      - name: campaign_start_date
+        description: '{{ doc("ias_campaign_start_date") }}'
+      - name: campaign_end_date
+        description: '{{ doc("ias_campaign_end_date") }}'
+      - name: campaign_status
+        description: '{{ doc("ias_campaign_status") }}'
+      - name: insertion_timestamp
+        description: "{{ doc('ias_insertion_timestamp') }}"

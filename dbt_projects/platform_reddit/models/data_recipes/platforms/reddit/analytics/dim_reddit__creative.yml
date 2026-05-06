@@ -1,0 +1,18 @@
+---
+version: 2
+models:
+  - name: dim_reddit__creative
+    description: 'Dimensional model for reddit ads creative'
+    columns:
+      - name: creative_id
+        description: '{{ doc("reddit_creative_id") }}'
+      - name: creative_name
+        description: '{{ doc("reddit_creative_name") }}'
+      - name: creative_name_harmonised
+        description: '{{ doc("reddit_creative_name_harmonised") }}'
+      - name: creative_click_url
+        description: '{{ doc("reddit_creative_click_url") }}'
+      - name: creative_post_id
+        description: '{{ doc("reddit_creative_post_id") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("reddit_insertion_timestamp") }}'

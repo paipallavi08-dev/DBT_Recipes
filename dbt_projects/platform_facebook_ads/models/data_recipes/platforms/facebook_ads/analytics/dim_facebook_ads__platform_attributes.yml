@@ -1,0 +1,20 @@
+---
+version: 2
+models:
+  - name: dim_facebook_ads__platform_attributes
+    description: ''
+    columns:
+      - name: platform_attributes_id
+        description: "{{ doc('facebook_ads_platform_attributes_id') }}"
+      - name: publisher_platform
+        description: "{{ doc('facebook_ads_publisher_platform') }}"
+      - name: device_platform
+        description: "{{ doc('facebook_ads_device_platform') }}"
+      - name: platform_position
+        description: "{{ doc('facebook_ads_platform_position') }}"
+      - name: age
+        description: "{{ doc('facebook_ads_age') }}"
+      - name: gender
+        description: "{{ doc('facebook_ads_gender') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('facebook_ads_insertion_timestamp') }}"

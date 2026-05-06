@@ -1,0 +1,30 @@
+---
+version: 2
+models:
+  - name: stg_google_ads__campaign_criterion
+    description: 'Google Ads Campaign Criterion dimension'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier based on the combination of:
+          campaign_id, campaign_criterion_id
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: advertiser_id
+        description: "{{ doc('google_ads_advertiser_id') }}"
+      - name: campaign_id
+        description: "{{ doc('google_ads_campaign_id') }}"
+      - name: campaign_criterion_id
+        description: "{{ doc('google_ads_campaign_criterion_id') }}"
+      - name: campaign_criterion_type
+        description: "{{ doc('google_ads_campaign_criterion_type') }}"
+      - name: campaign_criterion_is_negative
+        description: "{{ doc('google_ads_campaign_criterion_is_negative') }}"
+      - name: campaign_criterion_country_code
+        description: "{{ doc('google_ads_campaign_criterion_country_code') }}"
+      - name: table_suffix
+        description: "{{ doc('google_ads_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_insertion_timestamp') }}"

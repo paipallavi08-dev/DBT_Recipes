@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_xandr__advertiser
+    description: ''
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('xandr_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('xandr_advertiser_name') }}"
+      - name: advertiser_name_harmonised
+        description: "{{ doc('xandr_advertiser_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('xandr_insertion_timestamp') }}"

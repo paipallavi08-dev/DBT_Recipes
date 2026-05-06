@@ -1,0 +1,65 @@
+---
+version: 2
+models:
+  - name: stg_teads__ad
+    description: 'Staging model for Teads ad manager'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier generated based on the combination of;
+          event_date, advertiser_id, seat_id, campaign_id, media_buy_id, and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("teads_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("teads_advertiser_id") }}'
+      - name: advertiser_name
+        description: '{{ doc("teads_advertiser_name") }}'
+      - name: seat_id
+        description: '{{ doc("teads_seat_id") }}'
+      - name: seat_name
+        description: '{{ doc("teads_seat_name") }}'
+      - name: campaign_id
+        description: '{{ doc("teads_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("teads_campaign_name") }}'
+      - name: campaign_currency
+        description: '{{ doc("teads_campaign_currency") }}'
+      - name: media_buy_id
+        description: '{{ doc("teads_media_buy_id") }}'
+      - name: media_buy_name
+        description: '{{ doc("teads_media_buy_name") }}'
+      - name: creative_id
+        description: '{{ doc("teads_creative_id") }}'
+      - name: creative_name
+        description: '{{ doc("teads_creative_name") }}'
+      - name: currency
+        description: '{{ doc("teads_currency") }}'
+      - name: budget_spent
+        description: '{{ doc("teads_budget_spent") }}'
+      - name: budget_delivered_advertising_value
+        description: '{{ doc("teads_budget_delivered_advertising_value") }}'
+      - name: budget_delivered
+        description: '{{ doc("teads_budget_delivered") }}'
+      - name: budget_spent_ad_manager_fee
+        description: '{{ doc("teads_budget_spent_ad_manager_fee") }}'
+      - name: clicks
+        description: '{{ doc("teads_clicks") }}'
+      - name: impressions
+        description: '{{ doc("teads_impressions") }}'
+      - name: impressions_viewable
+        description: '{{ doc("teads_impressions_viewable") }}'
+      - name: video_completions
+        description: '{{ doc("teads_video_completions") }}'
+      - name: video_starts
+        description: '{{ doc("teads_video_starts") }}'
+      - name: table_suffix
+        description: '{{ doc("teads_table_suffix") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("teads_insertion_timestamp") }}'

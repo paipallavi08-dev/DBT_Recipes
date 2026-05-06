@@ -1,0 +1,723 @@
+---
+version: 2
+sources:
+  - name: raw_google_ads
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_google_ads', false) }}"
+    tables:
+      - name: raw_google-ads_dimensional-report_*
+      - name: raw_google-ads_dimensional-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: ad_id
+            data_type: string
+          - name: ad_group
+            data_type: string
+          - name: ad_group_id
+            data_type: string
+          - name: ad_group_type
+            data_type: string
+          - name: ad_headline
+            data_type: string
+          - name: ad_tracking_url_template
+            data_type: string
+          - name: ad_name
+            data_type: string
+          - name: ad_state
+            data_type: string
+          - name: ad_strength
+            data_type: string
+          - name: ad_type
+            data_type: string
+          - name: advertising_channel
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_state
+            data_type: string
+          - name: client_name
+            data_type: string
+          - name: customer_id
+            data_type: string
+          - name: customer_name
+            data_type: string
+          - name: description_line_1
+            data_type: string
+          - name: device
+            data_type: string
+          - name: display_url
+            data_type: string
+          - name: end_date
+            data_type: string
+          - name: final_url
+            data_type: string
+          - name: headline_1
+            data_type: string
+          - name: network
+            data_type: string
+          - name: start_date
+            data_type: string
+          - name: optimization_goal_types
+            data_type: string
+          - name: image_height
+            data_type: string
+          - name: image_width
+            data_type: string
+          - name: ad_group_ad_labels
+            data_type: string
+
+      - name: raw_google-ads_ad-performance-report_*
+      - name: raw_google-ads_ad-performance-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: day
+              data_type: date
+        columns:
+          - name: ad_id
+            data_type: string
+          - name: ad_group
+            data_type: string
+          - name: ad_group_id
+            data_type: string
+          - name: ad_group_type
+            data_type: string
+          - name: ad_headline
+            data_type: string
+          - name: ad_name
+            data_type: string
+          - name: ad_state
+            data_type: string
+          - name: ad_strength
+            data_type: string
+          - name: ad_type
+            data_type: string
+          - name: all_conversions
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_state
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: client_name
+            data_type: string
+          - name: conversions
+            data_type: string
+          - name: cost
+            data_type: string
+          - name: cross_device_conversions
+            data_type: string
+          - name: currency
+            data_type: string
+          - name: customer_id
+            data_type: string
+          - name: customer_name
+            data_type: string
+          - name: day
+            data_type: date
+          - name: description_line_1
+            data_type: string
+          - name: device
+            data_type: string
+          - name: display_url
+            data_type: string
+          - name: final_url
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: active_view_viewable_impressions
+            data_type: string
+          - name: gmail_clicks_to_website
+            data_type: string
+          - name: gmail_forwards
+            data_type: string
+          - name: gmail_saves
+            data_type: string
+          - name: headline_1
+            data_type: string
+          - name: interactions
+            data_type: string
+          - name: network
+            data_type: string
+          - name: revenue_micros
+            data_type: string
+          - name: total_conversion_value
+            data_type: string
+          - name: video_played_to_100_
+            data_type: string
+          - name: video_played_to_25_
+            data_type: string
+          - name: video_played_to_50_
+            data_type: string
+          - name: video_played_to_75_
+            data_type: string
+          - name: view_through_conversions
+            data_type: string
+          - name: views
+            data_type: string
+
+      - name: raw_google-ads_campaign-dimensional-report_*
+      - name: raw_google-ads_campaign-dimensional-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: advertising_channel
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_state
+            data_type: string
+          - name: client_name
+            data_type: string
+          - name: customer_id
+            data_type: string
+          - name: customer_name
+            data_type: string
+          - name: device
+            data_type: string
+          - name: end_date
+            data_type: string
+          - name: network
+            data_type: string
+          - name: start_date
+            data_type: string
+          - name: budget
+            data_type: string
+          - name: optimization_goal_types
+            data_type: string
+          - name: bid_strategy_type__campaign_
+            data_type: string
+
+      - name: raw_google-ads_campaign-criterion-report_*
+      - name: raw_google-ads_campaign-criterion-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: campaign_criterion_id
+            data_type: string
+          - name: campaign_criterion_is_negative
+            data_type: string
+          - name: campaign_criterion_type
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: customer_id
+            data_type: string
+          - name: campaign_criterion_country_code
+            data_type: string
+
+      - name: raw_google-ads_mcc-tree_*
+      - name: raw_google-ads_mcc-tree_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: can_manage_clients
+            data_type: string
+          - name: customer_id
+            data_type: string
+          - name: customer_name
+            data_type: string
+          - name: mcc_id
+            data_type: string
+          - name: time_zone
+            data_type: string
+
+      - name: raw_google-ads_campaign-performance-report_*
+      - name: raw_google-ads_campaign-performance-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: day
+              data_type: date
+        columns:
+          - name: advertising_channel
+            data_type: string
+          - name: all_conversions
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_state
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: client_name
+            data_type: string
+          - name: content_impression_share
+            data_type: string
+          - name: content_lost_impression_share__budget_
+            data_type: string
+          - name: content_lost_impression_share__rank_
+            data_type: string
+          - name: conversions
+            data_type: string
+          - name: cost
+            data_type: string
+          - name: cross_device_conversions
+            data_type: string
+          - name: currency
+            data_type: string
+          - name: customer_id
+            data_type: string
+          - name: customer_name
+            data_type: string
+          - name: day
+            data_type: date
+          - name: device
+            data_type: string
+          - name: end_date
+            data_type: string
+          - name: gmail_clicks_to_website
+            data_type: string
+          - name: gmail_forwards
+            data_type: string
+          - name: gmail_saves
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: active_view_viewable_impressions
+            data_type: string
+          - name: interactions
+            data_type: string
+          - name: network
+            data_type: string
+          - name: revenue_micros
+            data_type: string
+          - name: search_impression_share
+            data_type: string
+          - name: search_lost_absolute_top_impression_share__budget_
+            data_type: string
+          - name: search_lost_impression_share__rank_
+            data_type: string
+          - name: search_lost_impression_share__budget_
+            data_type: string
+          - name: search_lost_top_impression_share__budget_
+            data_type: string
+          - name: start_date
+            data_type: string
+          - name: total_conversion_value
+            data_type: string
+          - name: video_played_to_100_
+            data_type: string
+          - name: video_played_to_25_
+            data_type: string
+          - name: video_played_to_50_
+            data_type: string
+          - name: video_played_to_75_
+            data_type: string
+          - name: view_through_conversions
+            data_type: string
+          - name: budget
+            data_type: string
+          - name: views
+            data_type: string
+
+      - name: raw_google-ads_campaign-conversion-action-report_*
+      - name: raw_google-ads_campaign-conversion-action-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: day
+              data_type: date
+        columns:
+          - name: all_conversions
+            data_type: string
+          - name: all_conversions_value
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_state
+            data_type: string
+          - name: conversion_category
+            data_type: string
+          - name: conversion_name
+            data_type: string
+          - name: conversions
+            data_type: string
+          - name: cross_device_conversions
+            data_type: string
+          - name: currency
+            data_type: string
+          - name: customer_id
+            data_type: string
+          - name: customer_name
+            data_type: string
+          - name: day
+            data_type: date
+          - name: device
+            data_type: string
+          - name: network
+            data_type: string
+          - name: revenue_micros
+            data_type: string
+          - name: total_conversion_value
+            data_type: string
+          - name: view_through_conversions
+            data_type: string
+
+      - name: raw_google-ads_conversion-action-report_*
+      - name: raw_google-ads_conversion-action-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: day
+              data_type: date
+        columns:
+          - name: ad_id
+            data_type: string
+          - name: ad_group
+            data_type: string
+          - name: ad_group_id
+            data_type: string
+          - name: ad_group_type
+            data_type: string
+          - name: ad_name
+            data_type: string
+          - name: all_conversions
+            data_type: string
+          - name: all_conversions_value
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: conversion_category
+            data_type: string
+          - name: conversion_name
+            data_type: string
+          - name: conversions
+            data_type: string
+          - name: cross_device_conversions
+            data_type: string
+          - name: currency
+            data_type: string
+          - name: customer_id
+            data_type: string
+          - name: customer_name
+            data_type: string
+          - name: day
+            data_type: date
+          - name: description_line_1
+            data_type: string
+          - name: device
+            data_type: string
+          - name: final_url
+            data_type: string
+          - name: headline_1
+            data_type: string
+          - name: network
+            data_type: string
+          - name: revenue_micros
+            data_type: string
+          - name: total_conversion_value
+            data_type: string
+          - name: view_through_conversions
+            data_type: string
+
+      - name: raw_google-ads_conversion-action-keyword-performance-report_*
+      - name: raw_google-ads_conversion-action-keyword-performance-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: day
+              data_type: date
+        columns:
+          - name: ad_group_criterion_id
+            data_type: string
+          - name: ad_group_criterion_keyword_match_type
+            data_type: string
+          - name: ad_group_criterion_keyword_text
+            data_type: string
+          - name: ad_group_criterion_landing_page_quality_score
+            data_type: string
+          - name: ad_group_criterion_quality_score
+            data_type: string
+          - name: ad_group
+            data_type: string
+          - name: ad_group_id
+            data_type: string
+          - name: ad_group_type
+            data_type: string
+          - name: all_conversions
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: conversion_category
+            data_type: string
+          - name: conversion_name
+            data_type: string
+          - name: conversions
+            data_type: string
+          - name: cross_device_conversions
+            data_type: string
+          - name: currency
+            data_type: string
+          - name: customer_id
+            data_type: string
+          - name: customer_name
+            data_type: string
+          - name: day
+            data_type: date
+          - name: device
+            data_type: string
+          - name: network
+            data_type: string
+          - name: revenue_micros
+            data_type: string
+          - name: total_conversion_value
+            data_type: string
+          - name: view_through_conversions
+            data_type: string
+
+      - name: raw_google-ads_keyword-performance-report_*
+      - name: raw_google-ads_keyword-performance-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: day
+              data_type: date
+        columns:
+          - name: ad_group_criterion_id
+            data_type: string
+          - name: ad_group_criterion_keyword_match_type
+            data_type: string
+          - name: ad_group_criterion_keyword_text
+            data_type: string
+          - name: ad_group_criterion_landing_page_quality_score
+            data_type: string
+          - name: ad_group_criterion_quality_score
+            data_type: string
+          - name: ad_group_criterion_status
+            data_type: string
+          - name: ad_group_criterion_type
+            data_type: string
+          - name: ad_group
+            data_type: string
+          - name: ad_group_id
+            data_type: string
+          - name: ad_group_type
+            data_type: string
+          - name: all_conversions
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: conversions
+            data_type: string
+          - name: cost
+            data_type: string
+          - name: cross_device_conversions
+            data_type: string
+          - name: currency
+            data_type: string
+          - name: customer_id
+            data_type: string
+          - name: customer_name
+            data_type: string
+          - name: day
+            data_type: date
+          - name: device
+            data_type: string
+          - name: gmail_clicks_to_website
+            data_type: string
+          - name: gmail_forwards
+            data_type: string
+          - name: gmail_saves
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: active_view_viewable_impressions
+            data_type: string
+          - name: network
+            data_type: string
+          - name: search_impression_share
+            data_type: string
+          - name: search_lost_absolute_top_impression_share__budget_
+            data_type: string
+          - name: search_lost_top_impression_share__budget_
+            data_type: string
+          - name: search_lost_impression_share__rank_
+            data_type: string
+          - name: total_conversion_value
+            data_type: string
+          - name: view_through_conversions
+            data_type: string
+          - name: views
+            data_type: string
+
+      - name: raw_google-ads_metadata-account-budget_*
+      - name: raw_google-ads_metadata-account-budget_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: customer_id
+            data_type: string
+          - name: customer_name
+            data_type: string
+          - name: account_budget_id
+            data_type: string
+          - name: account_budget_name
+            data_type: string
+          - name: account_budget_approved_start_date_time
+            data_type: string
+          - name: account_budget_approved_end_date_time
+            data_type: string
+          - name: account_budget_approved_end_time_type
+            data_type: string
+          - name: account_budget_approved_spending_limit
+            data_type: string
+          - name: account_budget_proposed_start_date_time
+            data_type: string
+          - name: account_budget_proposed_end_date_time
+            data_type: string
+          - name: account_budget_proposed_end_time_type
+            data_type: string
+          - name: account_budget_proposed_spending_limit
+            data_type: string
+
+      - name: raw_google-ads_age-ad-group_*
+      - name: raw_google-ads_age-ad-group_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: day
+              data_type: date
+        columns:
+          - name: ad_group
+            data_type: string
+          - name: ad_group_id
+            data_type: string
+          - name: age_range
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: cost
+            data_type: string
+          - name: currency
+            data_type: string
+          - name: customer_id
+            data_type: string
+          - name: customer_name
+            data_type: string
+          - name: day
+            data_type: date
+          - name: impressions
+            data_type: string
+          - name: total_conversion_value
+            data_type: string
+          - name: video_played_to_100_
+            data_type: string
+          - name: video_played_to_25_
+            data_type: string
+          - name: video_played_to_50_
+            data_type: string
+          - name: video_played_to_75_
+            data_type: string
+          - name: views
+            data_type: string
+
+      - name: raw_google-ads_gender-ad-group_*
+      - name: raw_google-ads_gender-ad-group_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: day
+              data_type: date
+        columns:
+          - name: ad_group
+            data_type: string
+          - name: ad_group_id
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: cost
+            data_type: string
+          - name: currency
+            data_type: string
+          - name: customer_id
+            data_type: string
+          - name: customer_name
+            data_type: string
+          - name: day
+            data_type: date
+          - name: gender
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: interactions
+            data_type: string
+          - name: total_conversion_value
+            data_type: string
+          - name: video_played_to_100_
+            data_type: string
+          - name: video_played_to_25_
+            data_type: string
+          - name: video_played_to_50_
+            data_type: string
+          - name: video_played_to_75_
+            data_type: string
+          - name: views
+            data_type: string
+
+      - name: raw_google-ads_ad-group-audience-view_*
+      - name: raw_google-ads_ad-group-audience-view_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: day
+              data_type: date
+        columns:
+          - name: day
+            data_type: date
+          - name: ad_group_criterion_id
+            data_type: string
+          - name: ad_group_criterion_type
+            data_type: string
+          - name: ad_group
+            data_type: string
+          - name: ad_group_id
+            data_type: string
+          - name: audience_view_name
+            data_type: string
+          - name: audience_view_resource_name
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: conversions
+            data_type: string
+          - name: cost
+            data_type: string
+          - name: currency
+            data_type: string
+          - name: customer_id
+            data_type: string
+          - name: customer_name
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: interactions
+            data_type: string

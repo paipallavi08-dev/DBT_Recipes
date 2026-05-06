@@ -1,0 +1,78 @@
+---
+version: 2
+models:
+  - name: stg_google_ads__ad_dim
+    description: "Each record in this table represents dimensions of creative level."
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          exchange_id, device_id, advertiser_id, campaign_id, media_buy_id, creative_id and table_suffix
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: exchange_id
+        description: "{{ doc('google_ads_exchange_id') }}"
+      - name: exchange_name
+        description: "{{ doc('google_ads_exchange_name') }}"
+      - name: device_id
+        description: "{{ doc('google_ads_device_id') }}"
+      - name: device_category
+        description: "{{ doc('google_ads_device_category') }}"
+      - name: advertiser_id
+        description: "{{ doc('google_ads_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('google_ads_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('google_ads_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('google_ads_campaign_name') }}"
+      - name: campaign_status
+        description: "{{ doc('google_ads_campaign_status') }}"
+      - name: campaign_start_date
+        description: "{{ doc('google_ads_campaign_start_date') }}"
+      - name: campaign_end_date
+        description: "{{ doc('google_ads_campaign_end_date') }}"
+      - name: campaign_type
+        description: "{{ doc('google_ads_campaign_type') }}"
+      - name: campaign_goal_type
+        description: '{{ doc("google_ads_campaign_goal_type") }}'
+      - name: media_buy_id
+        description: "{{ doc('google_ads_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('google_ads_media_buy_name') }}"
+      - name: media_buy_type
+        description: "{{ doc('google_ads_media_buy_type') }}"
+      - name: creative_id
+        description: "{{ doc('google_ads_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('google_ads_creative_name') }}"
+      - name: creative_status
+        description: "{{ doc('google_ads_creative_status') }}"
+      - name: creative_type
+        description: "{{ doc('google_ads_creative_type') }}"
+      - name: creative_display_url
+        description: "{{ doc('google_ads_creative_display_url') }}"
+      - name: creative_final_url
+        description: "{{ doc('google_ads_creative_final_url') }}"
+      - name: creative_tracking_url_template
+        description: '{{ doc("google_ads_creative_tracking_url_template") }}'
+      - name: creative_title_name
+        description: "{{ doc('google_ads_creative_title_name') }}"
+      - name: creative_headline
+        description: "{{ doc('google_ads_creative_headline') }}"
+      - name: creative_height
+        description: '{{ doc("google_ads_creative_height") }}'
+      - name: creative_width
+        description: '{{ doc("google_ads_creative_width") }}'
+      - name: creative_label
+        description: '{{ doc("google_ads_creative_label") }}'
+      - name: table_suffix
+        description: "{{ doc('google_ads_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_insertion_timestamp') }}"

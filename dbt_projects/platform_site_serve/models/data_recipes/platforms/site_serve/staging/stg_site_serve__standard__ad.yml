@@ -1,0 +1,112 @@
+---
+version: 2
+models:
+  - name: stg_site_serve__standard__ad
+    description: 'Staging model for Site Serve Standard'
+    columns:
+      - name: unique_identifier_key
+        description: >
+              A unique identifier assigned to each event.
+              This key is generated based on the combination of;
+              event_date, advertiser_id, campaign_id, ad_id, creative_id,
+              package_id, adserver_placement_id, prisma_placement_id,
+              site_name and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("site_serve_event_date") }}'
+      - name: advertiser_name
+        description: '{{ doc("site_serve_advertiser_name") }}'
+      - name: campaign_id
+        description: '{{ doc("site_serve_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("site_serve_campaign_name") }}'
+      - name: media_buy_id
+        description: '{{ doc("site_serve_media_buy_id") }}'
+      - name: media_buy_name
+        description: '{{ doc("site_serve_media_buy_name") }}'
+      - name: ad_id
+        description: '{{ doc("site_serve_ad_id") }}'
+      - name: creative_id
+        description: '{{ doc("site_serve_creative_id") }}'
+      - name: creative_name
+        description: '{{ doc("site_serve_creative_name") }}'
+      - name: creative_size
+        description: '{{ doc("site_serve_creative_size") }}'
+      - name: package_id
+        description: '{{ doc("site_serve_package_id") }}'
+      - name: package_name
+        description: '{{ doc("site_serve_package_name") }}'
+      - name: prisma_placement_id
+        description: '{{ doc("site_serve_prisma_placement_id") }}'
+      - name: site_name
+        description: '{{ doc("site_serve_site_name") }}'
+      - name: currency
+        description: '{{ doc("site_serve_currency") }}'
+      - name: cost_method
+        description: '{{ doc("site_serve_cost_method") }}'
+      - name: buying_unit_type
+        description: '{{ doc("site_serve_buying_unit_type") }}'
+      - name: buying_action_description
+        description: '{{ doc("site_serve_buying_action_description") }}'
+      - name: costs
+        description: '{{ doc("site_serve_costs") }}'
+      - name: clicks
+        description: '{{ doc("site_serve_clicks") }}'
+      - name: impressions
+        description: '{{ doc("site_serve_impressions") }}'
+      - name: groupm_billable_impressions
+        description: '{{ doc("site_serve_groupm_billable_impressions") }}'
+      - name: groupm_measurable_impressions
+        description: '{{ doc("site_serve_groupm_measurable_impressions") }}'
+      - name: groupm_viewable_impressions
+        description: '{{ doc("site_serve_groupm_viewable_impressions") }}'
+      - name: total_impressions_analyzed
+        description: '{{ doc("site_serve_total_impressions_analyzed") }}'
+      - name: filtered_impressions_analyzed
+        description: '{{ doc("site_serve_filtered_impressions_analyzed") }}'
+      - name: valid_impressions
+        description: '{{ doc("site_serve_valid_impressions") }}'
+      - name: buying_action_value
+        description: '{{ doc("site_serve_buying_action_value") }}'
+      - name: engagements
+        description: '{{ doc("site_serve_engagements") }}'
+      - name: video_completions_25_perc
+        description: '{{ doc("site_serve_video_completions_25_perc") }}'
+      - name: video_completions_50_perc
+        description: '{{ doc("site_serve_video_completions_50_perc") }}'
+      - name: video_completions_75_perc
+        description: '{{ doc("site_serve_video_completions_75_perc") }}'
+      - name: video_completions
+        description: '{{ doc("site_serve_video_completions") }}'
+      - name: video_starts
+        description: '{{ doc("site_serve_video_starts") }}'
+      - name: custom_action_1
+        description: '{{ doc("site_serve_custom_action_1") }}'
+      - name: custom_action_2
+        description: '{{ doc("site_serve_custom_action_2") }}'
+      - name: custom_action_3
+        description: '{{ doc("site_serve_custom_action_3") }}'
+      - name: custom_action_4
+        description: '{{ doc("site_serve_custom_action_4") }}'
+      - name: custom_action_5
+        description: '{{ doc("site_serve_custom_action_5") }}'
+      - name: custom_action_6
+        description: '{{ doc("site_serve_custom_action_6") }}'
+      - name: custom_action_7
+        description: '{{ doc("site_serve_custom_action_7") }}'
+      - name: custom_action_8
+        description: '{{ doc("site_serve_custom_action_8") }}'
+      - name: custom_action_9
+        description: '{{ doc("site_serve_custom_action_9") }}'
+      - name: custom_action_10
+        description: '{{ doc("site_serve_custom_action_10") }}'
+      - name: table_suffix
+        description: '{{ doc("site_serve_table_suffix") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("site_serve_insertion_timestamp") }}'

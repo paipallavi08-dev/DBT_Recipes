@@ -1,0 +1,71 @@
+---
+version: 2
+models:
+  - name: fct_google_sa360__keyword
+    description: "Each record in this table represents the daily performance at the media buy level for keywords."
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, keyword_id, site_id and device_id
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('google_sa360_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('google_sa360_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_sa360__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+      - name: campaign_id
+        description: "{{ doc('google_sa360_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_sa360__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+      - name: media_buy_id
+        description: "{{ doc('google_sa360_media_buy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_sa360__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+      - name: keyword_id
+        description: "{{ doc('google_sa360_keyword_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_sa360__keyword')
+              field: keyword_id
+              config:
+                severity: warn
+      - name: site_id
+        description: "{{ doc('google_sa360_site_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_sa360__site')
+              field: site_id
+              config:
+                severity: warn
+      - name: device_id
+        description: "{{ doc('google_sa360_device_id') }}"
+      - name: costs
+        description: "{{ doc('google_sa360_costs') }}"
+      - name: clicks
+        description: "{{ doc('google_sa360_clicks') }}"
+      - name: impressions
+        description: "{{ doc('google_sa360_impressions') }}"
+      - name: visits
+        description: "{{ doc('google_sa360_visits') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('google_sa360_post_impression_conversions') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_sa360_insertion_timestamp') }}"

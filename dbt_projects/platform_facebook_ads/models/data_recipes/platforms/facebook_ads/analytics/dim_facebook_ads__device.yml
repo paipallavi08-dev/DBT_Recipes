@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_facebook_ads__device
+    description: 'Dimension table for Facebook Device'
+    columns:
+      - name: device_id
+        description: "{{ doc('facebook_ads_device_id') }}"
+      - name: device_category
+        description: "{{ doc('facebook_ads_device_category') }}"
+      - name: device_category_harmonised
+        description: "{{ doc('facebook_ads_device_category_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('facebook_ads_insertion_timestamp') }}"

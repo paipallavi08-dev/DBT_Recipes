@@ -1,0 +1,20 @@
+---
+version: 2
+models:
+  - name: dim_linkedin__conversion
+    description: ''
+    columns:
+      - name: conversion_id
+        description: "{{ doc('linkedin_conversion_id') }}"
+      - name: conversion_name
+        description: "{{ doc('linkedin_conversion_name') }}"
+      - name: conversion_name_harmonised
+        description: "{{ doc('linkedin_conversion_name_harmonised') }}"
+      - name: conversion_category
+        description: "{{ doc('linkedin_conversion_category') }}"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: insertion_timestamp
+        description: "{{ doc('linkedin_insertion_timestamp') }}"

@@ -1,0 +1,111 @@
+---
+version: 2
+models:
+  - name: fct_multi_platform__ad__verification
+    description: 'Multi platform table for Ad Verification'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier based on the combination of;
+          platform_id, event_date, advertiser_id, campaign_id, media_buy_id, device_id,
+          exchange_id ad_server_placement_id, and dsp_placement_line_item_id.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: platform_id
+        description: "{{ doc('multi_platform_platform_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__platform')
+              field: platform_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('multi_platform_event_date') }}"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: advertiser_id
+        description: "{{ doc('multi_platform_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: campaign_id
+        description: "{{ doc('multi_platform_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: media_buy_id
+        description: "{{ doc('multi_platform_media_buy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: creative_id
+        description: "{{ doc('multi_platform_creative_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__creative')
+              field: creative_id
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: impressions
+        description: "{{ doc('multi_platform_impressions') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: impressions_viewable
+        description: "{{ doc('multi_platform_impressions_viewable') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: "<= impressions_measurable"
+              config:
+                severity: warn
+      - name: impressions_measurable
+        description: "{{ doc('multi_platform_impressions_measurable') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: "<= impressions"
+              config:
+                severity: warn
+      - name: tracked_ads
+        description: "{{ doc('multi_platform_tracked_ads') }}"
+      - name: measured_ads
+        description: "{{ doc('multi_platform_measured_ads') }}"
+      - name: brand_suitability_blocked_ads
+        description: "{{ doc('multi_platform_brand_suitability_blocked_ads') }}"
+      - name: brand_suitability_failed_ads
+        description: "{{ doc('multi_platform_brand_suitability_failed_ads') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('multi_platform_insertion_timestamp') }}"

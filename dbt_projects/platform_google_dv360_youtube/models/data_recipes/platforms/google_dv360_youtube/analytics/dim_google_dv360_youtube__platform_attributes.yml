@@ -1,0 +1,21 @@
+---
+version: 2
+models:
+  - name: dim_google_dv360_youtube__platform_attributes
+    description: "Google DV360 YouTube platform-specific attributes (age and gender demographics)"
+    columns:
+      - name: platform_attributes_id
+        description: "{{ doc('google_dv360_youtube_platform_attributes_id') }}"
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: age
+        description: "{{ doc('google_dv360_youtube_age') }}"
+      - name: gender
+        description: "{{ doc('google_dv360_youtube_gender') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_dv360_youtube_insertion_timestamp') }}"

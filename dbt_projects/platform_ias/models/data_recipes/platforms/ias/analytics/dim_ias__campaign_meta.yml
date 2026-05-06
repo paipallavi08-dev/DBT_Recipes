@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+  - name: dim_ias__campaign_meta
+    description: 'Dim table for Meta Campaigns'
+    columns:
+      - name: meta_campaign_id
+        description: "{{ doc('ias_meta_campaign_id') }}"
+      - name: meta_campaign_name
+        description: "{{ doc('ias_meta_campaign_name') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('ias_insertion_timestamp') }}"

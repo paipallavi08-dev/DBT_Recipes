@@ -1,0 +1,16 @@
+---
+version: 2
+models:
+  - name: dim_lookup_mapping
+    description: ''
+    columns:
+      - name: platform
+        description: '{{ doc("lookup_mapping_platform") }}'
+      - name: lookup_dimension
+        description: '{{ doc("lookup_mapping_lookup_dimension") }}'
+      - name: source_value
+        description: '{{ doc("lookup_mapping_source_value") }}'
+      - name: target_value
+        description: '{{ doc("lookup_mapping_target_value") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("lookup_mapping_insertion_timestamp") }}'

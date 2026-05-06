@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+  - name: dim_criteo__device
+    description: 'Dimensional model for criteo Device'
+    columns:
+      - name: device_id
+        description: '{{ doc("criteo_device_id") }}'
+      - name: device_category
+        description: '{{ doc("criteo_device_category") }}'
+      - name: device_category_harmonised
+        description: '{{ doc("criteo_device_category_harmonised") }}'

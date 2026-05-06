@@ -1,0 +1,39 @@
+---
+version: 2
+models:
+  - name: opb_cm360__advertisers
+    description: 'Google Campaign Manager 360 Advertiser dimension for Olive passback'
+    # TODO: Add descriptions when placeholder fields are replaced with real ones
+    columns:
+      - name: client
+        description: '{{ doc("google_cm360_client") }}'
+      - name: id
+        description: '{{ doc("google_cm360_advertiser_id") }}'
+      - name: account_id
+        description: ''
+      - name: subaccount_id
+        description: ''
+      - name: advertiser_group_id
+        description: ''
+      - name: original_floodlight_configuration_id
+        description: ''
+      - name: floodlight_configuration_id
+        description: ''
+      - name: name
+        description: '{{ doc("google_cm360_advertiser_name") }}'
+      - name: click_through_url_suffix
+        description: ''
+      - name: default_email
+        description: ''
+      - name: floodlight_configuration_id_dimension_value_value
+        description: ''
+      - name: id_dimension_value_value
+        description: ''
+      - name: kind
+        description: ''
+      - name: suspended
+        description: ''
+      - name: status
+        description: ''
+      - name: load_day
+        description: '{{ doc("google_cm360_insertion_timestamp") }}'

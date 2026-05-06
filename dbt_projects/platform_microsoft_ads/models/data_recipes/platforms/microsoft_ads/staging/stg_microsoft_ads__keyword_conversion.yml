@@ -1,0 +1,85 @@
+---
+version: 2
+models:
+  - name: stg_microsoft_ads__keyword_conversion
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: A unique identifier assigned to each campaign-ad interaction. This
+          key is generated based on the combination of; event_date, advertiser_id, campaign_id,
+          media_buy_id, creative_id, device_id, exchange_id, keyword_id, conversion_id,
+          delivered_match_type, currency and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('microsoft_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('microsoft_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('microsoft_advertiser_name') }}"
+      - name: account_number
+        description: "{{ doc('microsoft_account_number') }}"
+      - name: advertiser_status
+        description: "{{ doc('microsoft_advertiser_id') }}"
+      - name: campaign_id
+        description: "{{ doc('microsoft_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('microsoft_campaign_name') }}"
+      - name: campaign_category
+        description: "{{ doc('microsoft_campaign_category') }}"
+      - name: campaign_goal_type
+        description: "{{ doc('microsoft_campaign_goal_type') }}"
+      - name: media_buy_id
+        description: "{{ doc('microsoft_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('microsoft_media_buy_name') }}"
+      - name: media_buy_status
+        description: "{{ doc('microsoft_media_buy_status') }}"
+      - name: creative_id
+        description: "{{ doc('microsoft_creative_id') }}"
+      - name: device_id
+        description: "{{ doc('microsoft_device_id') }}"
+      - name: device_category
+        description: "{{ doc('microsoft_device_category') }}"
+      - name: exchange_id
+        description: "{{ doc('microsoft_exchange_id') }}"
+      - name: exchange_name
+        description: "{{ doc('microsoft_exchange_name') }}"
+      - name: keyword_id
+        description: "{{ doc('microsoft_keyword_id') }}"
+      - name: keyword_name
+        description: "{{ doc('microsoft_keyword_name') }}"
+      - name: keyword_status
+        description: "{{ doc('microsoft_keyword_status') }}"
+      - name: conversion_id
+        description: "{{ doc('microsoft_conversion_id') }}"
+      - name: conversion_name
+        description: "{{ doc('microsoft_conversion_name') }}"
+      - name: conversion_category
+        description: "{{ doc('microsoft_conversion_name') }}"
+      - name: delivered_match_type
+        description: "{{ doc('microsoft_delivered_match_type') }}"
+      - name: currency
+        description: "{{ doc('microsoft_currency') }}"
+      - name: costs
+        description: "{{ doc('microsoft_costs') }}"
+      - name: revenue
+        description: "{{ doc('microsoft_revenue') }}"
+      - name: revenue_total
+        description: "{{ doc('microsoft_revenue_total') }}"
+      - name: clicks
+        description: "{{ doc('microsoft_clicks') }}"
+      - name: impressions
+        description: "{{ doc('microsoft_impressions') }}"
+      - name: conversions
+        description: "{{ doc('microsoft_conversions') }}"
+      - name: conversions_total
+        description: "{{ doc('microsoft_conversions_total') }}"
+      - name: position
+        description: "{{ doc('microsoft_position') }}"
+      - name: table_suffix
+        description: "{{ doc('microsoft_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('microsoft_insertion_timestamp') }}"

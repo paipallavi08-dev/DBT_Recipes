@@ -1,0 +1,112 @@
+---
+version: 2
+models:
+  - name: fct_xandr__ad_conversion
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+              A unique identifier assigned to each campaign-ad interaction.
+              This key is generated based on the combination of;
+              event_date, advertiser_id, campaign_id, media_buy_id, creative_id,
+              conversion_id, deal_id, currency and country_code.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('xandr_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('xandr_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_xandr__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+      - name: campaign_id
+        description: "{{ doc('xandr_insertion_order_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_xandr__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+      - name: media_buy_id
+        description: "{{ doc('xandr_line_item_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_xandr__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+      - name: creative_id
+        description: "{{ doc('xandr_creative_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_xandr__creative')
+              field: creative_id
+              config:
+                severity: warn
+      - name: conversion_id
+        description: "{{ doc('xandr_conversion_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_xandr__conversion')
+              field: conversion_id
+              config:
+                severity: warn
+      - name: deal_id
+        description: "{{ doc('xandr_deal_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_xandr__deal')
+              field: deal_id
+              config:
+                severity: warn
+      - name: strategy_id
+        description: "{{ doc('xandr_strategy_id') }}"
+      - name: strategy_name
+        description: "{{ doc('xandr_strategy_name') }}"
+      - name: currency
+        description: "{{ doc('xandr_currency') }}"
+      - name: country_code
+        description: "{{ doc('xandr_country_code') }}"
+      - name: clicks
+        description: "{{ doc('xandr_clicks') }}"
+      - name: impressions
+        description: "{{ doc('xandr_impressions') }}"
+      - name: costs
+        description: "{{ doc('xandr_costs') }}"
+      - name: revenue_actual
+        description: "{{ doc('xandr_revenue_actual') }}"
+      - name: revenue
+        description: "{{ doc('xandr_revenue') }}"
+      - name: cpm
+        description: "{{ doc('xandr_cpm') }}"
+      - name: video_completions_25_perc
+        description: "{{ doc('xandr_video_completions_25_perc') }}"
+      - name: video_completions_50_perc
+        description: "{{ doc('xandr_video_completions_50_perc') }}"
+      - name: video_completions_75_perc
+        description: "{{ doc('xandr_video_completions_75_perc') }}"
+      - name: video_completions
+        description: "{{ doc('xandr_video_completions') }}"
+      - name: video_plays
+        description: "{{ doc('xandr_video_plays') }}"
+      - name: view_measured_impressions
+        description: "{{ doc('xandr_view_measured_impressions') }}"
+      - name: viewable_impressions
+        description: "{{ doc('xandr_viewable_impressions') }}"
+      - name: post_click_conversions
+        description: "{{ doc('xandr_post_click_conversions') }}"
+      - name: post_click_revenue
+        description: "{{ doc('xandr_post_click_revenue') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('xandr_post_impression_conversions') }}"
+      - name: post_impression_revenue
+        description: "{{ doc('xandr_post_impression_revenue') }}"
+      - name: conversions
+        description: "{{ doc('xandr_conversions') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('xandr_insertion_timestamp') }}"

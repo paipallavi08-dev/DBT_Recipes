@@ -1,0 +1,16 @@
+---
+version: 2
+models:
+  - name: dim_apple_search_ads__keyword
+    description: ''
+    columns:
+      - name: keyword_id
+        description: "{{ doc('apple_search_ads_keyword_id') }}"
+      - name: keyword_name
+        description: "{{ doc('apple_search_ads_keyword_name') }}"
+      - name: keyword_status
+        description: "{{ doc('apple_search_ads_keyword_status') }}"
+      - name: keyword_match_type
+        description: "{{ doc('apple_search_ads_keyword_match_type') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('apple_search_ads_insertion_timestamp') }}"

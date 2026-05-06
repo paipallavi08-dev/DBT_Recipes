@@ -1,0 +1,326 @@
+---
+version: 2
+sources:
+  - name: raw_line_ads
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_line_ads', false) }}"
+    tables:
+      - name: raw_line-ads_ad-performance_*
+      - name: raw_line-ads_ad-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: __day_
+              data_type: date
+        columns:
+          - name: ad_group_name
+            data_type: string
+          - name: installs__clicks_and_views_
+            data_type: string
+          - name: cost_per_install__clicks_and_views_
+            data_type: string
+          - name: cv__checkout_started_
+            data_type: string
+          - name: home_screen_view_rate
+            data_type: string
+          - name: cpa__cost_per_action_
+            data_type: string
+          - name: installs__all_
+            data_type: string
+          - name: cpc__cost_per_click_
+            data_type: string
+          - name: installs__clicks_
+            data_type: string
+          - name: add_to_cart
+            data_type: string
+          - name: tutorial_complete
+            data_type: string
+          - name: cvr__signup_completed___all_
+            data_type: string
+          - name: cost_per_open__all_
+            data_type: string
+          - name: add_to_cart_rate__all_
+            data_type: string
+          - name: open_events__clicks_
+            data_type: string
+          - name: cv__purchased_
+            data_type: string
+          - name: cv__item_added_to_cart___all_
+            data_type: string
+          - name: video__75__watched_
+            data_type: string
+          - name: cvr__conversion_rate_
+            data_type: string
+          - name: category_view_rate
+            data_type: string
+          - name: cost_per_tutorial_completion
+            data_type: string
+          - name: category_view__all_
+            data_type: string
+          - name: level_achieved__all_
+            data_type: string
+          - name: cvr__product_details_viewed___all_
+            data_type: string
+          - name: cpa__purchased___all_
+            data_type: string
+          - name: cvr__all_
+            data_type: string
+          - name: cv__all_
+            data_type: string
+          - name: view_home_screen__all_
+            data_type: string
+          - name: cost_per_level_achieved__all_
+            data_type: string
+          - name: level_achieved
+            data_type: string
+          - name: install_rate__clicks_
+            data_type: string
+          - name: __day_
+            data_type: date
+          - name: cvr__item_added_to_cart_
+            data_type: string
+          - name: reach_start_date
+            data_type: string
+          - name: cost_per_home_screen_view__clicks_
+            data_type: string
+          - name: ad_name
+            data_type: string
+          - name: cost_per_purchase
+            data_type: string
+          - name: cvr__product_details_viewed_
+            data_type: string
+          - name: cpa__product_details_viewed_
+            data_type: string
+          - name: cvr__reservation_completed_
+            data_type: string
+          - name: cost_per_add_to_cart
+            data_type: string
+          - name: cvr__checkout_started_
+            data_type: string
+          - name: cv__reservation_completed___all_
+            data_type: string
+          - name: cv__lead_generated___all_
+            data_type: string
+          - name: cv__product_details_viewed___all_
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: category_view_rate__all_
+            data_type: string
+          - name: cost_per_view__category___all_
+            data_type: string
+          - name: cpa__item_added_to_cart_
+            data_type: string
+          - name: ad_group_id
+            data_type: string
+          - name: cost_per_install__all_
+            data_type: string
+          - name: product_view_rate
+            data_type: string
+          - name: video__95__watched_
+            data_type: string
+          - name: open__all_
+            data_type: string
+          - name: cvr__signup_completed_
+            data_type: string
+          - name: level_achieved_rate
+            data_type: string
+          - name: cpa__reservation_completed___all_
+            data_type: string
+          - name: view_product__all_
+            data_type: string
+          - name: open
+            data_type: string
+          - name: cvr__line_tag___cv_api_
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: tutorial_complete__all_
+            data_type: string
+          - name: search
+            data_type: string
+          - name: purchase_rate
+            data_type: string
+          - name: description
+            data_type: string
+          - name: reach_end_date
+            data_type: string
+          - name: cv__line_tag_clicks_
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: cvr__lead_generated___all_
+            data_type: string
+          - name: cv__lead_generated_
+            data_type: string
+          - name: cvr__checkout_started___all_
+            data_type: string
+          - name: home_screen_view_rate__all_
+            data_type: string
+          - name: video__25__watched_
+            data_type: string
+          - name: install_rate__all_
+            data_type: string
+          - name: cpa__line_tag___cv_api_
+            data_type: string
+          - name: view_product
+            data_type: string
+          - name: ad_id
+            data_type: string
+          - name: cost_per_view__home___all_
+            data_type: string
+          - name: category_view
+            data_type: string
+          - name: cv__product_details_viewed_
+            data_type: string
+          - name: cpa__lead_generated_
+            data_type: string
+          - name: cpa__product_details_viewed___all_
+            data_type: string
+          - name: cv_api
+            data_type: string
+          - name: cpa__lead_generated___all_
+            data_type: string
+          - name: cv__item_added_to_cart_
+            data_type: string
+          - name: cpa__all_
+            data_type: string
+          - name: cvr__lead_generated_
+            data_type: string
+          - name: cost_per_view__home_
+            data_type: string
+          - name: currency
+            data_type: string
+          - name: tutorial_completion_rate__clicks_
+            data_type: string
+          - name: cv__conversions_
+            data_type: string
+          - name: viewable_impressions
+            data_type: string
+          - name: cv__line_tag___cv_api_
+            data_type: string
+          - name: cv__purchased___all_
+            data_type: string
+          - name: cpa__line_tag_clicks_
+            data_type: string
+          - name: reach__estimated_
+            data_type: string
+          - name: cost_per_complete_video_view
+            data_type: string
+          - name: cvr__item_added_to_cart___all_
+            data_type: string
+          - name: search_rate
+            data_type: string
+          - name: frequency
+            data_type: string
+          - name: open_rate
+            data_type: string
+          - name: cost_per_level_achieved_event
+            data_type: string
+          - name: product_view_rate__all_
+            data_type: string
+          - name: cost_per_view__category_
+            data_type: string
+          - name: cost_per_view__product_
+            data_type: string
+          - name: installs__views_
+            data_type: string
+          - name: cv__signup_completed___all_
+            data_type: string
+          - name: cost_per_install__clicks_
+            data_type: string
+          - name: cpa__purchased_
+            data_type: string
+          - name: cpm__cost_per_thousand_impressions_
+            data_type: string
+          - name: cpa__signup_completed___all_
+            data_type: string
+          - name: cvr__purchased_
+            data_type: string
+          - name: cpa__item_added_to_cart___all_
+            data_type: string
+          - name: cpa__signup_completed_
+            data_type: string
+          - name: view_home_screen
+            data_type: string
+          - name: purchase
+            data_type: string
+          - name: tutorial_percent_complete
+            data_type: string
+          - name: cpa__checkout_started___all_
+            data_type: string
+          - name: search_rate__all_
+            data_type: string
+          - name: ad_account_name
+            data_type: string
+          - name: cpa__reservation_completed_
+            data_type: string
+          - name: level_achieved_rate__all_
+            data_type: string
+          - name: cost_per_search
+            data_type: string
+          - name: tutorial_percent_complete__all_
+            data_type: string
+          - name: add_to_cart_rate
+            data_type: string
+          - name: ad_account_id
+            data_type: string
+          - name: cost_per_view__product___all_
+            data_type: string
+          - name: cost_per_add_to_cart__all_
+            data_type: string
+          - name: video_starts
+            data_type: string
+          - name: video__100__watched_
+            data_type: string
+          - name: cpa__checkout_started_
+            data_type: string
+          - name: cv__signup_completed_
+            data_type: string
+          - name: cost_per_purchase__all_
+            data_type: string
+          - name: cost
+            data_type: string
+          - name: cv__reservation_completed_
+            data_type: string
+          - name: cvr__line_tag_clicks_
+            data_type: string
+          - name: cost_per_level_achieved
+            data_type: string
+          - name: video__50__watched_
+            data_type: string
+          - name: title
+            data_type: string
+          - name: open_rate__all_
+            data_type: string
+          - name: cv__checkout_started___all_
+            data_type: string
+          - name: video__viewed_for_at_least_three_seconds_
+            data_type: string
+          - name: cost_per_3_second_playback
+            data_type: string
+          - name: purchase_rate__all_
+            data_type: string
+          - name: cvr__purchased___all_
+            data_type: string
+          - name: cost_per_open
+            data_type: string
+          - name: cost_per_search__all_
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: cvr__reservation_completed___all_
+            data_type: string
+          - name: purchase__all_
+            data_type: string
+          - name: cost_per_tutorial_completion__all_
+            data_type: string
+          - name: add_to_cart__all_
+            data_type: string
+          - name: ctr__click_through_rate_
+            data_type: string
+          - name: search__all_
+            data_type: string
+          - name: campaign_objective
+            data_type: string

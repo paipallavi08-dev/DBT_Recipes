@@ -1,0 +1,24 @@
+---
+version: 2
+models:
+  - name: dim_google_ads__advertiser
+    description: 'Each record in this table represents dimensions for advertisers.'
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('google_ads_advertiser_id') }}"
+      - name: advertiser_budget_id
+        description: "{{ doc('google_ads_advertiser_budget_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('google_ads_advertiser_name') }}"
+      - name: advertiser_name_harmonised
+        description: "{{ doc('google_ads_advertiser_name_harmonised') }}"
+      - name: advertiser_budget
+        description: "{{ doc('google_ads_advertiser_budget') }}"
+      - name: advertiser_budget_name
+        description: "{{ doc('google_ads_advertiser_budget_name') }}"
+      - name: advertiser_budget_proposed_start_date_time
+        description: "{{ doc('google_ads_advertiser_budget_proposed_start_date_time') }}"
+      - name: advertiser_budget_proposed_end_date_time
+        description: "{{ doc('google_ads_advertiser_budget_proposed_end_date_time') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_insertion_timestamp') }}"

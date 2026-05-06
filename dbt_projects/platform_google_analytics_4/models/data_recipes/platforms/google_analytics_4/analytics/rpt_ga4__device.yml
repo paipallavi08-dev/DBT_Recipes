@@ -1,0 +1,53 @@
+---
+version: 2
+models:
+  - name: rpt_ga4__device
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier.
+          This key is generated based on the combination of;
+          event_date, property_id, campaign_name, source, medium, site_external_id, keyword_name, device_category, browser and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('ga4_event_date') }}"
+      - name: property_id
+        description: "{{ doc('ga4_property_id') }}"
+      - name: campaign_name
+        description: "{{ doc('ga4_campaign_name') }}"
+      - name: source
+        description: "{{ doc('ga4_source') }}"
+      - name: medium
+        description: "{{ doc('ga4_medium') }}"
+      - name: keyword_name
+        description: "{{ doc('ga4_keyword_name') }}"
+      - name: site_external_id
+        description: "{{ doc('ga4_site_external_id') }}"
+      - name: site_name
+        description: "{{ doc('ga4_site_name') }}"
+      - name: device_category
+        description: "{{ doc('ga4_device_category') }}"
+      - name: browser
+        description: "{{ doc('ga4_browser') }}"
+      - name: engaged_sessions
+        description: "{{ doc('ga4_engaged_sessions') }}"
+      - name: new_visits
+        description: "{{ doc('ga4_new_visits') }}"
+      - name: time_on_site
+        description: "{{ doc('ga4_time_on_site') }}"
+      - name: transactions
+        description: "{{ doc('ga4_transactions') }}"
+      - name: transactions_revenue
+        description: "{{ doc('ga4_transactions_revenue') }}"
+      - name: visitors
+        description: "{{ doc('ga4_visitors') }}"
+      - name: visits
+        description: "{{ doc('ga4_visits') }}"
+      - name: visitor_bounce_rate
+        description: "{{ doc('ga4_visitor_bounce_rate') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('ga4_insertion_timestamp') }}"

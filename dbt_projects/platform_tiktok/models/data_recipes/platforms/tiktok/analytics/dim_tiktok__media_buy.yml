@@ -1,0 +1,22 @@
+---
+version: 2
+models:
+  - name: dim_tiktok__media_buy
+    description: 'Dimensional model for tiktok media buy'
+    columns:
+      - name: media_buy_id
+        description: '{{ doc("tiktok_media_buy_id") }}'
+      - name: media_buy_name
+        description: '{{ doc("tiktok_media_buy_name") }}'
+      - name: media_buy_name_harmonised
+        description: '{{ doc("tiktok_media_buy_name_harmonised") }}'
+      - name: media_buy_budget
+        description: '{{ doc("tiktok_media_buy_budget") }}'
+      - name: media_buy_cost_model
+        description: '{{ doc("tiktok_media_buy_cost_model") }}'
+      - name: media_buy_start_date
+        description: '{{ doc("tiktok_media_buy_start_date") }}'
+      - name: media_buy_end_date
+        description: '{{ doc("tiktok_media_buy_end_date") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("tiktok_insertion_timestamp") }}'

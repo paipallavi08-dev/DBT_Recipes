@@ -1,0 +1,26 @@
+---
+version: 2
+models:
+  - name: dim_amazon_dsp__entity_hierarchy
+    description: 'Dimension table for entity hierarchy'
+    columns:
+      - name: entity_hierarchy_id
+        description: "{{ doc('amazon_dsp_entity_hierarchy_id') }}"
+      - name: advertiser_id
+        description: "{{ doc('amazon_dsp_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('amazon_dsp_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('amazon_dsp_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('amazon_dsp_campaign_name') }}"
+      - name: media_buy_id
+        description: "{{ doc('amazon_dsp_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('amazon_dsp_media_buy_name') }}"
+      - name: creative_id
+        description: "{{ doc('amazon_dsp_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('amazon_dsp_creative_name') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('amazon_dsp_insertion_timestamp') }}"

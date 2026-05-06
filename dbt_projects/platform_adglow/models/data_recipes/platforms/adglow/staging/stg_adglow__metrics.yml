@@ -1,0 +1,91 @@
+---
+version: 2
+models:
+  - name: stg_adglow__metrics
+    description: 'Staging model for Adglow metrics data'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each metrics record.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, creative_id, platform and table_suffix
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('adglow_event_date') }}"
+      - name: campaign_id
+        description: "{{ doc('adglow_campaign_id') }}"
+      - name: media_buy_id
+        description: "{{ doc('adglow_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('adglow_media_buy_name') }}"
+      - name: creative_id
+        description: "{{ doc('adglow_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('adglow_creative_name') }}"
+      - name: creative_title
+        description: "{{ doc('adglow_creative_title') }}"
+      - name: creative_display_url
+        description: "{{ doc('adglow_creative_display_url') }}"
+      - name: platform
+        description: "{{ doc('adglow_platform') }}"
+      - name: impressions
+        description: "{{ doc('adglow_impressions') }}"
+      - name: clicks
+        description: "{{ doc('adglow_clicks') }}"
+      - name: inline_link_clicks
+        description: "{{ doc('adglow_inline_clicks') }}"
+      - name: costs
+        description: "{{ doc('adglow_costs') }}"
+      - name: frequency
+        description: "{{ doc('adglow_frequency') }}"
+      - name: reach
+        description: "{{ doc('adglow_reach') }}"
+      - name: page_engagements
+        description: "{{ doc('adglow_page_engagements') }}"
+      - name: post_engagements
+        description: "{{ doc('adglow_post_engagements') }}"
+      - name: post_likes
+        description: "{{ doc('adglow_post_likes') }}"
+      - name: post_shares
+        description: "{{ doc('adglow_post_shares') }}"
+      - name: post_views
+        description: "{{ doc('adglow_post_views') }}"
+      - name: comments
+        description: "{{ doc('adglow_comments') }}"
+      - name: rsvps
+        description: "{{ doc('adglow_rsvps') }}"
+      - name: video_plays
+        description: "{{ doc('adglow_video_plays') }}"
+      - name: video_views
+        description: "{{ doc('adglow_video_views') }}"
+      - name: video_10_sec_views
+        description: "{{ doc('adglow_video_10_sec_views') }}"
+      - name: video_25_percent_views
+        description: "{{ doc('adglow_video_25_percent_views') }}"
+      - name: video_50_percent_views
+        description: "{{ doc('adglow_video_50_percent_views') }}"
+      - name: video_75_percent_views
+        description: "{{ doc('adglow_video_75_percent_views') }}"
+      - name: video_complete_views
+        description: "{{ doc('adglow_video_complete_views') }}"
+      - name: video_thruplay_views
+        description: "{{ doc('adglow_video_thruplay_views') }}"
+      - name: video_30_sec_views
+        description: "{{ doc('adglow_video_30_sec_views') }}"
+      - name: landing_page_views
+        description: "{{ doc('adglow_landing_page_views') }}"
+      - name: estimated_ad_recallers
+        description: "{{ doc('adglow_estimated_ad_recallers') }}"
+      - name: estimated_ad_recall_rate
+        description: "{{ doc('adglow_estimated_ad_recall_rate') }}"
+      - name: advertiser_name
+        description: "{{ doc('adglow_advertiser_name') }}"
+      - name: advertiser_id
+        description: "{{ doc('adglow_advertiser_id') }}"
+      - name: table_suffix
+        description: "{{ doc('adglow_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('adglow_insertion_timestamp') }}"

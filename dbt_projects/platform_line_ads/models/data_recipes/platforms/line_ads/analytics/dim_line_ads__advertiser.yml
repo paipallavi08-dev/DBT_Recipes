@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_line_ads__advertiser
+    description: 'Dimensional model for line_ads advertiser'
+    columns:
+      - name: advertiser_id
+        description: '{{ doc("line_ads_advertiser_id") }}'
+      - name: advertiser_name
+        description: '{{ doc("line_ads_advertiser_name") }}'
+      - name: advertiser_name_harmonised
+        description: '{{ doc("line_ads_advertiser_name_harmonised") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("line_ads_insertion_timestamp") }}'

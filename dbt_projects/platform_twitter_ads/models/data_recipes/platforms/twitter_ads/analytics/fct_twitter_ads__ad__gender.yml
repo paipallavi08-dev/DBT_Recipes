@@ -1,0 +1,82 @@
+---
+version: 2
+models:
+  - name: fct_twitter_ads__ad__gender
+    description: 'Fact model for Twitter Ads gender demographics at ad level'
+    columns:
+      - name: unique_identifier_key
+        description: ''
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('twitter_ads_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('twitter_ads_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_twitter_ads__advertiser')
+              field: advertiser_id
+              config:
+                enabled: true
+                severity: warn
+      - name: campaign_id
+        description: "{{ doc('twitter_ads_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_twitter_ads__campaign')
+              field: campaign_id
+              config:
+                enabled: true
+                severity: warn
+      - name: media_buy_id
+        description: "{{ doc('twitter_ads_media_buy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_twitter_ads__media_buy')
+              field: media_buy_id
+              config:
+                enabled: true
+                severity: warn
+      - name: creative_id
+        description: "{{ doc('twitter_ads_creative_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_twitter_ads__creative')
+              field: creative_id
+              config:
+                enabled: true
+                severity: warn
+      - name: platform_attributes_id
+        description: "{{ doc('twitter_ads_platform_attributes_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_twitter_ads__platform_attributes')
+              field: platform_attributes_id
+              config:
+                enabled: true
+                severity: warn
+      - name: currency
+        description: "{{ doc('twitter_ads_currency') }}"
+      - name: costs
+        description: "{{ doc('twitter_ads_costs') }}"
+      - name: clicks
+        description: "{{ doc('twitter_ads_clicks') }}"
+      - name: impressions
+        description: "{{ doc('twitter_ads_impressions') }}"
+      - name: video_completions_25_perc
+        description: "{{ doc('twitter_ads_video_completions_25_perc') }}"
+      - name: video_completions_50_perc
+        description: "{{ doc('twitter_ads_video_completions_50_perc') }}"
+      - name: video_completions_75_perc
+        description: "{{ doc('twitter_ads_video_completions_75_perc') }}"
+      - name: video_completions
+        description: "{{ doc('twitter_ads_video_completions') }}"
+      - name: video_views
+        description: "{{ doc('twitter_ads_video_views') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('twitter_ads_insertion_timestamp') }}"

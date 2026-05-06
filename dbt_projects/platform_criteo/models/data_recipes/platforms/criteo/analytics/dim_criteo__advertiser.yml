@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+  - name: dim_criteo__advertiser
+    description: 'Dimensional model for criteo advertiser'
+    columns:
+      - name: advertiser_id
+        description: '{{ doc("criteo_advertiser_id") }}'
+      - name: advertiser_name
+        description: '{{ doc("criteo_advertiser_name") }}'
+      - name: advertiser_name_harmonised
+        description: '{{ doc("criteo_advertiser_name_harmonised") }}'

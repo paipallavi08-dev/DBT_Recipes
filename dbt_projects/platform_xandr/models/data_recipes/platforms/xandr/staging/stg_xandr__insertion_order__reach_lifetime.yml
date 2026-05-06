@@ -1,0 +1,27 @@
+---
+version: 2
+models:
+  - name: stg_xandr__insertion_order__reach_lifetime
+    description: 'Staging model for Xandr insertion order level reach and frequency metrics'
+    columns:
+      - name: unique_identifier_key
+        description: 'Surrogate key combining insertion_order_id and table_suffix'
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: insertion_order_id
+        description: "{{ doc('xandr_insertion_order_id') }}"
+      - name: reach
+        description: "{{ doc('xandr_reach') }}"
+      - name: frequency
+        description: "{{ doc('xandr_frequency') }}"
+      - name: impressions
+        description: "{{ doc('xandr_impressions') }}"
+      - name: table_suffix
+        description: "{{ doc('xandr_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('xandr_insertion_timestamp') }}"

@@ -1,0 +1,28 @@
+---
+version: 2
+sources:
+  - name: raw_taxonomy
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_taxonomy', false) }}"
+    tables:
+      - name: raw_taxonomy_naming_convention_rules_*
+      - name: raw_taxonomy_naming_convention_rules_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: platform
+            data_type: string
+          - name: field
+            data_type: string
+          - name: activity_type
+            data_type: string
+          - name: id
+            data_type: string
+          - name: start_date
+            data_type: string
+          - name: end_date
+            data_type: string
+          - name: delimiter
+            data_type: string
+          - name: rule
+            data_type: string

@@ -1,0 +1,16 @@
+---
+version: 2
+models:
+  - name: opb_facebook_ads__adsets
+    description: 'Facebook Adset dimension for Olive passback'
+    columns:
+      - name: client
+        description: '{{ doc("facebook_ads_client") }}'
+      - name: id
+        description: '{{ doc("facebook_ads_media_buy_id") }}'
+      - name: name
+        description: '{{ doc("facebook_ads_media_buy_name") }}'
+      - name: account_id
+        description: '{{ doc("facebook_ads_advertiser_id") }}'
+      - name: load_date
+        description: '{{ doc("facebook_ads_insertion_timestamp") }}'

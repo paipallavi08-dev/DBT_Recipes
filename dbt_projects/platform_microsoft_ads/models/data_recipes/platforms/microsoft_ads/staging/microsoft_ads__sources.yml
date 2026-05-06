@@ -1,0 +1,244 @@
+---
+version: 2
+sources:
+  - name: raw_microsoft_ads
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_microsoft_ads', false) }}"
+    tables:
+      - name: raw_microsoft-ads_ad-performance_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: dt_created
+      - name: raw_microsoft-ads_ad-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: timeperiod
+              data_type: date
+        columns:
+          - name: timeperiod
+            data_type: date
+          - name: accountid
+            data_type: string
+          - name: accountname
+            data_type: string
+          - name: accountnumber
+            data_type: string
+          - name: accountstatus
+            data_type: string
+          - name: campaignid
+            data_type: string
+          - name: campaignname
+            data_type: string
+          - name: campaigntype
+            data_type: string
+          - name: adgroupid
+            data_type: string
+          - name: adgroupname
+            data_type: string
+          - name: adgroupstatus
+            data_type: string
+          - name: adid
+            data_type: string
+          - name: adtitle
+            data_type: string
+          - name: titlepart1
+            data_type: string
+          - name: titlepart2
+            data_type: string
+          - name: titlepart3
+            data_type: string
+          - name: adtype
+            data_type: string
+          - name: devicetype
+            data_type: string
+          - name: network
+            data_type: string
+          - name: headline
+            data_type: string
+          - name: goal
+            data_type: string
+          - name: currencycode
+            data_type: string
+          - name: spend
+            data_type: string
+          - name: revenue
+            data_type: string
+          - name: allrevenue
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: conversions
+            data_type: string
+          - name: allconversions
+            data_type: string
+          - name: averageposition
+            data_type: string
+          - name: adlabels
+            data_type: string
+          - name: goaltype
+            data_type: string
+      - name: raw_microsoft-ads_campaign-performance_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: dt_created
+      - name: raw_microsoft-ads_campaign-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: timeperiod
+              data_type: date
+        columns:
+          - name: timeperiod
+            data_type: date
+          - name: accountid
+            data_type: string
+          - name: accountname
+            data_type: string
+          - name: accountnumber
+            data_type: string
+          - name: accountstatus
+            data_type: string
+          - name: campaignid
+            data_type: string
+          - name: campaignname
+            data_type: string
+          - name: campaigntype
+            data_type: string
+          - name: devicetype
+            data_type: string
+          - name: goal
+            data_type: string
+          - name: network
+            data_type: string
+          - name: currencycode
+            data_type: string
+          - name: spend
+            data_type: string
+          - name: revenue
+            data_type: string
+          - name: allrevenue
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: conversions
+            data_type: string
+          - name: allconversions
+            data_type: string
+          - name: averageposition
+            data_type: string
+          - name: goaltype
+            data_type: string
+      - name: raw_microsoft-ads_keyword-performance_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: dt_created
+      - name: raw_microsoft-ads_keyword-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: timeperiod
+              data_type: date
+        columns:
+          - name: timeperiod
+            data_type: date
+          - name: accountid
+            data_type: string
+          - name: accountname
+            data_type: string
+          - name: accountnumber
+            data_type: string
+          - name: accountstatus
+            data_type: string
+          - name: campaignid
+            data_type: string
+          - name: campaignname
+            data_type: string
+          - name: campaigntype
+            data_type: string
+          - name: adgroupid
+            data_type: string
+          - name: adgroupname
+            data_type: string
+          - name: adgroupstatus
+            data_type: string
+          - name: adid
+            data_type: string
+          - name: devicetype
+            data_type: string
+          - name: keywordid
+            data_type: string
+          - name: keyword
+            data_type: string
+          - name: keywordstatus
+            data_type: string
+          - name: goal
+            data_type: string
+          - name: network
+            data_type: string
+          - name: deliveredmatchtype
+            data_type: string
+          - name: currencycode
+            data_type: string
+          - name: spend
+            data_type: string
+          - name: revenue
+            data_type: string
+          - name: allrevenue
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: conversions
+            data_type: string
+          - name: allconversions
+            data_type: string
+          - name: averageposition
+            data_type: string
+          - name: goaltype
+            data_type: string
+      - name: raw_microsoft-ads_age-and-gender_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: dt_created
+      - name: raw_microsoft-ads_age-and-gender_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: timeperiod
+              data_type: date
+        columns:
+          - name: timeperiod
+            data_type: date
+          - name: campaignid
+            data_type: string
+          - name: gender
+            data_type: string
+          - name: adgroupname
+            data_type: string
+          - name: conversions
+            data_type: string
+          - name: accountname
+            data_type: string
+          - name: adgroupid
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: campaignname
+            data_type: string
+          - name: revenue
+            data_type: string
+          - name: spend
+            data_type: string
+          - name: agegroup
+            data_type: string
+          - name: accountid
+            data_type: string

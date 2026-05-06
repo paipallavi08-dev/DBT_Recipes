@@ -1,0 +1,71 @@
+---
+version: 2
+models:
+  - name: dwh_google_ads__ad
+    description: >
+      Consolidated view of Google Ads performance data, combining ad-level and campaign-level metrics.
+      Special handling for PMax campaigns which don't have traditional ad structure.
+      Uses incremental materialization with daily partitioning for optimal performance.
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, exchange_id, device_id, advertiser_id, campaign_id, media_buy_id and creative_id
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('google_ads_event_date') }}"
+      - name: exchange_id
+        description: "{{ doc('google_ads_exchange_id') }}"
+      - name: exchange_name
+        description: "{{ doc('google_ads_exchange_name') }}"
+      - name: device_id
+        description: "{{ doc('google_ads_device_id') }}"
+      - name: device_category
+        description: "{{ doc('google_ads_device_category') }}"
+      - name: advertiser_id
+        description: "{{ doc('google_ads_advertiser_id') }}"
+      - name: campaign_id
+        description: "{{ doc('google_ads_campaign_id') }}"
+      - name: media_buy_id
+        description: "{{ doc('google_ads_media_buy_id') }}"
+      - name: creative_id
+        description: "{{ doc('google_ads_creative_id') }}"
+      - name: currency
+        description: "{{ doc('google_ads_currency') }}"
+      - name: costs
+        description: "{{ doc('google_ads_costs') }}"
+      - name: revenue
+        description: "{{ doc('google_ads_revenue') }}"
+      - name: clicks
+        description: "{{ doc('google_ads_clicks') }}"
+      - name: impressions
+        description: "{{ doc('google_ads_impressions') }}"
+      - name: impressions_viewable
+        description: "{{ doc('google_ads_impressions_viewable') }}"
+      - name: gmail_clicks_to_website
+        description: "{{ doc('google_ads_gmail_clicks_to_website') }}"
+      - name: gmail_forwards
+        description: "{{ doc('google_ads_gmail_forwards') }}"
+      - name: gmail_saves
+        description: "{{ doc('google_ads_gmail_saves') }}"
+      - name: interactions
+        description: "{{ doc('google_ads_interactions') }}"
+      - name: conversions
+        description: "{{ doc('google_ads_conversions') }}"
+      - name: conversions_value
+        description: "{{ doc('google_ads_conversions_value') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('google_ads_post_impression_conversions') }}"
+      - name: video_views
+        description: "{{ doc('google_ads_video_views') }}"
+      - name: video_completions
+        description: "{{ doc('google_ads_video_completions') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_insertion_timestamp') }}"

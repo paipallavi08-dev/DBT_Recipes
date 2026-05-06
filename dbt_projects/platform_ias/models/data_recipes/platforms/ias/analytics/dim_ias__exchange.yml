@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+  - name: dim_ias__exchange
+    description: 'Dim table for IAS channel exchange'
+    columns:
+      - name: exchange_id
+        description: "{{ doc('ias_exchange_id') }}"
+      - name: exchange_name
+        description: "{{ doc('ias_exchange_name') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('ias_insertion_timestamp') }}"

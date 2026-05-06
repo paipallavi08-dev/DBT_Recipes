@@ -1,0 +1,35 @@
+---
+version: 2
+models:
+  - name: dwh_adform__campaign_client_dim
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          advertiser_id and campaign_id
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: advertiser_id
+        description: "{{ doc('adform_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('adform_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('adform_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('adform_campaign_name') }}"
+      - name: campaign_type
+        description: "{{ doc('adform_campaign_type') }}"
+      - name: campaign_budget
+        description: "{{ doc('adform_campaign_budget') }}"
+      - name: campaign_start_date
+        description: "{{ doc('adform_campaign_start_date') }}"
+      - name: campaign_end_date
+        description: "{{ doc('adform_campaign_end_date') }}"
+      - name: campaign_currency
+        description: "{{ doc('adform_campaign_currency') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('adform_insertion_timestamp') }}"

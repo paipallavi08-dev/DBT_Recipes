@@ -1,0 +1,18 @@
+---
+version: 2
+sources:
+  - name: raw_data_mapping_data_hygiene
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_data_mapping_data_hygiene', false) }}"
+    tables:
+      - name: raw_data_mapping_data_hygiene_*
+      - name: raw_data_mapping_data_hygiene_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: lookup_dimension
+            data_type: string
+          - name: source_value
+            data_type: string
+          - name: target_value
+            data_type: string

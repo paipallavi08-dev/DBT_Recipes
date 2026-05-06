@@ -1,0 +1,32 @@
+---
+version: 2
+models:
+  - name: stg_linkedin__ad_dim
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+              A unique identifier assigned to each creative.
+              This key is generated based on the combination of;
+              advertiser_id, media_buy_id, creative_id and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: advertiser_id
+        description: "{{ doc('linkedin_advertiser_id') }}"
+      - name: media_buy_id
+        description: "{{ doc('linkedin_media_buy_id') }}"
+      - name: creative_id
+        description: "{{ doc('linkedin_creative_id') }}"
+      - name: created_date
+        description: "{{ doc('linkedin_created_date') }}"
+      - name: created_time
+        description: "{{ doc('linkedin_created_time') }}"
+      - name: table_suffix
+        description: "{{ doc('linkedin_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('linkedin_insertion_timestamp') }}"

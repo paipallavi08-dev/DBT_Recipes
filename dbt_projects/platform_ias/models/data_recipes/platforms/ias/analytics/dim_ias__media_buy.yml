@@ -1,0 +1,16 @@
+---
+version: 2
+models:
+  - name: dim_ias__media_buy
+    description: 'Dimension table for Media Buy'
+    columns:
+      - name: media_buy_id
+        description: "{{ doc('ias_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('ias_media_buy_name') }}"
+      - name: media_buy_name_harmonised
+        description: "{{ doc('ias_media_buy_name_harmonised') }}"
+      - name: media_buy_format
+        description: "{{ doc('ias_media_buy_format') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('ias_insertion_timestamp') }}"

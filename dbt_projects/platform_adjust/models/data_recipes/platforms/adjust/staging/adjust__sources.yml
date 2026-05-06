@@ -1,0 +1,76 @@
+---
+version: 2
+sources:
+  - name: raw_adjust
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_adjust', false) }}"
+    tables:
+      - name: raw_adjust-report-service_adjust-performance-overview_*
+      - name: raw_adjust-report-service_adjust-performance-overview_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: day
+              data_type: date
+        columns:
+          - name: app_token
+            data_type: string
+          - name: revenue
+            data_type: string
+          - name: uninstalls
+            data_type: string
+          - name: first_reinstalls
+            data_type: string
+          - name: reinstalls
+            data_type: string
+          - name: reattributions
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: limit_ad_tracking_installs
+            data_type: string
+          - name: cohort_revenue
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: first_uninstalls
+            data_type: string
+          - name: creative
+            data_type: string
+          - name: revenue_events
+            data_type: string
+          - name: sessions
+            data_type: string
+          - name: country
+            data_type: string
+          - name: campaign_network
+            data_type: string
+          - name: app
+            data_type: string
+          - name: region
+            data_type: string
+          - name: tracker_token
+            data_type: string
+          - name: network
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: currency
+            data_type: string
+          - name: limit_ad_tracking_reattributions
+            data_type: string
+          - name: campaign_id_network
+            data_type: string
+          - name: all_revenue
+            data_type: string
+          - name: os_name
+            data_type: string
+          - name: day
+            data_type: date
+          - name: cost
+            data_type: string
+          - name: installs
+            data_type: string
+          - name: adgroup
+            data_type: string

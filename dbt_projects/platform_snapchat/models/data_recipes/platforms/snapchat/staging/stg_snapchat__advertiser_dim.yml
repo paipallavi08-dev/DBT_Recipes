@@ -1,0 +1,60 @@
+---
+version: 2
+models:
+  - name: stg_snapchat__advertiser_dim
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each Advertiser.
+          This key is generated based on the combination of;
+          advertiser_id and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: advertiser_id
+        description: '{{ doc("snapchat_advertiser_id") }}'
+      - name: advertiser_name
+        description: '{{ doc("snapchat_advertiser_name") }}'
+      - name: advertiser_type
+        description: '{{ doc("snapchat_advertiser_type") }}'
+      - name: advertiser_status
+        description: '{{ doc("snapchat_advertiser_status") }}'
+      - name: advertiser_organization_id
+        description: '{{ doc("snapchat_advertiser_organization_id") }}'
+      - name: advertiser_budget
+        description: '{{ doc("snapchat_advertiser_budget") }}'
+      - name: organization_id
+        description: '{{ doc("snapchat_organization_id") }}'
+      - name: funding_source_ids
+        description: '{{ doc("snapchat_funding_source_ids") }}'
+      - name: currency
+        description: '{{ doc("snapchat_currency") }}'
+      - name: timezone
+        description: '{{ doc("snapchat_timezone") }}'
+      - name: billing_center_id
+        description: '{{ doc("snapchat_billing_center_id") }}'
+      - name: billing_type
+        description: '{{ doc("snapchat_billing_type") }}'
+      - name: agency_representing_client
+        description: '{{ doc("snapchat_agency_representing_client") }}'
+      - name: client_paying_invoices
+        description: '{{ doc("snapchat_client_paying_invoices") }}'
+      - name: agency_client_metadata
+        description: '{{ doc("snapchat_agency_client_metadata") }}'
+      - name: regulations
+        description: '{{ doc("snapchat_regulations") }}'
+      - name: po_number
+        description: '{{ doc("snapchat_po_number") }}'
+      - name: updated_at
+        description: '{{ doc("snapchat_updated_at") }}'
+      - name: created_at
+        description: '{{ doc("snapchat_created_at") }}'
+      - name: table_suffix
+        description: '{{ doc("snapchat_table_suffix") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("snapchat_insertion_timestamp") }}'

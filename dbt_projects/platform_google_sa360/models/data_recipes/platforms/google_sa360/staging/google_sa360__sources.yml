@@ -1,0 +1,551 @@
+---
+version: 2
+
+sources:
+  - name: raw_google_sa360
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_google_sa360', false) }}"
+    tables:
+      - name: raw_google-search-ads_ad-performance_*
+      - name: raw_google-search-ads_ad-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: search_impression_share
+            data_type: string
+          - name: customer_descriptive_name
+            data_type: string
+          - name: customer_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: ad_group_name
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: date
+            data_type: date
+          - name: customer_manager_descriptive_name
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: cost_micros
+            data_type: string
+          - name: ad_group_criterion_location_geo_target_constant_name
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: search_absolute_top_impression_share
+            data_type: string
+          - name: ad_group_id
+            data_type: string
+          - name: device
+            data_type: string
+          - name: search_top_impression_share
+            data_type: string
+          - name: search_rank_lost_absolute_top_impression_share
+            data_type: string
+          - name: customer_manager_id
+            data_type: string
+          - name: content_impression_share
+            data_type: string
+          - name: ad_group_start_date
+            data_type: string
+          - name: search_rank_lost_impression_share
+            data_type: string
+          - name: search_rank_lost_top_impression_share
+            data_type: string
+          - name: client_account_view_through_conversions
+            data_type: string
+          - name: customer_sub_manager_id
+            data_type: string
+          - name: campaign_status
+            data_type: string
+          - name: absolute_top_impression_percentage
+            data_type: string
+          - name: content_rank_lost_impression_share
+            data_type: string
+          - name: customer_account_type
+            data_type: string
+          - name: customer_sub_manager_descriptive_name
+            data_type: string
+          - name: top_impression_percentage
+            data_type: string
+          - name: ad_group_end_date
+            data_type: string
+          - name: ad_group_labels_name
+            data_type: string
+
+      - name: raw_google-search-ads_conversions_*
+      - name: raw_google-search-ads_conversions_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: campaign_id
+            data_type: string
+          - name: customer_descriptive_name
+            data_type: string
+          - name: conversion_action_floodlight_settings_activity_group_tag
+            data_type: string
+          - name: cross_device_conversions
+            data_type: string
+          - name: customer_sub_manager_id
+            data_type: string
+          - name: device
+            data_type: string
+          - name: customer_manager_id
+            data_type: string
+          - name: customer_account_type
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: conversion_action_floodlight_settings_activity_tag
+            data_type: string
+          - name: cross_device_conversions_value
+            data_type: string
+          - name: all_conversions
+            data_type: string
+          - name: date
+            data_type: date
+          - name: conversion_action_floodlight_settings_activity_id
+            data_type: string
+          - name: conversion_action
+            data_type: string
+          - name: customer_sub_manager_descriptive_name
+            data_type: string
+          - name: ad_group_name
+            data_type: string
+          - name: conversion_action_name
+            data_type: string
+          - name: customer_manager_descriptive_name
+            data_type: string
+          - name: ad_group_type
+            data_type: string
+          - name: customer_id
+            data_type: string
+          - name: client_account_view_through_conversions
+            data_type: string
+          - name: all_conversions_value
+            data_type: string
+          - name: ad_group_id
+            data_type: string
+
+      - name: raw_google-search-ads_keyword-performance_*
+      - name: raw_google-search-ads_keyword-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: customer_descriptive_name
+            data_type: string
+          - name: customer_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: ad_group_name
+            data_type: string
+          - name: ad_group_criterion_keyword_match_type
+            data_type: string
+          - name: ad_group_criterion_keyword_text
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: date
+            data_type: date
+          - name: customer_manager_descriptive_name
+            data_type: string
+          - name: ad_group_criterion_final_urls
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: cost_micros
+            data_type: string
+          - name: customer_engine_id
+            data_type: string
+          - name: ad_group_criterion_quality_info_quality_score
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: ad_group_id
+            data_type: string
+          - name: visits
+            data_type: string
+          - name: device
+            data_type: string
+          - name: ad_group_ad_name
+            data_type: string
+          - name: ad_group_ad_type
+            data_type: string
+          - name: ad_group_ad_text_ad_headline
+            data_type: string
+          - name: customer_manager_id
+            data_type: string
+          - name: ad_group_criterion_status
+            data_type: string
+          - name: ad_group_criterion_criterion_id
+            data_type: string
+          - name: customer_sub_manager_id
+            data_type: string
+          - name: client_account_view_through_conversions
+            data_type: string
+          - name: campaign_status
+            data_type: string
+          - name: customer_account_type
+            data_type: string
+          - name: customer_sub_manager_descriptive_name
+            data_type: string
+
+      - name: raw_google-search-ads_campaign-conversions_*
+      - name: raw_google-search-ads_campaign-conversions_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: customer_descriptive_name
+            data_type: string
+          - name: customer_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_advertising_channel_sub_type
+            data_type: string
+          - name: date
+            data_type: date
+          - name: customer_manager_descriptive_name
+            data_type: string
+          - name: cross_device_conversions
+            data_type: string
+          - name: conversion_action_floodlight_settings_activity_id
+            data_type: string
+          - name: device
+            data_type: string
+          - name: ad_network_type
+            data_type: string
+          - name: conversion_action_floodlight_settings_activity_tag
+            data_type: string
+          - name: conversion_action_floodlight_settings_activity_group_tag
+            data_type: string
+          - name: customer_manager_id
+            data_type: string
+          - name: customer_account_type
+            data_type: string
+          - name: all_conversions
+            data_type: string
+          - name: customer_sub_manager_id
+            data_type: string
+          - name: cross_device_conversions_value
+            data_type: string
+          - name: conversion_action_name
+            data_type: string
+          - name: client_account_view_through_conversions
+            data_type: string
+          - name: all_conversions_value
+            data_type: string
+          - name: conversion_action
+            data_type: string
+          - name: customer_sub_manager_descriptive_name
+            data_type: string
+          - name: conversions
+            data_type: string
+          - name: conversion_action_category
+            data_type: string
+          - name: customer_currency_code
+            data_type: string
+
+      - name: raw_google-search-ads_campaign-performance_*
+      - name: raw_google-search-ads_campaign-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: campaign_name
+            data_type: string
+          - name: content_rank_lost_impression_share
+            data_type: string
+          - name: search_impression_share
+            data_type: string
+          - name: top_impression_percentage
+            data_type: string
+          - name: campaign_status
+            data_type: string
+          - name: customer_account_type
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: search_absolute_top_impression_share
+            data_type: string
+          - name: search_rank_lost_absolute_top_impression_share
+            data_type: string
+          - name: customer_manager_id
+            data_type: string
+          - name: campaign_end_date
+            data_type: string
+          - name: customer_descriptive_name
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_advertising_channel_sub_type
+            data_type: string
+          - name: cost_micros
+            data_type: string
+          - name: campaign_start_date
+            data_type: string
+          - name: device
+            data_type: string
+          - name: ad_network_type
+            data_type: string
+          - name: customer_manager_descriptive_name
+            data_type: string
+          - name: customer_sub_manager_id
+            data_type: string
+          - name: customer_id
+            data_type: string
+          - name: client_account_view_through_conversions
+            data_type: string
+          - name: search_rank_lost_impression_share
+            data_type: string
+          - name: search_budget_lost_impression_share
+            data_type: string
+          - name: content_impression_share
+            data_type: string
+          - name: content_budget_lost_impression_share
+            data_type: string
+          - name: date
+            data_type: date
+          - name: impressions
+            data_type: string
+          - name: customer_sub_manager_descriptive_name
+            data_type: string
+          - name: absolute_top_impression_percentage
+            data_type: string
+          - name: search_top_impression_share
+            data_type: string
+          - name: conversions
+            data_type: string
+          - name: customer_currency_code
+            data_type: string
+          - name: campaign_budget_amount_micros
+            data_type: string
+
+      - name: raw_google-search-ads_ad-report-performance_*
+      - name: raw_google-search-ads_ad-report-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: customer_id
+            data_type: string
+          - name: customer_descriptive_name
+            data_type: string
+          - name: customer_manager_id
+            data_type: string
+          - name: customer_manager_descriptive_name
+            data_type: string
+          - name: customer_sub_manager_id
+            data_type: string
+          - name: customer_sub_manager_descriptive_name
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: campaign_status
+            data_type: string
+          - name: ad_group_id
+            data_type: string
+          - name: ad_group_name
+            data_type: string
+          - name: ad_group_status
+            data_type: string
+          - name: ad_group_ad_id
+            data_type: string
+          - name: ad_group_ad_name
+            data_type: string
+          - name: ad_group_ad_type
+            data_type: string
+          - name: ad_group_ad_status
+            data_type: string
+          - name: ad_group_ad_labels_name
+            data_type: string
+          - name: ad_group_ad_text_ad_headline
+            data_type: string
+          - name: ad_group_ad_expanded_text_ad_headline
+            data_type: string
+          - name: customer_account_type
+            data_type: string
+          - name: device
+            data_type: string
+          - name: cost_micros
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: client_account_view_through_conversions
+            data_type: string
+
+      - name: raw_google-search-ads_ad-report-conversions_*
+      - name: raw_google-search-ads_ad-report-conversions_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: customer_id
+            data_type: string
+          - name: customer_descriptive_name
+            data_type: string
+          - name: customer_manager_id
+            data_type: string
+          - name: customer_manager_descriptive_name
+            data_type: string
+          - name: customer_sub_manager_id
+            data_type: string
+          - name: customer_sub_manager_descriptive_name
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: campaign_status
+            data_type: string
+          - name: ad_group_id
+            data_type: string
+          - name: ad_group_name
+            data_type: string
+          - name: ad_group_status
+            data_type: string
+          - name: ad_group_ad_id
+            data_type: string
+          - name: ad_group_ad_name
+            data_type: string
+          - name: ad_group_ad_type
+            data_type: string
+          - name: ad_group_ad_labels_name
+            data_type: string
+          - name: ad_group_ad_text_ad_headline
+            data_type: string
+          - name: conversion_action_name_floodlight_settings_activity_id
+            data_type: string
+          - name: conversion_action_name
+            data_type: string
+          - name: conversion_action_name_floodlight_settings_activity_tag
+            data_type: string
+          - name: conversion_action_name_floodlight_settings_activity_group_tag
+            data_type: string
+          - name: customer_account_type
+            data_type: string
+          - name: device
+            data_type: string
+          - name: client_account_view_through_conversions
+            data_type: string
+          - name: all_conversions
+            data_type: string
+          - name: all_conversions_value
+            data_type: string
+          - name: cross_device_conversions
+            data_type: string
+          - name: cross_device_conversions_value
+            data_type: string
+
+      - name: raw_google-search-ads_age-ad-group_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: dt_created
+      - name: raw_google-search-ads_age-ad-group_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: customer_id
+            data_type: string
+          - name: customer_descriptive_name
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: ad_group_id
+            data_type: string
+          - name: ad_group_name
+            data_type: string
+          - name: ad_group_criterion_age_range_type
+            data_type: string
+          - name: customer_currency_code
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: cost_micros
+            data_type: string
+          - name: all_conversions
+            data_type: string
+          - name: all_conversions_value
+            data_type: string
+
+      - name: raw_google-search-ads_gender-ad-group_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: dt_created
+      - name: raw_google-search-ads_gender-ad-group_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: customer_id
+            data_type: string
+          - name: customer_descriptive_name
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: ad_group_id
+            data_type: string
+          - name: ad_group_name
+            data_type: string
+          - name: ad_group_criterion_gender_type
+            data_type: string
+          - name: customer_currency_code
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: cost_micros
+            data_type: string
+          - name: all_conversions
+            data_type: string
+          - name: all_conversions_value
+            data_type: string

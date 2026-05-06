@@ -1,0 +1,31 @@
+---
+version: 2
+models:
+  - name: stg_tiktok__campaign__reach_lifetime
+    description: 'Staging model for TikTok campaign level reach and frequency metrics'
+    columns:
+      - name: unique_identifier_key
+        description: 'Surrogate key combining advertiser_id, campaign_id and table_suffix'
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: advertiser_id
+        description: "{{ doc('tiktok_advertiser_id') }}"
+      - name: campaign_id
+        description: "{{ doc('tiktok_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('tiktok_campaign_name') }}"
+      - name: reach
+        description: "{{ doc('tiktok_reach') }}"
+      - name: frequency
+        description: "{{ doc('tiktok_frequency') }}"
+      - name: impressions
+        description: "{{ doc('tiktok_impressions') }}"
+      - name: table_suffix
+        description: "{{ doc('tiktok_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('tiktok_insertion_timestamp') }}"

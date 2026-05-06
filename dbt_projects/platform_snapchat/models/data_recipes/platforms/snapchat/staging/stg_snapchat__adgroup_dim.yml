@@ -1,0 +1,112 @@
+---
+version: 2
+models:
+  - name: stg_snapchat__adgroup_dim
+    description: 'Staging model for Snapchat Media Buy dimension'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each Media Buy.
+          This key is generated based on the combination of;
+          campaign_id, media_buy_id and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: campaign_id
+        description: '{{ doc("snapchat_campaign_id") }}'
+      - name: media_buy_id
+        description: '{{ doc("snapchat_media_buy_id") }}'
+      - name: media_buy_name
+        description: '{{ doc("snapchat_media_buy_name") }}'
+      - name: media_buy_type
+        description: '{{ doc("snapchat_media_buy_type") }}'
+      - name: media_buy_status
+        description: '{{ doc("snapchat_media_buy_status") }}'
+      - name: media_buy_cost_model
+        description: '{{ doc("snapchat_media_buy_cost_model") }}'
+      - name: media_buy_start_date
+        description: '{{ doc("snapchat_media_buy_start_date") }}'
+      - name: media_buy_end_date
+        description: '{{ doc("snapchat_media_buy_end_date") }}'
+      - name: media_buy_targeting_demographics_min_age
+        description: '{{ doc("snapchat_media_buy_targeting_demographics_min_age") }}'
+      - name: media_buy_targeting_demographics_max_age
+        description: '{{ doc("snapchat_media_buy_targeting_demographics_max_age") }}'
+      - name: media_buy_targeting_gender
+        description: '{{ doc("snapchat_media_buy_targeting_gender") }}'
+      - name: media_buy_targeting_interests
+        description: '{{ doc("snapchat_media_buy_targeting_interests") }}'
+      - name: media_buy_targeting_location
+        description: '{{ doc("snapchat_media_buy_targeting_location") }}'
+      - name: media_buy_targeting_device
+        description: '{{ doc("snapchat_media_buy_targeting_device") }}'
+      - name: media_buy_targeting_demographics
+        description: '{{ doc("snapchat_media_buy_targeting_demographics") }}'
+      - name: targeting_reach_status
+        description: '{{ doc("snapchat_targeting_reach_status") }}'
+      - name: targeting_regulated_content
+        description: '{{ doc("snapchat_targeting_regulated_content") }}'
+      - name: placement
+        description: '{{ doc("snapchat_placement") }}'
+      - name: billing_event
+        description: '{{ doc("snapchat_billing_event") }}'
+      - name: auto_bid
+        description: '{{ doc("snapchat_auto_bid") }}'
+      - name: target_bid
+        description: '{{ doc("snapchat_target_bid") }}'
+      - name: bid_strategy
+        description: '{{ doc("snapchat_bid_strategy") }}'
+      - name: media_buy_budget
+        description: '{{ doc("snapchat_media_buy_budget") }}'
+      - name: delivery_constraint
+        description: '{{ doc("snapchat_delivery_constraint") }}'
+      - name: pacing_type
+        description: '{{ doc("snapchat_pacing_type") }}'
+      - name: child_ad_type
+        description: '{{ doc("snapchat_child_ad_type") }}'
+      - name: forced_view_setting
+        description: '{{ doc("snapchat_forced_view_setting") }}'
+      - name: creation_state
+        description: '{{ doc("snapchat_creation_state") }}'
+      - name: delivery_status
+        description: '{{ doc("snapchat_delivery_status") }}'
+      - name: skadnetwork_properties
+        description: '{{ doc("snapchat_skadnetwork_properties") }}'
+      - name: targeting_geos
+        description: '{{ doc("snapchat_targeting_geos") }}'
+      - name: targeting_enable_targeting_expansion
+        description: '{{ doc("snapchat_targeting_enable_targeting_expansion") }}'
+      - name: targeting_auto_expansion_options
+        description: '{{ doc("snapchat_targeting_auto_expansion_options") }}'
+      - name: cap_and_exclusion_config
+        description: '{{ doc("snapchat_cap_and_exclusion_config") }}'
+      - name: daily_budget_micro
+        description: '{{ doc("snapchat_daily_budget_micro") }}'
+      - name: delivery_properties_version
+        description: '{{ doc("snapchat_delivery_properties_version") }}'
+      - name: bid_micro
+        description: '{{ doc("snapchat_bid_micro") }}'
+      - name: price_micro
+        description: '{{ doc("snapchat_price_micro") }}'
+      - name: brand_safety_config
+        description: '{{ doc("snapchat_brand_safety_config") }}'
+      - name: targeting_segments
+        description: '{{ doc("snapchat_targeting_segments") }}'
+      - name: ad_scheduling_config
+        description: '{{ doc("snapchat_ad_scheduling_config") }}'
+      - name: targeting_maid_status_spec
+        description: '{{ doc("snapchat_targeting_maid_status_spec") }}'
+      - name: measurement_provider_names
+        description: '{{ doc("snapchat_measurement_provider_names") }}'
+      - name: updated_at
+        description: '{{ doc("snapchat_updated_at") }}'
+      - name: created_at
+        description: '{{ doc("snapchat_created_at") }}'
+      - name: table_suffix
+        description: '{{ doc("snapchat_table_suffix") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("snapchat_insertion_timestamp") }}'

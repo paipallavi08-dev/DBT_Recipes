@@ -1,0 +1,237 @@
+---
+version: 2
+sources:
+  - name: raw_google_cm360
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_google_cm360', false) }}"
+    tables:
+      - name: raw_google-cm360_ad-performance_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: dt_created
+      - name: raw_google-cm360_ad-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: activity
+            data_type: string
+          - name: campaign_end_date
+            data_type: string
+          - name: placement_id
+            data_type: string
+          - name: placement_external_id
+            data_type: string
+          - name: platform_type
+            data_type: string
+          - name: placement_pixel_size
+            data_type: string
+          - name: ad_id
+            data_type: string
+          - name: activity_group
+            data_type: string
+          - name: placement
+            data_type: string
+          - name: ad
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: creative
+            data_type: string
+          - name: advertiser
+            data_type: string
+          - name: campaign_start_date
+            data_type: string
+          - name: site__cm360_
+            data_type: string
+          - name: date
+            data_type: date
+          - name: activity_group_id
+            data_type: string
+          - name: site_id__cm360_
+            data_type: string
+          - name: site_keyname
+            data_type: string
+          - name: site__site_directory_
+            data_type: string
+          - name: site_id__site_directory_
+            data_type: string
+          - name: creative_id
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: creative_type
+            data_type: string
+          - name: package_roadblock_id
+            data_type: string
+          - name: advertiser_id
+            data_type: string
+          - name: package_roadblock
+            data_type: string
+          - name: activity_id
+            data_type: string
+          - name: total_conversions
+            data_type: string
+          - name: total_interactions
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: full_screen_video_completions
+            data_type: string
+          - name: video_midpoints
+            data_type: string
+          - name: video_mid_points
+            data_type: string
+          - name: view_through_revenue
+            data_type: string
+          - name: active_view__measurable_impressions
+            data_type: string
+          - name: click_through_conversions
+            data_type: string
+          - name: video_completions
+            data_type: string
+          - name: video_views
+            data_type: string
+          - name: view_through_conversions
+            data_type: string
+          - name: video_plays
+            data_type: string
+          - name: video_third_quartile_completions
+            data_type: string
+          - name: active_view__eligible_impressions
+            data_type: string
+          - name: click_through_revenue
+            data_type: string
+          - name: active_view__viewable_impressions
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: video_first_quartile_completions
+            data_type: string
+          - name: media_cost
+            data_type: string
+          - name: total_revenue
+            data_type: string
+          - name: currency
+            data_type: string
+          - name: video_mid_points
+            data_type: string
+          - name: profile_id
+            data_type: string
+          - name: profile_name
+            data_type: string
+          - name: booked_impressions
+            data_type: string
+          - name: booked_clicks
+            data_type: string
+          - name: planned_media_cost
+            data_type: string
+          - name: booked_viewable_impressions
+            data_type: string
+
+      - name: raw_google-cm360_conversion-tag_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: dt_created
+      - name: raw_google-cm360_conversion-tag_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: activity
+            data_type: string
+          - name: campaign_end_date
+            data_type: string
+          - name: platform_type
+            data_type: string
+          - name: placement_id
+            data_type: string
+          - name: placement_external_id
+            data_type: string
+          - name: placement_pixel_size
+            data_type: string
+          - name: ad_id
+            data_type: string
+          - name: activity_group
+            data_type: string
+          - name: placement
+            data_type: string
+          - name: ad
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: creative
+            data_type: string
+          - name: advertiser
+            data_type: string
+          - name: site__cm360_
+            data_type: string
+          - name: campaign_start_date
+            data_type: string
+          - name: date
+            data_type: date
+          - name: activity_group_id
+            data_type: string
+          - name: site_id__cm360_
+            data_type: string
+          - name: site_keyname
+            data_type: string
+          - name: site__site_directory_
+            data_type: string
+          - name: site_id__site_directory_
+            data_type: string
+          - name: creative_id
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: creative_type
+            data_type: string
+          - name: advertiser_id
+            data_type: string
+          - name: activity_id
+            data_type: string
+          - name: click_through_conversions
+            data_type: string
+          - name: view_through_conversions
+            data_type: string
+          - name: total_revenue
+            data_type: string
+          - name: total_conversions
+            data_type: string
+          - name: click_through_revenue
+            data_type: string
+          - name: view_through_revenue
+            data_type: string
+          - name: profile_id
+            data_type: string
+          - name: profile_name
+            data_type: string
+          - name: currency
+            data_type: string
+      - name: raw_google-cm360_campaign-reach-and-frequency_*
+      - name: raw_google-cm360_campaign-reach-and-frequency_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: advertiser
+            data_type: string
+          - name: advertiser_id
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: campaign_start_date
+            data_type: string
+          - name: campaign_end_date
+            data_type: string
+          - name: unique_reach__average_impression_frequency
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: unique_reach__total_reach
+            data_type: string

@@ -1,0 +1,31 @@
+---
+version: 2
+models:
+  - name: stg_criteo__campaign__reach_lifetime
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: ''
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: advertiser_id
+        description: "{{ doc('criteo_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('criteo_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('criteo_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('criteo_campaign_name') }}"
+      - name: reach
+        description: "{{ doc('criteo_reach') }}"
+      - name: impressions
+        description: "{{ doc('criteo_impressions') }}"
+      - name: table_suffix
+        description: "{{ doc('criteo_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('criteo_insertion_timestamp') }}"

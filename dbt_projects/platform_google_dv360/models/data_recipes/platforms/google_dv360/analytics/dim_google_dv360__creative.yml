@@ -1,0 +1,24 @@
+---
+version: 2
+models:
+  - name: dim_google_dv360__creative
+    description: ""
+    columns:
+      - name: creative_id
+        description: "{{ doc('google_dv360_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('google_dv360_creative_name') }}"
+      - name: creative_name_harmonised
+        description: "{{ doc('google_dv360_creative_name_harmonised') }}"
+      - name: creative_height
+        description: "{{ doc('google_dv360_creative_height') }}"
+      - name: creative_width
+        description: "{{ doc('google_dv360_creative_width') }}"
+      - name: creative_size
+        description: "{{ doc('google_dv360_creative_size') }}"
+      - name: creative_type
+        description: '{{ doc("google_dv360_creative_type") }}'
+      - name: creative_max_video_duration_seconds
+        description: '{{ doc("google_dv360_creative_max_video_duration_seconds") }}'
+      - name: insertion_timestamp
+        description: "{{ doc('google_dv360_insertion_timestamp') }}"

@@ -1,0 +1,75 @@
+---
+version: 2
+models:
+  - name: fct_adform__ad_conversion
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, creative_id, site_id and currency
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('adform_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('adform_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_adform__advertiser')
+              field: advertiser_id
+              config:
+                enabled: true
+                severity: warn
+      - name: campaign_id
+        description: "{{ doc('adform_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_adform__campaign')
+              field: campaign_id
+              config:
+                enabled: true
+                severity: warn
+      - name: media_buy_id
+        description: "{{ doc('adform_media_buy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_adform__media_buy')
+              field: media_buy_id
+              config:
+                enabled: true
+                severity: warn
+      - name: creative_id
+        description: "{{ doc('adform_creative_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_adform__creative')
+              field: creative_id
+              config:
+                enabled: true
+                severity: warn
+      - name: site_id
+        description: "{{ doc('adform_site_id') }}"
+      - name: site_name
+        description: "{{ doc('adform_site_name') }}"
+      - name: conversion_id
+        description: "{{ doc('adform_conversion_id') }}"
+      - name: currency
+        description: "{{ doc('adform_campaign_currency') }}"
+      - name: conversions
+        description: "{{ doc('adform_conversions') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('adform_post_impression_conversions') }}"
+      - name: post_click_conversions
+        description: "{{ doc('adform_post_click_conversions') }}"
+      - name: post_impression_revenue
+        description: "{{ doc('adform_post_impression_revenue') }}"
+      - name: post_click_revenue
+        description: "{{ doc('adform_post_click_revenue') }}"
+      - name: revenue
+        description: "{{ doc('adform_revenue') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('adform_insertion_timestamp') }}"

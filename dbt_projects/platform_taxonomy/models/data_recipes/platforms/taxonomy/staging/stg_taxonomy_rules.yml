@@ -1,0 +1,28 @@
+---
+version: 2
+models:
+  - name: stg_taxonomy_rules
+    description: 'Staging table for taxonomy rules with data type casting and transformations'
+    columns:
+      - name: unique_identifier_key
+        description: ""
+      - name: rule_platform
+        description: "{{ doc('taxonomy_rule_platform') }}"
+      - name: rule_entity_field
+        description: "{{ doc('taxonomy_rule_entity_field') }}"
+      - name: rule_entity_id
+        description: "{{ doc('taxonomy_rule_entity_id') }}"
+      - name: rule_activity_type
+        description: "{{ doc('taxonomy_rule_activity_type') }}"
+      - name: rule_pattern
+        description: "{{ doc('taxonomy_rule_pattern') }}"
+      - name: rule_start_date
+        description: "{{ doc('taxonomy_rule_start_date') }}"
+      - name: rule_end_date
+        description: "{{ doc('taxonomy_rule_end_date') }}"
+      - name: rule_delimiter
+        description: "{{ doc('taxonomy_rule_delimiter') }}"
+      - name: table_suffix
+        description: "{{ doc('taxonomy_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('taxonomy_insertion_timestamp') }}"

@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_ias__creative
+    description: 'Dim table for IAS Creative'
+    columns:
+      - name: creative_id
+        description: "{{ doc('ias_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('ias_creative_name') }}"
+      - name: creative_name_harmonised
+        description: "{{ doc('ias_creative_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('ias_insertion_timestamp') }}"

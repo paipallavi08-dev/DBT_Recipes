@@ -1,0 +1,41 @@
+---
+version: 2
+models:
+  - name: stg_google_dv360__campaign__reach_lifetime
+    description: 'Staging model for Google DV360 campaign level reach and frequency metrics'
+    columns:
+      - name: unique_identifier_key
+        description: 'Surrogate key combining advertiser_id, campaign_id, and table_suffix'
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: advertiser_id
+        description: "{{ doc('google_dv360_advertiser_id') }}"
+      - name: partner_id
+        description: "{{ doc('google_dv360_partner_id') }}"
+      - name: campaign_id
+        description: "{{ doc('google_dv360_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('google_dv360_campaign_name') }}"
+      - name: start_date
+        description: "{{ doc('google_dv360_start_date') }}"
+      - name: end_date
+        description: "{{ doc('google_dv360_end_date') }}"
+      - name: campaign_start_date
+        description: "{{ doc('google_dv360_campaign_start_date') }}"
+      - name: campaign_end_date
+        description: "{{ doc('google_dv360_campaign_end_date') }}"
+      - name: reach
+        description: "{{ doc('google_dv360_reach') }}"
+      - name: frequency
+        description: "{{ doc('google_dv360_frequency') }}"
+      - name: impressions
+        description: "{{ doc('google_dv360_impressions') }}"
+      - name: table_suffix
+        description: "{{ doc('google_dv360_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_dv360_insertion_timestamp') }}"

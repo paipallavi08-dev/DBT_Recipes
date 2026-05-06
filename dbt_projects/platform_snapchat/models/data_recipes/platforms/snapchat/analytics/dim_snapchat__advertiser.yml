@@ -1,0 +1,22 @@
+---
+version: 2
+models:
+  - name: dim_snapchat__advertiser
+    description: 'Dimensional model for snapchat advertiser'
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('snapchat_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('snapchat_advertiser_name') }}"
+      - name: advertiser_name_harmonised
+        description: "{{ doc('snapchat_advertiser_name_harmonised') }}"
+      - name: advertiser_type
+        description: "{{ doc('snapchat_advertiser_type') }}"
+      - name: advertiser_status
+        description: "{{ doc('snapchat_advertiser_status') }}"
+      - name: advertiser_budget
+        description: '{{ doc("snapchat_advertiser_budget") }}'
+      - name: advertiser_organization_id
+        description: "{{ doc('snapchat_advertiser_organization_id') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('snapchat_insertion_timestamp') }}"

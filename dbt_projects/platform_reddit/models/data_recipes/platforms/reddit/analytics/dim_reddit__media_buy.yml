@@ -1,0 +1,20 @@
+---
+version: 2
+models:
+  - name: dim_reddit__media_buy
+    description: 'Dimensional model for reddit ads media buy'
+    columns:
+      - name: media_buy_id
+        description: '{{ doc("reddit_media_buy_id") }}'
+      - name: media_buy_name
+        description: '{{ doc("reddit_media_buy_name") }}'
+      - name: media_buy_name_harmonised
+        description: '{{ doc("reddit_media_buy_name_harmonised") }}'
+      - name: media_buy_start_date
+        description: '{{ doc("reddit_media_buy_start_date") }}'
+      - name: media_buy_end_date
+        description: '{{ doc("reddit_media_buy_end_date") }}'
+      - name: media_buy_goal_value
+        description: '{{ doc("reddit_media_buy_goal_value") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("reddit_insertion_timestamp") }}'

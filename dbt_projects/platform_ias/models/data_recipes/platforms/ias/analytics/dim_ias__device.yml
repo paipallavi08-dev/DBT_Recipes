@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+  - name: dim_ias__device
+    description: 'Dimension table for Device'
+    columns:
+      - name: device_id
+        description: "{{ doc('ias_device_id') }}"
+      - name: device_category
+        description: "{{ doc('ias_device_category') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('ias_insertion_timestamp') }}"

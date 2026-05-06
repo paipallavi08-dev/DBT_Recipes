@@ -1,0 +1,26 @@
+---
+version: 2
+models:
+  - name: dim_google_ads_youtube__creative
+    description: "Each record in this table represents dimensions for creatives."
+    columns:
+      - name: creative_id
+        description: "{{ doc('google_ads_youtube_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('google_ads_youtube_creative_name') }}"
+      - name: creative_name_harmonised
+        description: "{{ doc('google_ads_youtube_creative_name_harmonised') }}"
+      - name: creative_type
+        description: '{{ doc("google_ads_youtube_creative_type") }}'
+      - name: creative_headline
+        description: '{{ doc("google_ads_youtube_creative_headline") }}'
+      - name: creative_height
+        description: "{{ doc('google_ads_youtube_creative_height') }}"
+      - name: creative_width
+        description: "{{ doc('google_ads_youtube_creative_width') }}"
+      - name: creative_size
+        description: "{{ doc('google_ads_youtube_creative_size') }}"
+      - name: creative_label
+        description: "{{ doc('google_ads_youtube_creative_label') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_youtube_insertion_timestamp') }}"

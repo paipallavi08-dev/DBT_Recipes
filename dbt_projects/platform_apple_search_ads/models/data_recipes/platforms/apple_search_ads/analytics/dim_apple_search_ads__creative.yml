@@ -1,0 +1,18 @@
+---
+version: 2
+models:
+  - name: dim_apple_search_ads__creative
+    description: ''
+    columns:
+      - name: creative_id
+        description: "{{ doc('apple_search_ads_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('apple_search_ads_creative_name') }}"
+      - name: creative_name_harmonised
+        description: "{{ doc('apple_search_ads_creative_name_harmonised') }}"
+      - name: creative_serving_state
+        description: "{{ doc('apple_search_ads_creative_serving_state') }}"
+      - name: creative_type
+        description: "{{ doc('apple_search_ads_creative_type') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('apple_search_ads_insertion_timestamp') }}"

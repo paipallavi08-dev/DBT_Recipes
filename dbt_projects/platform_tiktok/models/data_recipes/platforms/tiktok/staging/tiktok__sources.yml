@@ -1,0 +1,345 @@
+---
+version: 2
+sources:
+  - name: raw_tiktok
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_tiktok', false) }}"
+    tables:
+      - name: raw_tiktok-ads_ad-performance_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: dt_created
+      - name: raw_tiktok-ads_reservation-ad-performance_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: dt_created
+      - name: raw_tiktok-ads_ad-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: ad_id
+            data_type: string
+          - name: ad_name
+            data_type: string
+          - name: adgroup_age_groups
+            data_type: string
+          - name: adgroup_gender
+            data_type: string
+          - name: adgroup_id
+            data_type: string
+          - name: adgroup_name
+            data_type: string
+          - name: advertiser_currency
+            data_type: string
+          - name: advertiser_id
+            data_type: string
+          - name: advertiser_name
+            data_type: string
+          - name: campaign_budget
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: stat_time_day
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: spend
+            data_type: string
+          - name: unique_custom_app_events
+            data_type: string
+          - name: video_play_actions
+            data_type: string
+          - name: video_views_p100
+            data_type: string
+          - name: video_views_p25
+            data_type: string
+          - name: video_views_p50
+            data_type: string
+          - name: video_views_p75
+            data_type: string
+          - name: video_watched_2s
+            data_type: string
+          - name: video_watched_6s
+            data_type: string
+          - name: engaged_view_15s
+            data_type: string
+          - name: likes
+            data_type: string
+          - name: comments
+            data_type: string
+          - name: follows
+            data_type: string
+          - name: shares
+            data_type: string
+          - name: engagements
+            data_type: string
+          - name: total_landing_page_view
+            data_type: string
+          - name: sales_lead
+            data_type: string
+          - name: app_install
+            data_type: string
+          - name: adgroup_optimization_event
+            data_type: string
+          - name: conversion
+            data_type: string
+          - name: total_purchase_value
+            data_type: string
+          - name: profile_visits
+            data_type: string
+          - name: cost_per_app_install
+            data_type: string
+          - name: ad_creative_video_duration
+            data_type: string
+          - name: result
+            data_type: string
+          - name: form
+            data_type: string
+          - name: onsite_form
+            data_type: string
+          - name: offline_form_events
+            data_type: string
+          - name: engaged_view
+            data_type: string
+      - name: raw_tiktok-ads_reservation-ad-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: ad_id
+            data_type: string
+          - name: ad_name
+            data_type: string
+          - name: adgroup_id
+            data_type: string
+          - name: adgroup_name
+            data_type: string
+          - name: advertiser_currency
+            data_type: string
+          - name: advertiser_id
+            data_type: string
+          - name: advertiser_name
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: stat_time_day
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: video_play_actions
+            data_type: string
+          - name: video_views_p100
+            data_type: string
+          - name: video_views_p25
+            data_type: string
+          - name: video_views_p50
+            data_type: string
+          - name: video_views_p75
+            data_type: string
+          - name: video_watched_2s
+            data_type: string
+          - name: likes
+            data_type: string
+          - name: comments
+            data_type: string
+          - name: follows
+            data_type: string
+          - name: shares
+            data_type: string
+          - name: engagements
+            data_type: string
+          - name: profile_visits
+            data_type: string
+          - name: ad_creative_video_duration
+            data_type: string
+      - name: raw_tiktok-ads_metadata-ad_*
+      - name: raw_tiktok-ads_metadata-ad_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: campaign_id
+            data_type: string
+          - name: ad_format
+            data_type: string
+          - name: ad_text
+            data_type: string
+          - name: advertiser_id
+            data_type: string
+          - name: create_time
+            data_type: string
+          - name: ad_name
+            data_type: string
+          - name: ad_id
+            data_type: string
+          - name: adgroup_id
+            data_type: string
+          - name: date
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: creative_type
+            data_type: string
+      - name: raw_tiktok-ads_metadata-ad-group_*
+      - name: raw_tiktok-ads_metadata-ad-group_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: advertiser_id
+            data_type: string
+          - name: budget
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: create_time
+            data_type: string
+          - name: schedule_start_time
+            data_type: string
+          - name: schedule_end_time
+            data_type: string
+          - name: adgroup_name
+            data_type: string
+          - name: date
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: adgroup_id
+            data_type: string
+          - name: budget_mode
+            data_type: string
+          - name: optimization_goal
+            data_type: string
+          - name: billing_event
+            data_type: string
+      - name: raw_tiktok-ads_metadata-advertiser_*
+      - name: raw_tiktok-ads_metadata-advertiser_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: advertiser_id
+            data_type: string
+          - name: status
+            data_type: string
+          - name: address
+            data_type: string
+          - name: create_time
+            data_type: string
+          - name: country
+            data_type: string
+          - name: company
+            data_type: string
+          - name: date
+            data_type: string
+          - name: name
+            data_type: string
+      - name: raw_tiktok-ads_metadata-campaign_*
+      - name: raw_tiktok-ads_metadata-campaign_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: advertiser_id
+            data_type: string
+          - name: budget
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_type
+            data_type: string
+          - name: budget_mode
+            data_type: string
+          - name: create_time
+            data_type: string
+          - name: date
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: objective
+            data_type: string
+          - name: objective_type
+            data_type: string
+      - name: raw_tiktok-ads_campaign-reach-and-frequency_*
+      - name: raw_tiktok-ads_campaign-reach-and-frequency_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: advertiser_id
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: frequency
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: reach
+            data_type: string
+
+      - name: raw_tiktok-ads_age-and-gender_*
+      - name: raw_tiktok-ads_age-and-gender_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: ad_id
+            data_type: string
+          - name: ad_name
+            data_type: string
+          - name: advertiser_id
+            data_type: string
+          - name: advertiser_name
+            data_type: string
+          - name: age
+            data_type: string
+          - name: gender
+            data_type: string
+          - name: stat_time_day
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: conversion
+            data_type: string
+          - name: conversion_rate
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: spend
+            data_type: string
+          - name: video_play_actions
+            data_type: string
+          - name: video_views_p100
+            data_type: string
+          - name: video_views_p25
+            data_type: string
+          - name: video_views_p50
+            data_type: string
+          - name: video_views_p75
+            data_type: string
+          - name: adgroup_id
+            data_type: string
+          - name: adgroup_name
+            data_type: string
+          - name: adgroup_optimization_event
+            data_type: string
+          - name: advertiser_currency
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string

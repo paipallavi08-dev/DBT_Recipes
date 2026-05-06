@@ -1,0 +1,82 @@
+---
+version: 2
+models:
+  - name: stg_linkedin__ad_conversion
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+              A unique identifier assigned to each campaign-ad interaction.
+              This key is generated based on the combination of;
+              event_date, advertiser_id, campaign_id, media_buy_id, creative_id, conversion_id, currency, campaign_targeting_criteria_included & table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('linkedin_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('linkedin_advertiser_id') }}"
+      - name: campaign_id
+        description: "{{ doc('linkedin_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('linkedin_campaign_name') }}"
+      - name: campaign_budget
+        description: "{{ doc('linkedin_campaign_budget') }}"
+      - name: campaign_category
+        description: "{{ doc('linkedin_campaign_category') }}"
+      - name: campaign_status
+        description: "{{ doc('linkedin_campaign_status') }}"
+      - name: campaign_cost_type
+        description: "{{ doc('linkedin_campaign_cost_type') }}"
+      - name: campaign_targeting_criteria_excluded
+        description: "{{ doc('linkedin_campaign_targeting_criteria_excluded') }}"
+      - name: campaign_targeting_criteria_included
+        description: "{{ doc('linkedin_campaign_targeting_criteria_included') }}"
+      - name: campaign_type
+        description: "{{ doc('linkedin_campaign_type') }}"
+      - name: campaign_start_date
+        description: "{{ doc('linkedin_campaign_start_date') }}"
+      - name: campaign_end_date
+        description: "{{ doc('linkedin_campaign_end_date') }}"
+      - name: media_buy_id
+        description: "{{ doc('linkedin_media_buy_id') }}"
+      - name: creative_id
+        description: "{{ doc('linkedin_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('linkedin_creative_name') }}"
+      - name: creative_type
+        description: "{{ doc('linkedin_creative_type') }}"
+      - name: creative_text_uri
+        description: "{{ doc('linkedin_creative_text_uri') }}"
+      - name: creative_click_url
+        description: "{{ doc('linkedin_creative_click_url') }}"
+      - name: creative_image
+        description: "{{ doc('linkedin_creative_image') }}"
+      - name: conversion_id
+        description: "{{ doc('linkedin_conversion_id') }}"
+      - name: conversion_name
+        description: "{{ doc('linkedin_conversion_name') }}"
+      - name: conversion_category
+        description: "{{ doc('linkedin_conversion_category') }}"
+      - name: currency
+        description: "{{ doc('linkedin_currency') }}"
+      - name: post_click_conversions
+        description: "{{ doc('linkedin_post_click_conversions') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('linkedin_post_impression_conversions') }}"
+      - name: revenue
+        description: "{{ doc('linkedin_revenue') }}"
+      - name: conversions
+        description: "{{ doc('linkedin_conversions') }}"
+      - name: social_post_reactions
+        description: "{{ doc('linkedin_social_post_reactions') }}"
+      - name: lead_form_opens
+        description: "{{ doc('linkedin_lead_form_opens') }}"
+      - name: table_suffix
+        description: "{{ doc('linkedin_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('linkedin_insertion_timestamp') }}"

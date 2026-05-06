@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_microsoft_ads__keyword
+    description: ''
+    columns:
+      - name: keyword_id
+        description: "{{ doc('microsoft_keyword_id') }}"
+      - name: keyword_name
+        description: "{{ doc('microsoft_keyword_name') }}"
+      - name: keyword_status
+        description: "{{ doc('microsoft_keyword_status') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('microsoft_insertion_timestamp') }}"

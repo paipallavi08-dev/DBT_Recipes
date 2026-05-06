@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_microsoft_ads__device
+    description: 'Dimension table for Microsoft Device'
+    columns:
+      - name: device_id
+        description: "{{ doc('microsoft_device_id') }}"
+      - name: device_category
+        description: "{{ doc('microsoft_device_category') }}"
+      - name: device_category_harmonised
+        description: "{{ doc('microsoft_device_category_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('microsoft_insertion_timestamp') }}"

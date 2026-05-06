@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+  - name: dim_site_serve__site
+    description: 'Dimensional model for site serve sites'
+    columns:
+      - name: site_id
+        description: '{{ doc("site_serve_site_id") }}'
+      - name: site_name
+        description: '{{ doc("site_serve_site_name") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("site_serve_insertion_timestamp") }}'

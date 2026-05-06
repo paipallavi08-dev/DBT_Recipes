@@ -1,0 +1,116 @@
+---
+version: 2
+models:
+  - name: stg_ias__adgroup__verification
+    description: 'Staging model for IAS Performance'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, media_buy_format, dsp_campaign_id,
+          dsp_placement_line_item_id, dsp_id, dsp_publisher_id, exchange_id, site_id,
+          ad_server_placement_id, environment, external_id, deal_pmp_id, device_id, and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("ias_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("ias_advertiser_id") }}'
+      - name: advertiser_name
+        description: '{{ doc("ias_advertiser_name") }}'
+      - name: campaign_id
+        description: '{{ doc("ias_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("ias_campaign_name") }}'
+      - name: campaign_start_date
+        description: '{{ doc("ias_campaign_start_date") }}'
+      - name: campaign_end_date
+        description: '{{ doc("ias_campaign_end_date") }}'
+      - name: media_buy_id
+        description: '{{ doc("ias_media_buy_id") }}'
+      - name: media_buy_name
+        description: '{{ doc("ias_media_buy_name") }}'
+      - name: media_buy_format
+        description: '{{ doc("ias_media_buy_format") }}'
+      - name: dsp_id
+        description: '{{ doc("ias_dsp_id") }}'
+      - name: dsp_name
+        description: '{{ doc("ias_dsp_name") }}'
+      - name: dsp_campaign_id
+        description: '{{ doc("ias_dsp_campaign_id") }}'
+      - name: dsp_campaign_name
+        description: '{{ doc("ias_dsp_campaign_name") }}'
+      - name: dsp_placement_line_item_id
+        description: '{{ doc("ias_dsp_placement_line_item_id") }}'
+      - name: dsp_placement_line_item_name
+        description: '{{ doc("ias_dsp_placement_line_item_name") }}'
+      - name: dsp_publisher_id
+        description: '{{ doc("ias_dsp_publisher_id") }}'
+      - name: dsp_publisher_name
+        description: '{{ doc("ias_dsp_publisher_name") }}'
+      - name: exchange_id
+        description: '{{ doc("ias_exchange_id") }}'
+      - name: exchange_name
+        description: '{{ doc("ias_exchange_name") }}'
+      - name: ad_server_placement_id
+        description: '{{ doc("ias_ad_server_placement_id") }}'
+      - name: device_id
+        description: '{{ doc("ias_device_id") }}'
+      - name: device_category
+        description: '{{ doc("ias_device_category") }}'
+      - name: environment
+        description: '{{ doc("ias_environment") }}'
+      - name: external_id
+        description: '{{ doc("ias_external_id") }}'
+      - name: deal_pmp_id
+        description: '{{ doc("ias_deal_pmp_id") }}'
+      - name: deal_pmp_name
+        description: '{{ doc("ias_deal_pmp_name") }}'
+      - name: site_id
+        description: '{{ doc("ias_site_id") }}'
+      - name: site_name
+        description: '{{ doc("ias_site_name") }}'
+      - name: tracked_ads
+        description: '{{ doc("ias_tracked_ads") }}'
+      - name: measured_ads
+        description: '{{ doc("ias_measured_ads") }}'
+      - name: eligible_ads_for_brand_safety
+        description: '{{ doc("ias_eligible_ads_for_brand_safety") }}'
+      - name: eligible_ads_for_quality_impressions
+        description: '{{ doc("ias_eligible_ads_for_quality_impressions") }}'
+      - name: passed_ads
+        description: '{{ doc("ias_passed_ads") }}'
+      - name: quality_impressions
+        description: '{{ doc("ias_quality_impressions") }}'
+      - name: impressions_viewable
+        description: '{{ doc("ias_impressions_viewable") }}'
+      - name: out_of_geo_ads
+        description: '{{ doc("ias_out_of_geo_ads") }}'
+      - name: eligible_ads_for_invalid_traffic_detection
+        description: '{{ doc("ias_eligible_ads_for_invalid_traffic_detection") }}'
+      - name: valid_traffic
+        description: '{{ doc("ias_valid_traffic") }}'
+      - name: brand_suitability_blocked_ads
+        description: '{{ doc("ias_brand_suitability_blocked_ads") }}'
+      - name: invalid_traffic_ads
+        description: '{{ doc("ias_invalid_traffic_ads") }}'
+      - name: general_invalid_traffic_givt_ads
+        description: '{{ doc("ias_general_invalid_traffic_givt_ads") }}'
+      - name: hidden_ads_sivt
+        description: '{{ doc("ias_hidden_ads_sivt") }}'
+      - name: invalid_traffic
+        description: '{{ doc("ias_invalid_traffic") }}'
+      - name: invalid_traffic_rate
+        description: '{{ doc("ias_invalid_traffic_rate") }}'
+      - name: brand_suitabilty_failed_ads
+        description: '{{ doc("ias_brand_suitabilty_failed_ads") }}'
+      - name: measured_impressions
+        description: '{{ doc("ias_measured_impressions") }}'
+      - name: impressions
+        description: '{{ doc("ias_impressions") }}'
+      - name: table_suffix
+        description: '{{ doc("ias_table_suffix") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("ias_insertion_timestamp") }}'

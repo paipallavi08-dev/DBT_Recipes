@@ -1,0 +1,92 @@
+---
+version: 2
+models:
+  - name: stg_google_ads__keyword
+    description: "Each record in this table represents the daily performance at the media buy level for keywords."
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, exchange_id, device_id, advertiser_id, campaign_id, media_buy_id, keyword_id and table_suffix
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('google_ads_event_date') }}"
+      - name: exchange_id
+        description: "{{ doc('google_ads_exchange_id') }}"
+      - name: exchange_name
+        description: "{{ doc('google_ads_exchange_name') }}"
+      - name: device_id
+        description: "{{ doc('google_ads_device_id') }}"
+      - name: device_category
+        description: "{{ doc('google_ads_device_category') }}"
+      - name: advertiser_id
+        description: "{{ doc('google_ads_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('google_ads_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('google_ads_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('google_ads_campaign_name') }}"
+      - name: media_buy_id
+        description: "{{ doc('google_ads_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('google_ads_media_buy_name') }}"
+      - name: media_buy_type
+        description: "{{ doc('google_ads_media_buy_type') }}"
+      - name: keyword_id
+        description: "{{ doc('google_ads_keyword_id') }}"
+      - name: keyword_name
+        description: "{{ doc('google_ads_keyword_name') }}"
+      - name: keyword_status
+        description: "{{ doc('google_ads_keyword_status') }}"
+      - name: keyword_type
+        description: "{{ doc('google_ads_keyword_type') }}"
+      - name: keyword_quality_score
+        description: "{{ doc('google_ads_keyword_quality_score') }}"
+      - name: keyword_match_type
+        description: "{{ doc('google_ads_keyword_match_type') }}"
+      - name: landing_page_experience
+        description: "{{ doc('google_ads_landing_page_experience') }}"
+      - name: currency
+        description: "{{ doc('google_ads_currency') }}"
+      - name: costs
+        description: "{{ doc('google_ads_costs') }}"
+      - name: clicks
+        description: "{{ doc('google_ads_clicks') }}"
+      - name: impressions
+        description: "{{ doc('google_ads_impressions') }}"
+      - name: impressions_viewable
+        description: "{{ doc('google_ads_impressions_viewable') }}"
+      - name: gmail_clicks_to_website
+        description: "{{ doc('google_ads_gmail_clicks_to_website') }}"
+      - name: gmail_forwards
+        description: "{{ doc('google_ads_gmail_forwards') }}"
+      - name: gmail_saves
+        description: "{{ doc('google_ads_gmail_saves') }}"
+      - name: video_views
+        description: "{{ doc('google_ads_video_views') }}"
+      - name: conversions
+        description: "{{ doc('google_ads_conversions') }}"
+      - name: conversions_value
+        description: "{{ doc('google_ads_conversions_value') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('google_ads_post_impression_conversions') }}"
+      - name: search_impression_share
+        description: "{{ doc('google_ads_search_impression_share') }}"
+      - name: search_lost_impression_share_rank
+        description: "{{ doc('google_ads_search_lost_impression_share_rank') }}"
+      - name: search_lost_top_impression_share_budget
+        description: "{{ doc('google_ads_search_lost_top_impression_share_budget') }}"
+      - name: search_lost_absolute_top_impression_share_budget
+        description: "{{ doc('google_ads_search_lost_absolute_top_impression_share_budget') }}"
+      - name: table_suffix
+        description: "{{ doc('google_ads_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_insertion_timestamp') }}"

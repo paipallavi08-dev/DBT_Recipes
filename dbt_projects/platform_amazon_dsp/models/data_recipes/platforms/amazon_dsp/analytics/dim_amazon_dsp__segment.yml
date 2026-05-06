@@ -1,0 +1,16 @@
+---
+version: 2
+models:
+  - name: dim_amazon_dsp__segment
+    description: 'Dimension table for Amazon DSP segment'
+    columns:
+      - name: segment_id
+        description: "{{ doc('amazon_dsp_segment_id') }}"
+      - name: segment_name
+        description: "{{ doc('amazon_dsp_segment_name') }}"
+      - name: segment_source
+        description: "{{ doc('amazon_dsp_segment_source') }}"
+      - name: segment_class_code
+        description: "{{ doc('amazon_dsp_segment_class_code') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('amazon_dsp_insertion_timestamp') }}"

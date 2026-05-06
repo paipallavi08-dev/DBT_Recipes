@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+  - name: dim_amazon_dsp__device
+    description: 'Dimension table for Amazon DSP Device'
+    columns:
+      - name: device_id
+        description: "{{ doc('amazon_dsp_device_id') }}"
+      - name: device_category
+        description: "{{ doc('amazon_dsp_device_category') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('amazon_dsp_insertion_timestamp') }}"

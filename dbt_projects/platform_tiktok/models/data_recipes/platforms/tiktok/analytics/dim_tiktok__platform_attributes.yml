@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_tiktok__platform_attributes
+    description: ''
+    columns:
+      - name: platform_attributes_id
+        description: "{{ doc('tiktok_platform_attributes_id') }}"
+      - name: age
+        description: "{{ doc('tiktok_age') }}"
+      - name: gender
+        description: "{{ doc('tiktok_gender') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('tiktok_insertion_timestamp') }}"

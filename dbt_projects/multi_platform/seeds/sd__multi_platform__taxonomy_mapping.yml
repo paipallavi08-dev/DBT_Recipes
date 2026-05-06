@@ -1,0 +1,8 @@
+---
+version: 2
+seeds:
+  - name: "sd__multi_platform__taxonomy_mapping"
+    config:
+      enabled: true
+      tags: ["multi_platform", "taxonomy", "resource"]
+      schema: "seeds"

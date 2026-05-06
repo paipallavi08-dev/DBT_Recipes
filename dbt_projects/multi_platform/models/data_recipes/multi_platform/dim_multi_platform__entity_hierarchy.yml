@@ -1,0 +1,53 @@
+---
+version: 2
+models:
+  - name: dim_multi_platform__entity_hierarchy
+    description: ''
+    columns:
+      - name: entity_hierarchy_id
+        description: "{{ doc('multi_platform_entity_hierarchy_id') }}"
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: platform_id
+        description: "{{ doc('multi_platform_platform_id') }}"
+      - name: platform
+        description: "{{ doc('multi_platform_platform') }}"
+      - name: advertiser_id
+        description: "{{ doc('multi_platform_advertiser_id') }}"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: advertiser_name
+        description: "{{ doc('multi_platform_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('multi_platform_campaign_id') }}"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: campaign_name
+        description: "{{ doc('multi_platform_campaign_name') }}"
+      - name: media_buy_id
+        description: "{{ doc('multi_platform_media_buy_id') }}"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: media_buy_name
+        description: "{{ doc('multi_platform_media_buy_name') }}"
+      - name: creative_id
+        description: "{{ doc('multi_platform_creative_id') }}"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: creative_name
+        description: "{{ doc('multi_platform_creative_name') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('multi_platform_insertion_timestamp') }}"

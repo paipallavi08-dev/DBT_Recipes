@@ -1,0 +1,42 @@
+---
+version: 2
+models:
+  - name: stg_google_dv360_youtube__adgroup__youtube_ad_type
+    description: 'Staging model for Google DV360 Youtube ad type data'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier key generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, youtube_ad_type, and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("google_dv360_youtube_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("google_dv360_youtube_advertiser_id") }}'
+      - name: advertiser_name
+        description: '{{ doc("google_dv360_youtube_advertiser_name") }}'
+      - name: campaign_id
+        description: '{{ doc("google_dv360_youtube_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("google_dv360_youtube_campaign_name") }}'
+      - name: campaign_partner_id
+        description: '{{ doc("google_dv360_youtube_campaign_partner_id") }}'
+      - name: campaign_partner_name
+        description: '{{ doc("google_dv360_youtube_campaign_partner_name") }}'
+      - name: media_buy_id
+        description: '{{ doc("google_dv360_youtube_media_buy_id") }}'
+      - name: media_buy_name
+        description: '{{ doc("google_dv360_youtube_media_buy_name") }}'
+      - name: youtube_ad_type
+        description: '{{ doc("google_dv360_youtube_ad_type") }}'
+      - name: clicks
+        description: '{{ doc("google_dv360_youtube_clicks") }}'
+      - name: impressions
+        description: '{{ doc("google_dv360_youtube_impressions") }}'
+      - name: table_suffix
+        description: '{{ doc("google_dv360_youtube_table_suffix") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("google_dv360_youtube_insertion_timestamp") }}'

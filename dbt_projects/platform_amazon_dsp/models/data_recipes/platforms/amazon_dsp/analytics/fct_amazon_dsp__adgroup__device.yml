@@ -1,0 +1,81 @@
+---
+version: 2
+models:
+  - name: fct_amazon_dsp__adgroup__device
+    description: 'Fact model for Amazon DSP device'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, device_id,
+          environment_name, and currency.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('amazon_dsp_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('amazon_dsp_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_amazon_dsp__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+      - name: campaign_id
+        description: "{{ doc('amazon_dsp_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_amazon_dsp__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+      - name: media_buy_id
+        description: "{{ doc('amazon_dsp_media_buy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_amazon_dsp__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+      - name: device_id
+        description: "{{ doc('amazon_dsp_device_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_amazon_dsp__device')
+              field: device_id
+              config:
+                severity: warn
+      - name: environment_name
+        description: "{{ doc('amazon_dsp_environment_name') }}"
+      - name: currency
+        description: "{{ doc('amazon_dsp_currency') }}"
+      - name: costs
+        description: "{{ doc('amazon_dsp_costs') }}"
+      - name: agency_fee
+        description: "{{ doc('amazon_dsp_agency_fee') }}"
+      - name: cpm
+        description: "{{ doc('amazon_dsp_cpm') }}"
+      - name: clicks
+        description: '{{ doc("amazon_dsp_clicks") }}'
+      - name: impressions
+        description: "{{ doc('amazon_dsp_impressions') }}"
+      - name: impressions_viewable
+        description: "{{ doc('amazon_dsp_impressions_viewable') }}"
+      - name: video_completions_25_perc
+        description: '{{ doc("amazon_dsp_video_completions_25_perc") }}'
+      - name: video_completions_50_perc
+        description: '{{ doc("amazon_dsp_video_completions_50_perc") }}'
+      - name: video_completions_75_perc
+        description: '{{ doc("amazon_dsp_video_completions_75_perc") }}'
+      - name: video_completions
+        description: '{{ doc("amazon_dsp_video_completions") }}'
+      - name: conversions
+        description: "{{ doc('amazon_dsp_conversions') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('amazon_dsp_insertion_timestamp') }}"

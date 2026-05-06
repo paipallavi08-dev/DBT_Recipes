@@ -1,0 +1,313 @@
+---
+version: 2
+sources:
+  - name: raw_amazon_dsp
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_amazon_dsp', false) }}"
+    tables:
+      - name: raw_amazon-dsp_ad-performance_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: date
+      - name: raw_amazon-dsp_ad-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: advertiserid
+            data_type: string
+          - name: advertisername
+            data_type: string
+          - name: orderid
+            data_type: string
+          - name: ordername
+            data_type: string
+          - name: orderstartdate
+            data_type: string
+          - name: orderenddate
+            data_type: string
+          - name: orderbudget
+            data_type: string
+          - name: ordercurrency
+            data_type: string
+          - name: orderexternalid
+            data_type: string
+          - name: lineitemid
+            data_type: string
+          - name: lineitemname
+            data_type: string
+          - name: lineitemstartdate
+            data_type: string
+          - name: lineitemenddate
+            data_type: string
+          - name: lineitembudget
+            data_type: string
+          - name: lineitemexternalid
+            data_type: string
+          - name: creativeid
+            data_type: string
+          - name: creativename
+            data_type: string
+          - name: creativesize
+            data_type: string
+          - name: creativetype
+            data_type: string
+          - name: ordercurrency
+            data_type: string
+          - name: date
+            data_type: date
+          - name: totalcost
+            data_type: string
+          - name: invalidclickthroughs
+            data_type: string
+          - name: grossclickthroughs
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: lead
+            data_type: string
+          - name: leadclicks
+            data_type: string
+          - name: leadviews
+            data_type: string
+          - name: detailpageviews
+            data_type: string
+          - name: detailpageviewclicks
+            data_type: string
+          - name: detailPageViewViews
+            data_type: string
+          - name: videoadfirstquartile
+            data_type: string
+          - name: videoadthirdquartile
+            data_type: string
+          - name: videoadmidpoint
+            data_type: string
+          - name: videoadcomplete
+            data_type: string
+          - name: videoadstart
+            data_type: string
+          - name: videoadpause
+            data_type: string
+          - name: videoadunmute
+            data_type: string
+          - name: videoadmute
+            data_type: string
+          - name: totalsales
+            data_type: string
+          - name: agencyfee
+            data_type: string
+          - name: measurableimpressions
+            data_type: string
+          - name: leadvaluesum
+            data_type: string
+          - name: viewableimpressions
+            data_type: string
+          - name: lineitemtype
+            data_type: string
+          - name: ecpm
+            data_type: string
+          - name: purchases
+            data_type: string
+          - name: audioadviews
+            data_type: string
+          - name: amazondspconsolefee
+            data_type: string
+
+      - name: raw_amazon-dsp_technology-report_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: date
+      - name: raw_amazon-dsp_technology-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: advertiserid
+            data_type: string
+          - name: advertisername
+            data_type: string
+          - name: orderid
+            data_type: string
+          - name: ordername
+            data_type: string
+          - name: lineitemid
+            data_type: string
+          - name: lineitemname
+            data_type: string
+          - name: devicename
+            data_type: string
+          - name: ordercurrency
+            data_type: string
+          - name: environmentname
+            data_type: string
+          - name: date
+            data_type: date
+          - name: totalcost
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: videoadfirstquartile
+            data_type: string
+          - name: videoadthirdquartile
+            data_type: string
+          - name: videoadmidpoint
+            data_type: string
+          - name: videoadcomplete
+            data_type: string
+          - name: agencyfee
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: viewableimpressions
+            data_type: string
+          - name: ecpm
+            data_type: string
+          - name: offamazonconversions
+            data_type: string
+      - name: raw_amazon-dsp_audience-report_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: date
+      - name: raw_amazon-dsp_audience-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: advertiserid
+            data_type: string
+          - name: advertisername
+            data_type: string
+          - name: orderid
+            data_type: string
+          - name: ordername
+            data_type: string
+          - name: lineitemid
+            data_type: string
+          - name: lineitemname
+            data_type: string
+          - name: segmentid
+            data_type: string
+          - name: segmentname
+            data_type: string
+          - name: segmentsource
+            data_type: string
+          - name: date
+            data_type: date
+          - name: segmentclasscode
+            data_type: string
+          - name: segmentmarketplaceid
+            data_type: string
+          - name: targetingmethod
+            data_type: string
+          - name: totalcost
+            data_type: string
+          - name: ecpm
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: videoadfirstquartile
+            data_type: string
+          - name: videoadthirdquartile
+            data_type: string
+          - name: videoadmidpoint
+            data_type: string
+          - name: offamazonconversions
+            data_type: string
+      - name: raw_amazon-dsp_inventory-report_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: date
+      - name: raw_amazon-dsp_inventory-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: advertiserid
+            data_type: string
+          - name: advertisername
+            data_type: string
+          - name: orderid
+            data_type: string
+          - name: ordername
+            data_type: string
+          - name: lineitemid
+            data_type: string
+          - name: lineitemname
+            data_type: string
+          - name: lineitemstartdate
+            data_type: string
+          - name: lineitemenddate
+            data_type: string
+          - name: lineitembudget
+            data_type: string
+          - name: lineitemexternalid
+            data_type: string
+          - name: creativeid
+            data_type: string
+          - name: creativename
+            data_type: string
+          - name: creativesize
+            data_type: string
+          - name: creativetype
+            data_type: string
+          - name: ordercurrency
+            data_type: string
+          - name: supplysource
+            data_type: string
+          - name: placement
+            data_type: string
+          - name: placementsize
+            data_type: string
+          - name: site
+            data_type: string
+          - name: date
+            data_type: date
+          - name: totalcost
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: measurableimpressions
+            data_type: string
+          - name: viewableimpressions
+            data_type: string
+          - name: leadvaluesum
+            data_type: string
+          - name: videoadfirstquartile
+            data_type: string
+          - name: videoadthirdquartile
+            data_type: string
+          - name: videoadmidpoint
+            data_type: string
+          - name: videoadcomplete
+            data_type: string
+          - name: videoadstart
+            data_type: string
+          - name: videoadpause
+            data_type: string
+          - name: videoadunmute
+            data_type: string
+          - name: videoadmute
+            data_type: string
+          - name: totalsales
+            data_type: string
+          - name: agencyfee
+            data_type: string
+          - name: ecpm
+            data_type: string
+          - name: amazondspconsolefee
+            data_type: string
+          - name: offamazonconversions
+            data_type: string

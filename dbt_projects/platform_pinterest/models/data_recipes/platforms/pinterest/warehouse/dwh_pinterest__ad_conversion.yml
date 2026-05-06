@@ -1,0 +1,46 @@
+---
+version: 2
+models:
+  - name: dwh_pinterest__ad_conversion
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+              A unique identifier assigned to each campaign-ad interaction.
+              This key is generated based on the combination of;
+              event_date, advertiser_id, campaign_id, media_buy_id, creative_id and conversion_id.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('pinterest_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('pinterest_advertiser_id') }}"
+      - name: campaign_id
+        description: "{{ doc('pinterest_campaign_id') }}"
+      - name: media_buy_id
+        description: "{{ doc('pinterest_media_buy_id') }}"
+      - name: creative_id
+        description: "{{ doc('pinterest_creative_id') }}"
+      - name: conversion_id
+        description: >
+          A unique identifier for conversions, generated using a hash of the conversion_name.
+          Defaults to a hashed empty string if the conversion_name is missing.
+      - name: conversion_name
+        description: "{{ doc('pinterest_conversion_name') }}"
+      - name: conversion_category
+        description: "{{ doc('pinterest_conversion_category') }}"
+      - name: post_click_conversions
+        description: "{{ doc('pinterest_post_click_conversions') }}"
+      - name: post_view_conversions
+        description: "{{ doc('pinterest_post_view_conversions') }}"
+      - name: post_click_revenue
+        description: "{{ doc('pinterest_post_click_revenue') }}"
+      - name: post_view_revenue
+        description: "{{ doc('pinterest_post_view_revenue') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('pinterest_insertion_timestamp') }}"

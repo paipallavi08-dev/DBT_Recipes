@@ -1,0 +1,23 @@
+---
+version: 2
+models:
+  - name: fct_xandr__insertion_order__reach_lifetime
+    description: 'Analytics model for Xandr insertion order level reach and frequency metrics with deduplication'
+    columns:
+      - name: insertion_order_id
+        description: "{{ doc('xandr_insertion_order_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_xandr__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+                enabled: true
+      - name: reach
+        description: "{{ doc('xandr_reach') }}"
+      - name: frequency
+        description: "{{ doc('xandr_frequency') }}"
+      - name: impressions
+        description: "{{ doc('xandr_impressions') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('xandr_insertion_timestamp') }}"

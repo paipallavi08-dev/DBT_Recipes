@@ -1,0 +1,21 @@
+---
+version: 2
+models:
+  - name: dim_multi_platform__device
+    description: 'Dimension table for multi platform device'
+    columns:
+      - name: device_id
+        description: "{{ doc('multi_platform_device_id') }}"
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: device_category
+        description: "{{ doc('multi_platform_device_category') }}"
+      - name: device_category_harmonised
+        description: "{{ doc('multi_platform_device_category_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('multi_platform_insertion_timestamp') }}"

@@ -1,0 +1,71 @@
+---
+version: 2
+models:
+  - name: fct_microsoft_ads__adgroup__age_gender
+    description: 'Analytics fact table for Microsoft Ads ad group level performance broken down by age and gender demographics.
+      Contains performance metrics at the ad group granularity with age and gender breakdown.'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each age and gender demographic conversion.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id and platform_attributes_id.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('microsoft_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('microsoft_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_microsoft_ads__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+                enabled: true
+      - name: campaign_id
+        description: "{{ doc('microsoft_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_microsoft_ads__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+                enabled: true
+      - name: media_buy_id
+        description: "{{ doc('microsoft_media_buy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_microsoft_ads__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+                enabled: true
+      - name: platform_attributes_id
+        description: "{{ doc('microsoft_platform_attributes_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_microsoft_ads__platform_attributes')
+              field: platform_attributes_id
+              config:
+                enabled: true
+                severity: warn
+      - name: currency
+        description: "{{ doc('microsoft_currency') }}"
+      - name: costs
+        description: "{{ doc('microsoft_costs') }}"
+      - name: revenue
+        description: "{{ doc('microsoft_revenue') }}"
+      - name: clicks
+        description: "{{ doc('microsoft_clicks') }}"
+      - name: impressions
+        description: "{{ doc('microsoft_impressions') }}"
+      - name: conversions
+        description: "{{ doc('microsoft_conversions') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('microsoft_insertion_timestamp') }}"

@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_apple_search_ads__advertiser
+    description: ''
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('apple_search_ads_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('apple_search_ads_advertiser_name') }}"
+      - name: advertiser_name_harmonised
+        description: "{{ doc('apple_search_ads_advertiser_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('apple_search_ads_insertion_timestamp') }}"

@@ -1,0 +1,63 @@
+---
+version: 2
+sources:
+  - name: raw_teads
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_teads', false) }}"
+    tables:
+      - name: raw_teads-ads_standard-report_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: dt_created
+      - name: raw_teads-ads_standard-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: day
+              data_type: date
+        columns:
+          - name: day
+            data_type: date
+          - name: advertiser_id
+            data_type: string
+          - name: advertiser_name
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: campaign_currency
+            data_type: string
+          - name: seat_id
+            data_type: string
+          - name: seat_name
+            data_type: string
+          - name: line_item_id
+            data_type: string
+          - name: line_item_name
+            data_type: string
+          - name: creative_id
+            data_type: string
+          - name: creative_name
+            data_type: string
+          - name: budget_spent_currency
+            data_type: string
+          - name: budget_delivered_total_ad_cost
+            data_type: string
+          - name: budget_delivered
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: moat___valid_and_viewable_impressions
+            data_type: string
+          - name: video_starts
+            data_type: string
+          - name: fee
+            data_type: string
+          - name: budget_spent
+            data_type: string
+          - name: video_completes
+            data_type: string

@@ -1,0 +1,32 @@
+---
+version: 2
+models:
+  - name: fct_snapchat__campaign__reach_lifetime
+    description: ''
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('snapchat_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_snapchat__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+                enabled: true
+      - name: campaign_id
+        description: "{{ doc('snapchat_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_snapchat__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+                enabled: true
+      - name: reach
+        description: "{{ doc('snapchat_reach') }}"
+      - name: frequency
+        description: "{{ doc('snapchat_frequency') }}"
+      - name: impressions
+        description: "{{ doc('snapchat_impressions') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('snapchat_insertion_timestamp') }}"

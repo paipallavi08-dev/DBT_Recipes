@@ -1,0 +1,61 @@
+---
+version: 2
+models:
+  - name: stg_twitter_ads__ad__gender
+    description: 'Staging model for Twitter Ads gender demographics at ad level'
+    columns:
+      - name: unique_identifier_key
+        description: ''
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("twitter_ads_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("twitter_ads_advertiser_id") }}'
+      - name: advertiser_name
+        description: '{{ doc("twitter_ads_advertiser_name") }}'
+      - name: campaign_id
+        description: '{{ doc("twitter_ads_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("twitter_ads_campaign_name") }}'
+      - name: media_buy_id
+        description: '{{ doc("twitter_ads_media_buy_id") }}'
+      - name: media_buy_name
+        description: '{{ doc("twitter_ads_media_buy_name") }}'
+      - name: creative_id
+        description: '{{ doc("twitter_ads_creative_id") }}'
+      - name: creative_name
+        description: '{{ doc("twitter_ads_creative_name") }}'
+      - name: platform_attributes_id
+        description: '{{ doc("twitter_ads_platform_attributes_id") }}'
+      - name: gender
+        description: '{{ doc("twitter_ads_gender") }}'
+      - name: segment_name
+        description: '{{ doc("twitter_ads_segment_name") }}'
+      - name: currency
+        description: '{{ doc("twitter_ads_currency") }}'
+      - name: costs
+        description: '{{ doc("twitter_ads_costs") }}'
+      - name: clicks
+        description: '{{ doc("twitter_ads_clicks") }}'
+      - name: impressions
+        description: '{{ doc("twitter_ads_impressions") }}'
+      - name: video_completions_25_perc
+        description: '{{ doc("twitter_ads_video_completions_25_perc") }}'
+      - name: video_completions_50_perc
+        description: '{{ doc("twitter_ads_video_completions_50_perc") }}'
+      - name: video_completions_75_perc
+        description: '{{ doc("twitter_ads_video_completions_75_perc") }}'
+      - name: video_completions
+        description: '{{ doc("twitter_ads_video_completions") }}'
+      - name: video_views
+        description: '{{ doc("twitter_ads_video_views") }}'
+      - name: table_suffix
+        description: '{{ doc("twitter_ads_table_suffix") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("twitter_ads_insertion_timestamp") }}'

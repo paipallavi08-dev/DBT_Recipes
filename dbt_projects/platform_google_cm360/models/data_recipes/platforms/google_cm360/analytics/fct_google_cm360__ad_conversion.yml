@@ -1,0 +1,85 @@
+---
+version: 2
+models:
+  - name: fct_google_cm360__ad_conversion
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, creative_id, conversion_id
+          and device_id
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: entity_hierarchy_id
+        description: "{{ doc('google_cm360_entity_hierarchy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_cm360__entity_hierarchy')
+              field: entity_hierarchy_id
+              config:
+                enabled: true
+                severity: warn
+      - name: event_date
+        description: '{{ doc("google_cm360_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("google_cm360_advertiser_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_google_cm360__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+      - name: campaign_id
+        description: '{{ doc("google_cm360_campaign_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_google_cm360__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+      - name: media_buy_id
+        description: '{{ doc("google_cm360_media_buy_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_google_cm360__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+      - name: creative_id
+        description: '{{ doc("google_cm360_creative_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_google_cm360__creative')
+              field: creative_id
+              config:
+                severity: warn
+      - name: conversion_id
+        description: '{{ doc("google_cm360_conversion_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_google_cm360__conversion')
+              field: conversion_id
+              config:
+                severity: warn
+      - name: device_id
+        description: '{{ doc("google_cm360_device_id") }}'
+      - name: currency
+        description: '{{ doc("google_cm360_currency") }}'
+      - name: conversions
+        description: '{{ doc("google_cm360_conversions") }}'
+      - name: revenue
+        description: '{{ doc("google_cm360_revenue") }}'
+      - name: post_impression_conversions
+        description: '{{ doc("google_cm360_post_impression_conversions") }}'
+      - name: post_impression_revenue
+        description: '{{ doc("google_cm360_post_impression_revenue") }}'
+      - name: post_click_conversions
+        description: '{{ doc("google_cm360_post_click_conversions") }}'
+      - name: post_click_revenue
+        description: '{{ doc("google_cm360_post_click_revenue") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("google_cm360_insertion_timestamp") }}'

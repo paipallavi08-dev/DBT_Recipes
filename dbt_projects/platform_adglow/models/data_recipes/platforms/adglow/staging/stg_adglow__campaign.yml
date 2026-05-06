@@ -1,0 +1,35 @@
+---
+version: 2
+models:
+  - name: stg_adglow__campaign
+    description: 'Staging model for Adglow campaign data'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign record.
+          This key is generated based on the combination of;
+          advertiser_id, campaign_id and table_suffix
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: "The date when the data was extracted"
+      - name: start_date
+        description: "The start date of the campaign"
+      - name: end_date
+        description: "The end date of the campaign"
+      - name: campaign_id
+        description: "The unique identifier for the campaign"
+      - name: campaign_name
+        description: "The name of the campaign"
+      - name: campaign_status
+        description: "The current status of the campaign"
+      - name: advertiser_name
+        description: "The name of the account associated with the campaign"
+      - name: advertiser_id
+        description: "The id of the account associated with the campaign"
+      - name: table_suffix
+        description: "The suffix of the source table"
+      - name: insertion_timestamp
+        description: "The timestamp when this record was inserted"

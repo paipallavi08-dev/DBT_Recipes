@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_gemius__site
+    description: "Dimension table for site"
+    columns:
+      - name: site_id
+        description: "{{ doc('gemius_site_id') }}"
+      - name: site_name
+        description: "{{ doc('gemius_site_name') }}"
+      - name: site_name_harmonised
+        description: "{{ doc('gemius_site_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('gemius_insertion_timestamp') }}"

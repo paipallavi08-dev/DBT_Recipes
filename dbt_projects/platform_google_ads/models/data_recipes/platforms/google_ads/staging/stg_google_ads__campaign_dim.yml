@@ -1,0 +1,49 @@
+---
+version: 2
+models:
+  - name: stg_google_ads__campaign_dim
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          exchange_id, device_id, advertiser_id, campaign_id and table_suffix
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: exchange_id
+        description: "{{ doc('google_ads_exchange_id') }}"
+      - name: exchange_name
+        description: "{{ doc('google_ads_exchange_name') }}"
+      - name: device_id
+        description: "{{ doc('google_ads_device_id') }}"
+      - name: device_category
+        description: "{{ doc('google_ads_device_category') }}"
+      - name: advertiser_id
+        description: "{{ doc('google_ads_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('google_ads_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('google_ads_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('google_ads_campaign_name') }}"
+      - name: campaign_status
+        description: "{{ doc('google_ads_campaign_status') }}"
+      - name: campaign_start_date
+        description: "{{ doc('google_ads_campaign_start_date') }}"
+      - name: campaign_end_date
+        description: "{{ doc('google_ads_campaign_end_date') }}"
+      - name: campaign_type
+        description: "{{ doc('google_ads_campaign_type') }}"
+      - name: campaign_budget
+        description: "{{ doc('google_ads_campaign_budget') }}"
+      - name: campaign_goal_type
+        description: '{{ doc("google_ads_campaign_goal_type") }}'
+      - name: campaign_bid_strategy_type
+        description: '{{ doc("google_ads_campaign_bid_strategy_type") }}'
+      - name: table_suffix
+        description: "{{ doc('google_ads_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_insertion_timestamp') }}"

@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_adjust__campaign
+    description: ''
+    columns:
+      - name: campaign_id
+        description: "{{ doc('adjust_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('adjust_campaign_name') }}"
+      - name: campaign_name_harmonised
+        description: "{{ doc('adjust_campaign_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('adjust_insertion_timestamp') }}"

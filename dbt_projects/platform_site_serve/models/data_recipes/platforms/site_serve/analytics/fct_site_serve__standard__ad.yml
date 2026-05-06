@@ -1,0 +1,105 @@
+---
+version: 2
+models:
+  - name: fct_site_serve__standard__ad
+    description: 'Fact model for Site Serve Standard'
+    columns:
+      - name: unique_identifier_key
+        description: >
+              A unique identifier assigned to each event.
+              This key is generated based on the combination of;
+              event_date, platform_id, platform_css_join_id, advertiser_id,
+              campaign_id, media_buy_id, creative_id, site_id, currency.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("site_serve_event_date") }}'
+      - name: entity_hierarchy_id
+        description: '{{ doc("site_serve_entity_hierarchy_id") }}'
+      - name: platform_id
+        description: '{{ doc("site_serve_platform_id") }}'
+      - name: platform
+        description: '{{ doc("site_serve_platform") }}'
+      - name: platform_css_join_id
+        description: '{{ doc("site_serve_platform_css_join_id") }}'
+      - name: advertiser_id
+        description: '{{ doc("site_serve_advertiser_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_site_serve__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+      - name: campaign_id
+        description: '{{ doc("site_serve_campaign_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_site_serve__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+      - name: media_buy_id
+        description: '{{ doc("site_serve_media_buy_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_site_serve__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+      - name: creative_id
+        description: '{{ doc("site_serve_creative_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_site_serve__creative')
+              field: creative_id
+              config:
+                severity: warn
+      - name: site_id
+        description: '{{ doc("site_serve_site_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_site_serve__site')
+              field: site_id
+              config:
+                severity: warn
+      - name: currency
+        description: '{{ doc("site_serve_currency") }}'
+      - name: costs
+        description: '{{ doc("site_serve_costs") }}'
+      - name: clicks
+        description: '{{ doc("site_serve_clicks") }}'
+      - name: impressions
+        description: '{{ doc("site_serve_impressions") }}'
+      - name: groupm_billable_impressions
+        description: '{{ doc("site_serve_groupm_billable_impressions") }}'
+      - name: groupm_measurable_impressions
+        description: '{{ doc("site_serve_groupm_measurable_impressions") }}'
+      - name: groupm_viewable_impressions
+        description: '{{ doc("site_serve_groupm_viewable_impressions") }}'
+      - name: total_impressions_analyzed
+        description: '{{ doc("site_serve_total_impressions_analyzed") }}'
+      - name: filtered_impressions_analyzed
+        description: '{{ doc("site_serve_filtered_impressions_analyzed") }}'
+      - name: valid_impressions
+        description: '{{ doc("site_serve_valid_impressions") }}'
+      - name: buying_action_value
+        description: '{{ doc("site_serve_buying_action_value") }}'
+      - name: engagements
+        description: '{{ doc("site_serve_engagements") }}'
+      - name: video_completions_25_perc
+        description: '{{ doc("site_serve_video_completions_25_perc") }}'
+      - name: video_completions_50_perc
+        description: '{{ doc("site_serve_video_completions_50_perc") }}'
+      - name: video_completions_75_perc
+        description: '{{ doc("site_serve_video_completions_75_perc") }}'
+      - name: video_completions
+        description: '{{ doc("site_serve_video_completions") }}'
+      - name: video_starts
+        description: '{{ doc("site_serve_video_starts") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("site_serve_insertion_timestamp") }}'

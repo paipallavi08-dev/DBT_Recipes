@@ -1,0 +1,26 @@
+---
+version: 2
+models:
+  - name: dim_tiktok__entity_hierarchy
+    description: 'Dimension table for TikTok entity hierarchy'
+    columns:
+      - name: entity_hierarchy_id
+        description: "Unique identifier for the entity hierarchy record"
+      - name: advertiser_id
+        description: "TikTok advertiser ID"
+      - name: advertiser_name
+        description: "TikTok advertiser name"
+      - name: campaign_id
+        description: "TikTok campaign ID"
+      - name: campaign_name
+        description: "TikTok campaign name"
+      - name: media_buy_id
+        description: "TikTok ad group ID (media buy level)"
+      - name: media_buy_name
+        description: "TikTok ad group name (media buy level)"
+      - name: creative_id
+        description: "TikTok ad ID (creative level)"
+      - name: creative_name
+        description: "TikTok ad name (creative level)"
+      - name: insertion_timestamp
+        description: "Timestamp when the record was inserted"

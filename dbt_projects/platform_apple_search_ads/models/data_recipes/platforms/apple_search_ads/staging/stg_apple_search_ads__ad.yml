@@ -1,0 +1,71 @@
+---
+version: 2
+models:
+  - name: stg_apple_search_ads__ad
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, creative_id, country, language, currency and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('apple_search_ads_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('apple_search_ads_advertiser_id') }}"
+      - name: campaign_id
+        description: "{{ doc('apple_search_ads_campaign_id') }}"
+      - name: media_buy_id
+        description: "{{ doc('apple_search_ads_media_buy_id') }}"
+      - name: creative_id
+        description: "{{ doc('apple_search_ads_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('apple_search_ads_creative_name') }}"
+      - name: creative_serving_state
+        description: "{{ doc('apple_search_ads_creative_serving_state') }}"
+      - name: creative_type
+        description: "{{ doc('apple_search_ads_creative_type') }}"
+      - name: country
+        description: "{{ doc('apple_search_ads_country') }}"
+      - name: language
+        description: "{{ doc('apple_search_ads_language') }}"
+      - name: currency
+        description: "{{ doc('apple_search_ads_currency') }}"
+      - name: costs
+        description: "{{ doc('apple_search_ads_costs') }}"
+      - name: status
+        description: "{{ doc('apple_search_ads_status') }}"
+      - name: display_status
+        description: "{{ doc('apple_search_ads_display_status') }}"
+      - name: is_deleted
+        description: "{{ doc('apple_search_ads_is_deleted') }}"
+      - name: modification_date
+        description: "{{ doc('apple_search_ads_modification_date') }}"
+      - name: creation_date
+        description: "{{ doc('apple_search_ads_creation_date') }}"
+      - name: clicks
+        description: "{{ doc('apple_search_ads_clicks') }}"
+      - name: impressions
+        description: "{{ doc('apple_search_ads_impressions') }}"
+      - name: app_installs
+        description: "{{ doc('apple_search_ads_app_installs') }}"
+      - name: app_laton_installs
+        description: "{{ doc('apple_search_ads_app_laton_installs') }}"
+      - name: app_new_downloads
+        description: "{{ doc('apple_search_ads_app_new_downloads') }}"
+      - name: app_re_downloads
+        description: "{{ doc('apple_search_ads_app_re_downloads') }}"
+      - name: conversion_rate
+        description: "{{ doc('apple_search_ads_conversion_rate') }}"
+      - name: tap_through_rate
+        description: "{{ doc('apple_search_ads_tap_through_rate') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('apple_search_ads_post_impression_conversions') }}"
+      - name: table_suffix
+        description: "{{ doc('apple_search_ads_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('apple_search_ads_insertion_timestamp') }}"

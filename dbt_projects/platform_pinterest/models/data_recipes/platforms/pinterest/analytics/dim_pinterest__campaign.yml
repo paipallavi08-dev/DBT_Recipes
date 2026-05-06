@@ -1,0 +1,32 @@
+---
+version: 2
+models:
+  - name: dim_pinterest__campaign
+    description: ''
+    columns:
+      - name: campaign_id
+        description: "{{ doc('pinterest_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('pinterest_campaign_name') }}"
+      - name: campaign_name_harmonised
+        description: "{{ doc('pinterest_campaign_name_harmonised') }}"
+      - name: campaign_category
+        description: "{{ doc('pinterest_campaign_category') }}"
+      - name: campaign_status
+        description: "{{ doc('pinterest_campaign_status') }}"
+      - name: campaign_budget
+        description: "{{ doc('pinterest_campaign_budget') }}"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: campaign_end_date
+        description: "{{ doc('pinterest_campaign_end_date') }}"
+      - name: campaign_created_date
+        description: "{{ doc('pinterest_campaign_created_date') }}"
+      - name: campaign_start_date
+        description: "{{ doc('pinterest_campaign_start_date') }}"
+      - name: campaign_type
+        description: "{{ doc('pinterest_campaign_type') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('pinterest_insertion_timestamp') }}"

@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_site_serve__creative
+    description: 'Dimensional model for site serve creative'
+    columns:
+      - name: creative_id
+        description: '{{ doc("site_serve_creative_id") }}'
+      - name: creative_name
+        description: '{{ doc("site_serve_creative_name") }}'
+      - name: creative_size
+        description: '{{ doc("site_serve_creative_size") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("site_serve_insertion_timestamp") }}'

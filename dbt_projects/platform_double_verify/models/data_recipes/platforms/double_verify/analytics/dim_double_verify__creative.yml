@@ -1,0 +1,10 @@
+---
+version: 2
+models:
+  - name: dim_double_verify__creative
+    description: 'Dim table for Double Verify Creative'
+    columns:
+      - name: creative_id
+        description: "{{ doc('double_verify_creative_id') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('double_verify_insertion_timestamp') }}"

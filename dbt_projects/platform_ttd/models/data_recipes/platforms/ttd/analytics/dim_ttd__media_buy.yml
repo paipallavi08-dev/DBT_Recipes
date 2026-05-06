@@ -1,0 +1,18 @@
+---
+version: 2
+models:
+  - name: dim_ttd__media_buy
+    description: 'Analytics dimension for The Tradedesk media buy'
+    columns:
+      - name: media_buy_id
+        description: '{{ doc("ttd_media_buy_id") }}'
+      - name: media_buy_name
+        description: '{{ doc("ttd_media_buy_name") }}'
+      - name: media_buy_name_harmonised
+        description: '{{ doc("ttd_media_buy_name_harmonised") }}'
+      - name: media_buy_format
+        description: '{{ doc("ttd_media_buy_format") }}'
+      - name: media_buy_type
+        description: '{{ doc("ttd_media_buy_type") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("ttd_insertion_timestamp") }}'

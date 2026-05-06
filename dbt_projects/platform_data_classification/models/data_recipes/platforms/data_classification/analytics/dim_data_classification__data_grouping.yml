@@ -1,0 +1,18 @@
+---
+version: 2
+models:
+  - name: dim_data_classification__data_grouping
+    description: ''
+    columns:
+      - name: platform
+        description: '{{ doc("data_classification_platform") }}'
+      - name: lookup_dimension
+        description: '{{ doc("data_classification_lookup_dimension") }}'
+      - name: source_value
+        description: '{{ doc("data_classification_source_value") }}'
+      - name: enrichment_type
+        description: '{{ doc("data_classification_enrichment_type") }}'
+      - name: enrichment_value
+        description: '{{ doc("data_classification_enrichment_value") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("data_classification_insertion_timestamp") }}'

@@ -1,0 +1,20 @@
+---
+version: 2
+models:
+  - name: opb_facebook_ads__campaigns
+    description: 'Facebook Ads Campaign dimension for Olive passback'
+    columns:
+      - name: client
+        description: '{{ doc("facebook_ads_client") }}'
+      - name: id
+        description: '{{ doc("facebook_ads_campaign_id") }}'
+      - name: name
+        description: '{{ doc("facebook_ads_campaign_name") }}'
+      - name: account_id
+        description: '{{ doc("facebook_ads_advertiser_id") }}'
+      - name: start_time
+        description: '{{ doc("facebook_ads_campaign_start_date") }}'
+      - name: stop_time
+        description: '{{ doc("facebook_ads_campaign_end_date") }}'
+      - name: load_date
+        description: '{{ doc("facebook_ads_insertion_timestamp") }}'

@@ -1,0 +1,66 @@
+---
+version: 2
+models:
+  - name: dwh_microsoft_ads__ad_conversion
+    description: 'Warehouse layer for Microsoft Ads Conversion'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, creative_id, device_id,
+          exchange_id, conversion_id and currency.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('microsoft_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('microsoft_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('microsoft_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('microsoft_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('microsoft_campaign_name') }}"
+      - name: media_buy_id
+        description: "{{ doc('microsoft_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('microsoft_media_buy_name') }}"
+      - name: creative_id
+        description: "{{ doc('microsoft_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('microsoft_creative_name') }}"
+      - name: device_id
+        description: "{{ doc('microsoft_device_id') }}"
+      - name: device_category
+        description: "{{ doc('microsoft_device_category') }}"
+      - name: exchange_id
+        description: "{{ doc('microsoft_exchange_id') }}"
+      - name: exchange_name
+        description: "{{ doc('microsoft_exchange_name') }}"
+      - name: conversion_id
+        description: "{{ doc('microsoft_conversion_id') }}"
+      - name: conversion_name
+        description: "{{ doc('microsoft_conversion_name') }}"
+      - name: currency
+        description: "{{ doc('microsoft_currency') }}"
+      - name: costs
+        description: "{{ doc('microsoft_costs') }}"
+      - name: revenue
+        description: "{{ doc('microsoft_revenue') }}"
+      - name: revenue_total
+        description: "{{ doc('microsoft_revenue_total') }}"
+      - name: clicks
+        description: "{{ doc('microsoft_clicks') }}"
+      - name: impressions
+        description: "{{ doc('microsoft_impressions') }}"
+      - name: conversions
+        description: "{{ doc('microsoft_conversions') }}"
+      - name: conversions_total
+        description: "{{ doc('microsoft_conversions_total') }}"
+      - name: position
+        description: "{{ doc('microsoft_position') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('microsoft_insertion_timestamp') }}"

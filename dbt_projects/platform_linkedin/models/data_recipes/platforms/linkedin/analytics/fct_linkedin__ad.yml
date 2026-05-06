@@ -1,0 +1,106 @@
+---
+version: 2
+models:
+  - name: fct_linkedin__ad
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, creative_id & currency.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: entity_hierarchy_id
+        description: "{{ doc('linkedin_entity_hierarchy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_linkedin__entity_hierarchy')
+              field: entity_hierarchy_id
+              config:
+                enabled: true
+                severity: warn
+      - name: event_date
+        description: "{{ doc('linkedin_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('linkedin_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_linkedin__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+      - name: campaign_id
+        description: "{{ doc('linkedin_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_linkedin__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+      - name: media_buy_id
+        description: "{{ doc('linkedin_media_buy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_linkedin__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+      - name: creative_id
+        description: "{{ doc('linkedin_creative_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_linkedin__creative')
+              field: creative_id
+              config:
+                severity: warn
+      - name: currency
+        description: "{{ doc('linkedin_currency') }}"
+      - name: costs
+        description: "{{ doc('linkedin_costs') }}"
+      - name: revenue
+        description: "{{ doc('linkedin_revenue') }}"
+      - name: clicks
+        description: "{{ doc('linkedin_clicks') }}"
+      - name: impressions
+        description: "{{ doc('linkedin_impressions') }}"
+      - name: engagements_viral
+        description: "{{ doc('linkedin_engagements_viral') }}"
+      - name: leads
+        description: "{{ doc('linkedin_leads') }}"
+      - name: lead_form_opens
+        description: "{{ doc('linkedin_lead_form_opens') }}"
+      - name: social_follows
+        description: "{{ doc('linkedin_social_follows') }}"
+      - name: social_post_comments
+        description: "{{ doc('linkedin_social_post_comments') }}"
+      - name: social_post_likes
+        description: "{{ doc('linkedin_social_post_likes') }}"
+      - name: social_post_shares
+        description: "{{ doc('linkedin_social_post_shares') }}"
+      - name: social_post_reactions
+        description: "{{ doc('linkedin_social_post_reactions') }}"
+      - name: engagements
+        description: "{{ doc('linkedin_engagements') }}"
+      - name: full_screen_video_plays
+        description: "{{ doc('linkedin_full_screen_video_plays') }}"
+      - name: video_completions
+        description: "{{ doc('linkedin_video_completions') }}"
+      - name: video_completions_25_perc
+        description: "{{ doc('linkedin_video_completions_25_perc') }}"
+      - name: video_completions_50_perc
+        description: "{{ doc('linkedin_video_completions_50_perc') }}"
+      - name: video_completions_75_perc
+        description: "{{ doc('linkedin_video_completions_75_perc') }}"
+      - name: video_starts
+        description: "{{ doc('linkedin_video_starts') }}"
+      - name: video_views
+        description: "{{ doc('linkedin_video_views') }}"
+      - name: action_clicks
+        description: "{{ doc('linkedin_action_clicks') }}"
+      - name: lead_generation_mail_contact_info_shares
+        description: "{{ doc('linkedin_lead_generation_mail_contact_info_shares') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('linkedin_insertion_timestamp') }}"

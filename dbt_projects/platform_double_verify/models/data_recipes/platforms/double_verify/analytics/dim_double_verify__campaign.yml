@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_double_verify__campaign
+    description: 'Dimension table for DoubleVerify campaigns across Ads and YouTube'
+    columns:
+      - name: campaign_id
+        description: '{{ doc("double_verify_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("double_verify_campaign_name") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("double_verify_insertion_timestamp") }}'
+      - name: source
+        description: '{{ doc("double_verify_source") }}'

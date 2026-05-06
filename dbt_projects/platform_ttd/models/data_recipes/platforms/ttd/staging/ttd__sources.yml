@@ -1,0 +1,105 @@
+---
+version: 2
+sources:
+  - name: raw_ttd
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_ttd', false) }}"
+    tables:
+      - name: raw_ttd-performance_report_*
+        freshness:
+          warn_after: {count: 1, period: day}
+        loaded_at_field: dt_created
+      - name: raw_ttd-performance_report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: advertiser_id
+            data_type: string
+          - name: advertiser
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: ad_group_id
+            data_type: string
+          - name: ad_group
+            data_type: string
+          - name: ad_format
+            data_type: string
+          - name: creative_id
+            data_type: string
+          - name: creative
+            data_type: string
+          - name: device_make
+            data_type: string
+          - name: device_model
+            data_type: string
+          - name: device_type
+            data_type: string
+          - name: partner_id
+            data_type: string
+          - name: partner_name
+            data_type: string
+          - name: partner_currency_code
+            data_type: string
+          - name: media_type
+            data_type: string
+          - name: bids
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: advertiser_cost__adv_currency_
+            data_type: string
+          - name: media_cost__adv_currency_
+            data_type: string
+          - name: media_cost__usd_
+            data_type: string
+          - name: data_cost__adv_currency_
+            data_type: string
+          - name: data_cost__usd_
+            data_type: string
+          - name: additional_fee_cost__adv_currency_
+            data_type: string
+          - name: additional_fee_cost__usd_
+            data_type: string
+          - name: fee_features_cost__adv_currency_
+            data_type: string
+          - name: fee_features_cost__usd_
+            data_type: string
+          - name: partner_cost__adv_currency_
+            data_type: string
+          - name: partner_cost__usd_
+            data_type: string
+          - name: ttd_cost__adv_currency_
+            data_type: string
+          - name: ttd_cost__usd_
+            data_type: string
+          - name: player_25__complete
+            data_type: string
+          - name: player_50__complete
+            data_type: string
+          - name: player_75__complete
+            data_type: string
+          - name: player_completed_views
+            data_type: string
+          - name: player_mute
+            data_type: string
+          - name: player_unmute
+            data_type: string
+          - name: player_pause
+            data_type: string
+          - name: player_views
+            data_type: string
+          - name: player_starts
+            data_type: string
+          - name: player_playing_event
+            data_type: string

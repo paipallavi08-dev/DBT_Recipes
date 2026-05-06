@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: res__pbi__page
+    description: 'PowerBI dashboard pages'
+    columns:
+      - name: page
+        description: "{{ doc('resource_page') }}"
+      - name: page_order
+        description: "{{ doc('resource_page_order') }}"
+      - name: page_id
+        description: "{{ doc('resource_page_id') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('resource_insertion_timestamp') }}"

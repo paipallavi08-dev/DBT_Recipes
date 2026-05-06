@@ -1,0 +1,304 @@
+---
+version: 2
+sources:
+  - name: raw_facebook_ads
+    freshness:
+      warn_after: {count: 1, period: day}
+    loaded_at_field: dt_created
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_facebook_ads', false) }}"
+    tables:
+      - name: raw_facebook-ads_ad-performance_*
+      - name: raw_facebook-ads_ad-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date_start
+              data_type: date
+        columns:
+          - name: action_type
+            data_type: string
+          - name: account_currency
+            data_type: string
+          - name: date_start
+            data_type: date
+          - name: video_p25_watched_actions
+            data_type: string
+          - name: video_avg_time_watched_actions
+            data_type: string
+          - name: ad_id
+            data_type: string
+          - name: video_30_sec_watched_actions
+            data_type: string
+          - name: publisher_platform
+            data_type: string
+          - name: video_play_actions
+            data_type: string
+          - name: action_attribution_window
+            data_type: string
+          - name: inline_link_clicks
+            data_type: string
+          - name: outbound_clicks
+            data_type: string
+          - name: impression_device
+            data_type: string
+          - name: platform_position
+            data_type: string
+          - name: account_id
+            data_type: string
+          - name: device_platform
+            data_type: string
+          - name: video_p100_watched_actions
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: video_p50_watched_actions
+            data_type: string
+          - name: spend
+            data_type: string
+          - name: actions
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: conversions
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: video_p75_watched_actions
+            data_type: string
+          - name: date_stop
+            data_type: string
+          - name: adset_id
+            data_type: string
+          - name: action_values
+            data_type: string
+          - name: adset_daily_budget
+            data_type: string
+          - name: canvas_avg_view_time
+            data_type: string
+          - name: estimated_ad_recall_rate
+            data_type: string
+          - name: estimated_ad_recallers
+            data_type: string
+          - name: canvas_avg_view_percent
+            data_type: string
+          - name: action_custom_name
+            data_type: string
+          - name: adset_optimization_goal
+            data_type: string
+          - name: catalog_segment_actions
+            data_type: string
+          - name: catalog_segment_value
+            data_type: string
+          - name: video_continuous_2_sec_watched_actions
+            data_type: string
+          - name: video_thruplay_watched_actions
+            data_type: string
+          - name: video_15_sec_watched_actions
+            data_type: string
+
+
+      - name: raw_facebook-ads_age-and-gender_*
+      - name: raw_facebook-ads_age-and-gender_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date_start
+              data_type: date
+        columns:
+          - name: date_stop
+            data_type: string
+          - name: date_start
+            data_type: date
+          - name: spend
+            data_type: string
+          - name: age
+            data_type: string
+          - name: ad_id
+            data_type: string
+          - name: action_attribution_window
+            data_type: string
+          - name: gender
+            data_type: string
+          - name: account_id
+            data_type: string
+          - name: conversions
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: actions
+            data_type: string
+          - name: action_type
+            data_type: string
+          - name: account_currency
+            data_type: string
+          - name: adset_id
+            data_type: string
+          - name: adset_daily_budget
+            data_type: string
+          - name: canvas_avg_view_time
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: canvas_avg_view_percent
+            data_type: string
+          - name: video_p50_watched_actions
+            data_type: string
+          - name: video_play_actions
+            data_type: string
+          - name: video_avg_time_watched_actions
+            data_type: string
+          - name: video_thruplay_watched_actions
+            data_type: string
+          - name: action_values
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: video_p75_watched_actions
+            data_type: string
+          - name: video_30_sec_watched_actions
+            data_type: string
+          - name: estimated_ad_recallers
+            data_type: string
+          - name: estimated_ad_recall_rate
+            data_type: string
+          - name: video_p25_watched_actions
+            data_type: string
+          - name: video_p100_watched_actions
+            data_type: string
+          - name: inline_link_clicks
+            data_type: string
+          - name: outbound_clicks
+            data_type: string
+          - name: action_custom_name
+            data_type: string
+          - name: video_continuous_2_sec_watched_actions
+            data_type: string
+          - name: video_15_sec_watched_actions
+            data_type: string
+
+      - name: raw_facebook-ads_dimensional_*
+      - name: raw_facebook-ads_dimensional_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: account_name
+            data_type: string
+          - name: objective
+            data_type: string
+          - name: ad_id
+            data_type: string
+          - name: ad_name
+            data_type: string
+          - name: account_currency
+            data_type: string
+          - name: account_id
+            data_type: string
+          - name: adset_name
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: ad_creative_id
+            data_type: string
+          - name: ad_creative_url_tags
+            data_type: string
+          - name: adset_id
+            data_type: string
+          - name: adset_targeting
+            data_type: string
+          - name: adset_start_time
+            data_type: string
+          - name: adset_end_time
+            data_type: string
+          - name: campaign_effective_status
+            data_type: string
+          - name: ad_creative_link_url
+            data_type: string
+          - name: ad_creative_object_type
+            data_type: string
+          - name: campaign_stop_time
+            data_type: string
+          - name: ad_creative_name
+            data_type: string
+          - name: ad_status
+            data_type: string
+          - name: adset_effective_status
+            data_type: string
+          - name: ad_creative_title
+            data_type: string
+          - name: ad_creative_image_url
+            data_type: string
+          - name: campaign_start_time
+            data_type: string
+          - name: adset_optimization_goal
+            data_type: string
+          - name: buying_type
+            data_type: string
+          - name: adset_optimization_goal
+            data_type: string
+          - name: adset_billing_event
+            data_type: string
+          - name: adset_adlabels
+            data_type: string
+          - name: campaign_adlabels
+            data_type: string
+          - name: adset_lifetime_budget
+            data_type: string
+          - name: campaign_lifetime_budget
+            data_type: string
+
+      - name: raw_facebook-ads_reach-lifetime_*
+      - name: raw_facebook-ads_reach-lifetime_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: account_name
+            data_type: string
+          - name: frequency
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: reach
+            data_type: string
+          - name: account_id
+            data_type: string
+          - name: campaign_start_time
+            data_type: string
+
+      - name: raw_facebook-ads_ad-reach-lifetime-platform-publisher-and-position_*
+      - name: raw_facebook-ads_ad-reach-lifetime-platform-publisher-and-position_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: adset_id
+            data_type: string
+          - name: ad_id
+            data_type: string
+          - name: account_id
+            data_type: string
+          - name: reach
+            data_type: string
+          - name: platform_position
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: ad_name
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: publisher_platform
+            data_type: string
+          - name: adset_name
+            data_type: string
+          - name: frequency
+            data_type: string
+          - name: account_name
+            data_type: string
+          - name: campaign_start_time
+            data_type: string

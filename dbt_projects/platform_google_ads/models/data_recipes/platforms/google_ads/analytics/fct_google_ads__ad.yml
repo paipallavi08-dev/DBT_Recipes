@@ -1,0 +1,105 @@
+---
+version: 2
+models:
+  - name: fct_google_ads__ad
+    description: "Each record in this table represents the daily performance at the creative level"
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, exchange_id, device_id, advertiser_id, campaign_id, media_buy_id and creative_id
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: entity_hierarchy_id
+        description: "{{ doc('google_ads_entity_hierarchy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_ads__entity_hierarchy')
+              field: entity_hierarchy_id
+              config:
+                enabled: true
+                severity: warn
+      - name: event_date
+        description: "{{ doc('google_ads_event_date') }}"
+      - name: exchange_id
+        description: "{{ doc('google_ads_exchange_id') }}"
+      - name: device_id
+        description: "{{ doc('google_ads_device_id') }}"
+      - name: advertiser_id
+        description: "{{ doc('google_ads_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_ads__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+                enabled: true
+      - name: campaign_id
+        description: "{{ doc('google_ads_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_ads__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+                enabled: true
+      - name: media_buy_id
+        description: "{{ doc('google_ads_media_buy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_ads__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+                enabled: true
+      - name: creative_id
+        description: "{{ doc('google_ads_creative_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_ads__creative')
+              field: creative_id
+              config:
+                severity: warn
+                enabled: true
+      - name: currency
+        description: "{{ doc('google_ads_currency') }}"
+      - name: costs
+        description: "{{ doc('google_ads_costs') }}"
+      - name: revenue
+        description: "{{ doc('google_ads_revenue') }}"
+      - name: clicks
+        description: "{{ doc('google_ads_clicks') }}"
+      - name: impressions
+        description: "{{ doc('google_ads_impressions') }}"
+      - name: impressions_viewable
+        description: "{{ doc('google_ads_impressions_viewable') }}"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: gmail_clicks_to_website
+        description: "{{ doc('google_ads_gmail_clicks_to_website') }}"
+      - name: gmail_forwards
+        description: "{{ doc('google_ads_gmail_forwards') }}"
+      - name: gmail_saves
+        description: "{{ doc('google_ads_gmail_saves') }}"
+      - name: interactions
+        description: "{{ doc('google_ads_interactions') }}"
+      - name: conversions
+        description: "{{ doc('google_ads_conversions') }}"
+      - name: conversions_value
+        description: "{{ doc('google_ads_conversions_value') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('google_ads_post_impression_conversions') }}"
+      - name: video_views
+        description: "{{ doc('google_ads_video_views') }}"
+      - name: video_completions
+        description: "{{ doc('google_ads_video_completions') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_insertion_timestamp') }}"

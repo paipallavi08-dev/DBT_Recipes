@@ -1,0 +1,82 @@
+---
+version: 2
+models:
+  - name: dwh_google_sa360__adgroup
+    description: ""
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, device_id, advertiser_id, campaign_id, media_buy_id, country and currency
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+                enabled: true
+      - name: event_date
+        description: "{{ doc('google_sa360_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('google_sa360_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('google_sa360_advertiser_name') }}"
+      - name: customer_manager_id
+        description: "{{ doc('google_sa360_customer_manager_id') }}"
+      - name: campaign_agency
+        description: "{{ doc('google_sa360_campaign_agency') }}"
+      - name: campaign_advertiser_id
+        description: "{{ doc('google_sa360_campaign_advertiser_id') }}"
+      - name: campaign_advertiser_name
+        description: "{{ doc('google_sa360_campaign_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('google_sa360_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('google_sa360_campaign_name') }}"
+      - name: media_buy_id
+        description: "{{ doc('google_sa360_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('google_sa360_media_buy_name') }}"
+      - name: site_id
+        description: "{{ doc('google_sa360_site_id') }}"
+      - name: site_name
+        description: "{{ doc('google_sa360_site_name') }}"
+      - name: device_id
+        description: "{{ doc('google_sa360_device_id') }}"
+      - name: device_category
+        description: "{{ doc('google_sa360_device_category') }}"
+      - name: currency
+        description: "{{ doc('google_sa360_currency') }}"
+      - name: country
+        description: "{{ doc('google_sa360_country') }}"
+      - name: costs
+        description: "{{ doc('google_sa360_costs') }}"
+      - name: clicks
+        description: "{{ doc('google_sa360_clicks') }}"
+      - name: impressions
+        description: "{{ doc('google_sa360_impressions') }}"
+      - name: search_rank_lost_top_impression_share
+        description: "{{ doc('google_sa360_search_rank_lost_top_impression_share') }}"
+      - name: search_lost_impression_share_rank
+        description: "{{ doc('google_sa360_search_lost_impression_share_rank') }}"
+      - name: search_absolute_top_impression_share
+        description: "{{ doc('google_sa360_search_absolute_top_impression_share') }}"
+      - name: absolute_top_impression_percentage
+        description: "{{ doc('google_sa360_absolute_top_impression_percentage') }}"
+      - name: top_impression_percentage
+        description: "{{ doc('google_sa360_top_impression_percentage') }}"
+      - name: search_impression_share
+        description: "{{ doc('google_sa360_search_impression_share') }}"
+      - name: search_top_impression_share
+        description: "{{ doc('google_sa360_search_top_impression_share') }}"
+      - name: content_impression_share
+        description: "{{ doc('google_sa360_content_impression_share') }}"
+      - name: content_lost_impression_share_rank
+        description: "{{ doc('google_sa360_content_lost_impression_share_rank') }}"
+      - name: search_lost_absolute_top_impression_share_rank
+        description: "{{ doc('google_sa360_search_lost_absolute_top_impression_share_rank') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('google_sa360_post_impression_conversions') }}"
+      - name: table_suffix
+        description: "{{ doc('google_sa360_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_sa360_insertion_timestamp') }}"

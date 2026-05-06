@@ -1,0 +1,22 @@
+---
+version: 2
+models:
+  - name: dim_snapchat__conversion
+    description: ''
+    columns:
+      - name: conversion_id
+        description: >
+          A unique identifier for conversions, generated using a hash of the conversion_name.
+          Defaults to a hashed empty string if the conversion_name is missing.
+      - name: conversion_name
+        description: "{{ doc('snapchat_conversion_name') }}"
+      - name: conversion_name_harmonised
+        description: "{{ doc('snapchat_conversion_name_harmonised') }}"
+      - name: conversion_category
+        description: "{{ doc('snapchat_conversion_category') }}"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: insertion_timestamp
+        description: "{{ doc('snapchat_insertion_timestamp') }}"

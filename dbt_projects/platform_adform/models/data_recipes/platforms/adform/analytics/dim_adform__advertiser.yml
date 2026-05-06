@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_adform__advertiser
+    description: ''
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('adform_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('adform_advertiser_name') }}"
+      - name: advertiser_name_harmonised
+        description: "{{ doc('adform_advertiser_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('adform_insertion_timestamp') }}"

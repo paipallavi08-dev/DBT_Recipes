@@ -1,0 +1,46 @@
+---
+version: 2
+models:
+  - name: stg_google_ads__adgroup__audience
+    description: "Staged Google Ads ad group-level audience view data."
+    columns:
+      - name: unique_identifier_key
+        description: "Unique identifier combining event_date, advertiser_id, campaign_id, media_buy_id, audience_id, currency and table_suffix."
+      - name: event_date
+        description: "{{ doc('google_ads_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('google_ads_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('google_ads_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('google_ads_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('google_ads_campaign_name') }}"
+      - name: media_buy_id
+        description: "{{ doc('google_ads_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('google_ads_media_buy_name') }}"
+      - name: audience_id
+        description: "{{ doc('google_ads_audience_id') }}"
+      - name: audience_type
+        description: "{{ doc('google_ads_audience_type') }}"
+      - name: audience_name
+        description: "{{ doc('google_ads_audience_name') }}"
+      - name: audience_view_resource_name
+        description: "{{ doc('google_ads_audience_view_resource_name') }}"
+      - name: currency
+        description: "{{ doc('google_ads_currency') }}"
+      - name: costs
+        description: "{{ doc('google_ads_costs') }}"
+      - name: impressions
+        description: "{{ doc('google_ads_impressions') }}"
+      - name: clicks
+        description: "{{ doc('google_ads_clicks') }}"
+      - name: interactions
+        description: "{{ doc('google_ads_interactions') }}"
+      - name: conversions
+        description: "{{ doc('google_ads_conversions') }}"
+      - name: table_suffix
+        description: "{{ doc('google_ads_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_insertion_timestamp') }}"

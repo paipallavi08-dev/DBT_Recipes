@@ -1,0 +1,20 @@
+---
+version: 2
+models:
+  - name: dim_microsoft_ads__campaign
+    description: ''
+    columns:
+      - name: campaign_id
+        description: "{{ doc('microsoft_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('microsoft_campaign_name') }}"
+      - name: campaign_name_harmonised
+        description: "{{ doc('microsoft_campaign_name_harmonised') }}"
+      - name: campaign_type
+        description: "{{ doc('microsoft_campaign_type') }}"
+      - name: campaign_category
+        description: "{{ doc('microsoft_campaign_category') }}"
+      - name: campaign_goal_type
+        description: "{{ doc('microsoft_campaign_goal_type') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('microsoft_insertion_timestamp') }}"

@@ -1,0 +1,55 @@
+---
+version: 2
+models:
+  - name: stg_google_ads__campaign_conversion
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, exchange_id, device_id, advertiser_id, campaign_id, conversion_id, conversion_category and table_suffix
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('google_ads_event_date') }}"
+      - name: exchange_id
+        description: "{{ doc('google_ads_exchange_id') }}"
+      - name: exchange_name
+        description: "{{ doc('google_ads_exchange_name') }}"
+      - name: device_id
+        description: "{{ doc('google_ads_device_id') }}"
+      - name: device_category
+        description: "{{ doc('google_ads_device_category') }}"
+      - name: advertiser_id
+        description: "{{ doc('google_ads_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('google_ads_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('google_ads_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('google_ads_campaign_name') }}"
+      - name: conversion_id
+        description: "{{ doc('google_ads_conversion_id') }}"
+      - name: conversion_name
+        description: "{{ doc('google_ads_conversion_name') }}"
+      - name: conversion_category
+        description: "{{ doc('google_ads_conversion_category') }}"
+      - name: currency
+        description: "{{ doc('google_ads_currency') }}"
+      - name: revenue
+        description: "{{ doc('google_ads_revenue') }}"
+      - name: conversions
+        description: "{{ doc('google_ads_conversions') }}"
+      - name: all_conversions
+        description: "{{ doc('google_ads_all_conversions') }}"
+      - name: cross_device_conversions
+        description: "{{ doc('google_ads_cross_device_conversions') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('google_ads_post_impression_conversions') }}"
+      - name: table_suffix
+        description: "{{ doc('google_ads_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_insertion_timestamp') }}"

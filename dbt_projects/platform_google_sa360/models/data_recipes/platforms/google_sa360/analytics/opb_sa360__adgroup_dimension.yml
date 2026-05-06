@@ -1,0 +1,24 @@
+---
+version: 2
+models:
+  - name: opb_sa360__adgroup_dimension
+    description: "SA360 adgroup dimension for Olive passback"
+    columns:
+      - name: client
+        description: "{{ doc('google_sa360_client') }}"
+      - name: customer_descriptive_name
+        description: "{{ doc('google_sa360_advertiser_name') }}"
+      - name: customer_id
+        description: "{{ doc('google_sa360_advertiser_id') }}"
+      - name: customer_account_type
+        description: "{{ doc('google_sa360_site_name') }}"
+      - name: campaign_name
+        description: "{{ doc('google_sa360_campaign_name') }}"
+      - name: campaign_id
+        description: "{{ doc('google_sa360_campaign_id') }}"
+      - name: ad_group_name
+        description: "{{ doc('google_sa360_media_buy_name') }}"
+      - name: ad_group_id
+        description: "{{ doc('google_sa360_media_buy_id') }}"
+      - name: load_datetime
+        description: "{{ doc('google_sa360_insertion_timestamp') }}"

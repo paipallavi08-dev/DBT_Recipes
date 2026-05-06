@@ -1,0 +1,29 @@
+---
+version: 2
+models:
+  - name: dwh_adform__order_line_item_dim
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          insertion_order_id and media_buy_id
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: insertion_order_id
+        description: "{{ doc('adform_insertion_order_id') }}"
+      - name: insertion_order_name
+        description: "{{ doc('adform_insertion_order_name') }}"
+      - name: media_buy_id
+        description: "{{ doc('adform_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('adform_media_buy_name') }}"
+      - name: media_buy_start_date
+        description: "{{ doc('adform_media_buy_start_date') }}"
+      - name: media_buy_end_date
+        description: "{{ doc('adform_media_buy_end_date') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('adform_insertion_timestamp') }}"

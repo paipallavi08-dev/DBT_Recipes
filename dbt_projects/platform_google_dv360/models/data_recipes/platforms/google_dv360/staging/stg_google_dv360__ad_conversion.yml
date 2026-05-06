@@ -1,0 +1,151 @@
+---
+version: 2
+models:
+  - name: stg_google_dv360__ad_conversion
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, creative_id, creative_height, creative_width, conversion_id, exchange_id,
+          country, device_id, cm360_placement_id, currency and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("google_dv360_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("google_dv360_advertiser_id") }}'
+      - name: advertiser_name
+        description: '{{ doc("google_dv360_advertiser_name") }}'
+      - name: campaign_id
+        description: '{{ doc("google_dv360_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("google_dv360_campaign_name") }}'
+      - name: campaign_status
+        description: '{{ doc("google_dv360_campaign_status") }}'
+      - name: campaign_partner_id
+        description: '{{ doc("google_dv360_campaign_partner_id") }}'
+      - name: campaign_partner_name
+        description: '{{ doc("google_dv360_campaign_partner_name") }}'
+      - name: campaign_budget_segment_name
+        description: '{{ doc("google_dv360_campaign_budget_segment_name") }}'
+      - name: campaign_budget_segment_start_date
+        description: '{{ doc("google_dv360_campaign_budget_segment_start_date") }}'
+      - name: campaign_budget_segment_end_date
+        description: '{{ doc("google_dv360_campaign_budget_segment_end_date") }}'
+      - name: campaign_objective
+        description: "{{ doc('google_dv360_campaign_objective') }}"
+      - name: current_campaign_goal_type
+        description: "{{ doc('google_dv360_current_campaign_goal_type') }}"
+      - name: campaign_goal_type
+        description: "{{ doc('google_dv360_campaign_goal_type') }}"
+      - name: campaign_start_date
+        description: "{{ doc('google_dv360_campaign_start_date') }}"
+      - name: campaign_end_date
+        description: "{{ doc('google_dv360_campaign_end_date') }}"
+      - name: campaign_budget
+        description: '{{ doc("google_dv360_campaign_budget") }}'
+      - name: media_buy_id
+        description: '{{ doc("google_dv360_media_buy_id") }}'
+      - name: media_buy_name
+        description: '{{ doc("google_dv360_media_buy_name") }}'
+      - name: media_buy_format
+        description: "{{ doc('google_dv360_media_buy_format') }}"
+      - name: media_buy_buying_type
+        description: "{{ doc('google_dv360_media_buy_buying_type') }}"
+      - name: media_buy_type
+        description: "{{ doc('google_dv360_media_buy_type') }}"
+      - name: media_buy_budget
+        description: "{{ doc('google_dv360_media_buy_budget') }}"
+      - name: media_buy_start_date
+        description: "{{ doc('google_dv360_media_buy_start_date') }}"
+      - name: media_buy_end_date
+        description: "{{ doc('google_dv360_media_buy_end_date') }}"
+      - name: media_buy_status
+        description: "{{ doc('google_dv360_media_buy_status') }}"
+      - name: creative_id
+        description: '{{ doc("google_dv360_creative_id") }}'
+      - name: creative_name
+        description: '{{ doc("google_dv360_creative_name") }}'
+      - name: creative_height
+        description: '{{ doc("google_dv360_creative_height") }}'
+      - name: creative_width
+        description: '{{ doc("google_dv360_creative_width") }}'
+      - name: creative_size
+        description: '{{ doc("google_dv360_creative_size") }}'
+      - name: creative_type
+        description: '{{ doc("google_dv360_creative_type") }}'
+      - name: creative_max_video_duration_seconds
+        description: '{{ doc("google_dv360_creative_max_video_duration_seconds") }}'
+      - name: exchange_id
+        description: '{{ doc("google_dv360_exchange_id") }}'
+      - name: exchange_name
+        description: '{{ doc("google_dv360_exchange_name") }}'
+      - name: conversion_id
+        description: '{{ doc("google_dv360_conversion_id") }}'
+      - name: conversion_name
+        description: '{{ doc("google_dv360_conversion_name") }}'
+      - name: cm360_placement_id
+        description: '{{ doc("google_dv360_cm360_placement_id") }}'
+      - name: country
+        description: '{{ doc("google_dv360_country") }}'
+      - name: currency
+        description: '{{ doc("google_dv360_currency") }}'
+      - name: device_id
+        description: '{{ doc("google_dv360_device_id") }}'
+      - name: device_category
+        description: '{{ doc("google_dv360_device_category") }}'
+      - name: clicks
+        description: '{{ doc("google_dv360_clicks") }}'
+      - name: impressions
+        description: '{{ doc("google_dv360_impressions") }}'
+      - name: cpm
+        description: "{{ doc('google_dv360_cpm') }}"
+      - name: engagements
+        description: "{{ doc('google_dv360_engagements') }}"
+      - name: costs
+        description: '{{ doc("google_dv360_costs") }}'
+      - name: media_cost
+        description: '{{ doc("google_dv360_media_cost") }}'
+      - name: total_media_cost_usd
+        description: '{{ doc("google_dv360_total_media_cost_usd") }}'
+      - name: video_completions_25_perc
+        description: '{{ doc("google_dv360_video_completions_25_perc") }}'
+      - name: video_completions_50_perc
+        description: '{{ doc("google_dv360_video_completions_50_perc") }}'
+      - name: video_completions_75_perc
+        description: '{{ doc("google_dv360_video_completions_75_perc") }}'
+      - name: video_completions
+        description: '{{ doc("google_dv360_video_completions") }}'
+      - name: video_starts
+        description: '{{ doc("google_dv360_video_starts") }}'
+      - name: audio_completions
+        description: '{{ doc("google_dv360_audio_completions") }}'
+      - name: impressions_viewable
+        description: '{{ doc("google_dv360_impressions_viewable") }}'
+      - name: impressions_measurable
+        description: '{{ doc("google_dv360_impressions_measurable") }}'
+      - name: impressions_audible_visible_completion
+        description: '{{ doc("google_dv360_impressions_audible_visible_completion") }}'
+      - name: post_click_conversions
+        description: '{{ doc("google_dv360_post_click_conversions") }}'
+      - name: post_impression_conversions
+        description: '{{ doc("google_dv360_post_impression_conversions") }}'
+      - name: conversions
+        description: '{{ doc("google_dv360_conversions") }}'
+      - name: cm360_post_click_revenue
+        description: '{{ doc("google_dv360_cm360_post_click_revenue") }}'
+      - name: cm360_post_view_revenue
+        description: '{{ doc("google_dv360_cm360_post_view_revenue") }}'
+      - name: video_skips
+        description: '{{ doc("google_dv360_video_skips") }}'
+      - name: table_suffix
+        description: "{{ doc('google_dv360_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_dv360_insertion_timestamp') }}"

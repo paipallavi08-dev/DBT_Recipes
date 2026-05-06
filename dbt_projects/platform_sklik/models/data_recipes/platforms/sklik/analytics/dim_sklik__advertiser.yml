@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_sklik__advertiser
+    description: 'Dimension table for Sklik Advertisers'
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('sklik_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('sklik_advertiser_name') }}"
+      - name: advertiser_name_harmonised
+        description: "{{ doc('sklik_advertiser_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('sklik_insertion_timestamp') }}"

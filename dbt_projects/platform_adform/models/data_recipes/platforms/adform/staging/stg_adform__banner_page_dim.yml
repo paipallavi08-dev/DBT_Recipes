@@ -1,0 +1,35 @@
+---
+version: 2
+models:
+  - name: stg_adform__banner_page_dim
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          creative_id, creative_object_id, conversion_id and table_suffix
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: creative_id
+        description: "{{ doc('adform_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('adform_creative_name') }}"
+      - name: creative_object_id
+        description: "{{ doc('adform_creative_object_id') }}"
+      - name: creative_category
+        description: "{{ doc('adform_creative_category') }}"
+      - name: creative_type
+        description: "{{ doc('adform_creative_type') }}"
+      - name: creative_size
+        description: "{{ doc('adform_creative_size') }}"
+      - name: conversion_id
+        description: "{{ doc('adform_conversion_id') }}"
+      - name: conversion_name
+        description: "{{ doc('adform_conversion_name') }}"
+      - name: table_suffix
+        description: "{{ doc('adform_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('adform_insertion_timestamp') }}"

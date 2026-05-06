@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_teads__advertiser
+    description: 'Dimension table for Teads Advertisers'
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('teads_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('teads_advertiser_name') }}"
+      - name: advertiser_name_harmonised
+        description: "{{ doc('teads_advertiser_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('teads_insertion_timestamp') }}"

@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_flashtalking__advertiser
+    description: "Dimension table for Advertiser"
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('flashtalking_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('flashtalking_advertiser_name') }}"
+      - name: advertiser_name_harmonised
+        description: "{{ doc('flashtalking_advertiser_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('flashtalking_insertion_timestamp') }}"

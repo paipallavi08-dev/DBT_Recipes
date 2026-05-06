@@ -1,0 +1,59 @@
+---
+version: 2
+models:
+  - name: fct_sklik__adgroup
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, and currency.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("sklik_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("sklik_advertiser_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_sklik__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+      - name: campaign_id
+        description: '{{ doc("sklik_campaign_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_sklik__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+      - name: media_buy_id
+        description: '{{ doc("sklik_media_buy_id") }}'
+        data_tests:
+          - relationships:
+              to: ref('dim_sklik__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+      - name: currency
+        description: '{{ doc("sklik_currency") }}'
+      - name: costs
+        description: '{{ doc("sklik_costs") }}'
+      - name: clicks
+        description: '{{ doc("sklik_clicks") }}'
+      - name: impressions
+        description: '{{ doc("sklik_impressions") }}'
+      - name: conversions
+        description: '{{ doc("sklik_conversions") }}'
+      - name: conversions_value
+        description: '{{ doc("sklik_conversions_value") }}'
+      - name: position
+        description: '{{ doc("sklik_position") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("sklik_insertion_timestamp") }}'

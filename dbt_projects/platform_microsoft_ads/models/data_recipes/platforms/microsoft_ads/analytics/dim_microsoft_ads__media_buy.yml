@@ -1,0 +1,16 @@
+---
+version: 2
+models:
+  - name: dim_microsoft_ads__media_buy
+    description: ''
+    columns:
+      - name: media_buy_id
+        description: "{{ doc('microsoft_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('microsoft_media_buy_name') }}"
+      - name: media_buy_name_harmonised
+        description: "{{ doc('microsoft_media_buy_name_harmonised') }}"
+      - name: media_buy_status
+        description: "{{ doc('microsoft_media_buy_status') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('microsoft_insertion_timestamp') }}"

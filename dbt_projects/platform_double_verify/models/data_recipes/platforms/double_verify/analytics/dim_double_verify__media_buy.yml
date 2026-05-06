@@ -1,0 +1,20 @@
+---
+version: 2
+models:
+  - name: dim_double_verify__media_buy
+    description: "Dimension table for DoubleVerify ad placements, combining Ads and YouTube sources"
+    columns:
+      - name: media_buy_name
+        description: '{{ doc("double_verify_media_buy_name") }}'
+      - name: media_buy_size
+        description: '{{ doc("double_verify_media_buy_size") }}'
+      - name: media_property
+        description: '{{ doc("double_verify_media_property") }}'
+      - name: media_type
+        description: '{{ doc("double_verify_media_type") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("double_verify_insertion_timestamp") }}'
+      - name: source
+        description: '{{ doc("double_verify_source") }}'
+      - name: media_buy_id
+        description: '{{ doc("double_verify_media_buy_id") }}'

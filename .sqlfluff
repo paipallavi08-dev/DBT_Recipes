@@ -1,0 +1,77 @@
+[sqlfluff]
+templater = dbt
+dialect = bigquery
+max_line_length = 200
+large_file_skip_byte_limit = 0
+# AL06 = Enforce table alias lengths in from clauses and join conditions.
+# AL09 = Column aliases should not alias to itself, i.e. self-alias.
+# CP02 = Inconsistent capitalisation of unquoted identifiers.
+# RF04 = Keywords should not be used as identifiers.
+# RF05 = Do not use special characters in identifiers.
+# ST06 = Select wildcards then simple targets before calculations and aggregates.
+# RF01 = Reference '<table_name>' refers to table/view not found in the FROM clause or found in ancestor statement.
+# AM08 = Implicit cross join detected.
+# LT15 = Too many consecutive blank lines.
+
+exclude_rules = AL06, AL09, CP02, RF04, RF05, ST06, RF01, AM08, LT15
+
+[sqlfluff:templater:dbt]
+project_dir = dbt_measure/
+profiles_dir = .
+
+[sqlfluff:rules]
+
+# When an operator splits a line of code over two lines, the operator should be on the second one
+operator_new_lines = after
+
+# if a comment would take the line over the maximum length that's ok, or if the whole line is a comment
+[sqlfluff:rules:layout.long_lines]
+ignore_comment_lines = True
+ignore_comment_clauses = True
+
+# table qualification rules
+# even when there is a single table it should be aliased and aliasing should have an explicit AS keyword
+# This is currently disabled as doesn't work with BigQuery structs
+# single_table_references = qualified
+[sqlfluff:rules:aliasing.column]
+aliasing = explicit
+
+# table aliases should be long enough to easily identify but not so long that they impede understanding
+[sqlfluff:rules:aliasing.length]
+min_alias_length = 3
+max_alias_length = 5
+
+# subqueries should be converted to CTE's in all cases - disabled for now after discussion
+# forbid_subquery_in = both
+
+# when working with DBT ending statements with semicolons sometimes causes issues, so disable that rule
+[sqlfluff:rules:convention.terminator]
+require_final_semicolon = False
+
+# group by should always use column names
+[sqlfluff:rules:ambiguous.column_references]
+group_by_and_order_by_style = explicit
+
+# indentation rules
+[sqlfluff:indentation]
+indent_unit = space
+tab_space_size = 4
+indented_joins = true
+# this means joins are indented by one unit and their conditions are also indented by one unit
+
+# trailing commas only
+[sqlfluff:layout:type:comma]
+line_position = trailing
+
+# keywords should be upper case, e.g SELECT, WHERE
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = upper
+
+# column references and names should be lowercase to enable distinguishment between functions/keywords and columns
+[sqlfluff:rules:capitalisation.identifiers]
+extended_capitalisation_policy = lower
+
+
+# function names should be upper case, e.g SUM, COUNT
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = upper

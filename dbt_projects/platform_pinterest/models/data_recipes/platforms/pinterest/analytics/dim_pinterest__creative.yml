@@ -1,0 +1,20 @@
+---
+version: 2
+models:
+  - name: dim_pinterest__creative
+    description: ''
+    columns:
+      - name: creative_id
+        description: "{{ doc('pinterest_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('pinterest_creative_name') }}"
+      - name: creative_name_harmonised
+        description: "{{ doc('pinterest_creative_name_harmonised') }}"
+      - name: creative_type
+        description: "{{ doc('pinterest_creative_type') }}"
+      - name: creative_click_url
+        description: "{{ doc('pinterest_creative_click_url') }}"
+      - name: creative_status
+        description: "{{ doc('pinterest_creative_status') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('pinterest_insertion_timestamp') }}"

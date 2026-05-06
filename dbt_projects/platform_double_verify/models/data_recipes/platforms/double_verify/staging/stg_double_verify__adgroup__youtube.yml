@@ -1,0 +1,81 @@
+---
+version: 2
+models:
+  - name: stg_double_verify__adgroup__youtube
+    description: 'Staging model for DoubleVerify YouTube Ads'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier generated for each record in the staging table.
+          This key is generated based on the combination of event_date, subunit, advertiser_id,
+          campaign_id, media_buy_id, and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("double_verify_event_date") }}'
+      - name: media_type
+        description: '{{ doc("double_verify_media_type") }}'
+      - name: account_id
+        description: '{{ doc("double_verify_account_id") }}'
+      - name: account_name
+        description: '{{ doc("double_verify_account_name") }}'
+      - name: advertiser_name
+        description: '{{ doc("double_verify_advertiser_name") }}'
+      - name: advertiser_id
+        description: '{{ doc("double_verify_advertiser_id") }}'
+      - name: campaign_id
+        description: '{{ doc("double_verify_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("double_verify_campaign_name") }}'
+      - name: media_buy_id
+        description: '{{ doc("double_verify_media_buy_id") }}'
+      - name: media_buy_name
+        description: '{{ doc("double_verify_media_buy_name") }}'
+      - name: device_id
+        description: '{{ doc("double_verify_device_id") }}'
+      - name: device_category
+        description: '{{ doc("double_verify_device_category") }}'
+      - name: audible_impressions
+        description: '{{ doc("double_verify_audible_impressions") }}'
+      - name: authentic_impressions_viewable
+        description: '{{ doc("double_verify_authentic_impressions_viewable") }}'
+      - name: fraud_sivt_free_ads
+        description: '{{ doc("double_verify_fraud_sivt_free_ads") }}'
+      - name: audible_impressions_viewable
+        description: '{{ doc("double_verify_audible_impressions_viewable") }}'
+      - name: fraud_sivt_incidents
+        description: '{{ doc("double_verify_fraud_sivt_incidents") }}'
+      - name: monitored_ads
+        description: '{{ doc("double_verify_monitored_ads") }}'
+      - name: authentic_ads
+        description: '{{ doc("double_verify_authentic_ads") }}'
+      - name: impressions_viewable
+        description: '{{ doc("double_verify_impressions_viewable") }}'
+      - name: brand_safe_ads
+        description: '{{ doc("double_verify_brand_safe_ads") }}'
+      - name: viewability_measured_impressions
+        description: '{{ doc("double_verify_viewability_measured_impressions") }}'
+      - name: q1_completed_and_impressions_viewable
+        description: '{{ doc("double_verify_q1_completed_and_impressions_viewable") }}'
+      - name: q1_completed_impressions
+        description: '{{ doc("double_verify_q1_completed_impressions") }}'
+      - name: q2_completed_and_impressions_viewable
+        description: '{{ doc("double_verify_q2_completed_and_impressions_viewable") }}'
+      - name: q2_completed_impressions
+        description: '{{ doc("double_verify_q2_completed_impressions") }}'
+      - name: q3_completed_and_impressions_viewable
+        description: '{{ doc("double_verify_q3_completed_and_impressions_viewable") }}'
+      - name: q3_completed_impressions
+        description: '{{ doc("double_verify_q3_completed_impressions") }}'
+      - name: q4_completed_and_impressions_viewable
+        description: '{{ doc("double_verify_q4_completed_and_impressions_viewable") }}'
+      - name: brand_suitability_incidents
+        description: '{{ doc("double_verify_brand_suitability_incidents") }}'
+      - name: brand_suitable_ads
+        description: '{{ doc("double_verify_brand_suitable_ads") }}'
+      - name: table_suffix
+        description: '{{ doc("double_verify_table_suffix") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("double_verify_insertion_timestamp") }}'

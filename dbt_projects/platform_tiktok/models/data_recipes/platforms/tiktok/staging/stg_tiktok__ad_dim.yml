@@ -1,0 +1,44 @@
+---
+version: 2
+models:
+  - name: stg_tiktok__ad_dim
+    description: 'Staging model for tiktok Ad dimension'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each ad.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, creative_id and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("tiktok_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("tiktok_advertiser_id") }}'
+      - name: campaign_id
+        description: '{{ doc("tiktok_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("tiktok_campaign_name") }}'
+      - name: media_buy_id
+        description: '{{ doc("tiktok_media_buy_id") }}'
+      - name: creative_id
+        description: '{{ doc("tiktok_creative_id") }}'
+      - name: creative_name
+        description: '{{ doc("tiktok_creative_name") }}'
+      - name: creative_text
+        description: '{{ doc("tiktok_creative_text") }}'
+      - name: creative_format
+        description: '{{ doc("tiktok_creative_format") }}'
+      - name: creative_type
+        description: '{{ doc("tiktok_creative_type") }}'
+      - name: create_time
+        description: '{{ doc("tiktok_create_time") }}'
+      - name: table_suffix
+        description: '{{ doc("tiktok_table_suffix") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("tiktok_insertion_timestamp") }}'

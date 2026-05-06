@@ -1,0 +1,174 @@
+---
+version: 2
+sources:
+  - name: raw_google_ads_youtube
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_google_ads_youtube', false) }}"
+    tables:
+      - name: raw_google-ads_youtube-search-performance_*
+      - name: raw_google-ads_youtube-search-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: day
+              data_type: date
+        columns:
+          - name: ad_id
+            data_type: string
+          - name: ad_name
+            data_type: string
+          - name: ad_type
+            data_type: string
+          - name: ad_group
+            data_type: string
+          - name: ad_group_id
+            data_type: string
+          - name: ad_group_type
+            data_type: string
+          - name: bid_strategy_type__campaign_
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: advertising_channel
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: conversions
+            data_type: string
+          - name: cost
+            data_type: string
+          - name: currency
+            data_type: string
+          - name: customer_id
+            data_type: string
+          - name: customer_name
+            data_type: string
+          - name: day
+            data_type: date
+          - name: device
+            data_type: string
+          - name: engagements
+            data_type: string
+          - name: headline_1
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: network
+            data_type: string
+          - name: video_id
+            data_type: string
+          - name: video_channel_id
+            data_type: string
+          - name: video_duration
+            data_type: string
+          - name: video_played_to_100_
+            data_type: string
+          - name: video_played_to_25_
+            data_type: string
+          - name: video_played_to_50_
+            data_type: string
+          - name: video_played_to_75_
+            data_type: string
+          - name: video_title
+            data_type: string
+          - name: views
+            data_type: string
+          - name: optimization_goal_types
+            data_type: string
+          - name: image_height
+            data_type: string
+          - name: image_width
+            data_type: string
+          - name: ad_group_ad_labels
+            data_type: string
+      - name: raw_google-ads_youtube-age_*
+      - name: raw_google-ads_youtube-age_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: day
+              data_type: date
+        columns:
+          - name: day
+            data_type: date
+          - name: customer_id
+            data_type: string
+          - name: customer_name
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: ad_group_id
+            data_type: string
+          - name: ad_group
+            data_type: string
+          - name: ad_group_criterion_age_range_type
+            data_type: string
+          - name: currency
+            data_type: string
+          - name: cost
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: views
+            data_type: string
+          - name: video_played_to_25_
+            data_type: string
+          - name: video_played_to_50_
+            data_type: string
+          - name: video_played_to_75_
+            data_type: string
+          - name: video_played_to_100_
+            data_type: string
+          - name: conversions
+            data_type: string
+      - name: raw_google-ads_youtube-gender_*
+      - name: raw_google-ads_youtube-gender_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: day
+              data_type: date
+        columns:
+          - name: day
+            data_type: date
+          - name: customer_id
+            data_type: string
+          - name: customer_name
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: ad_group_id
+            data_type: string
+          - name: ad_group
+            data_type: string
+          - name: ad_group_criterion_gender_type
+            data_type: string
+          - name: currency
+            data_type: string
+          - name: cost
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: views
+            data_type: string
+          - name: video_played_to_25_
+            data_type: string
+          - name: video_played_to_50_
+            data_type: string
+          - name: video_played_to_75_
+            data_type: string
+          - name: video_played_to_100_
+            data_type: string
+          - name: conversions
+            data_type: string

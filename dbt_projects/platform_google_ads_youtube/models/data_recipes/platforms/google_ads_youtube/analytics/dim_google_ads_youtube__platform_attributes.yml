@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_google_ads_youtube__platform_attributes
+    description: 'Dimension model for Google Ads YouTube platform attributes including age and gender demographics'
+    columns:
+      - name: platform_attributes_id
+        description: "{{ doc('google_ads_youtube_platform_attributes_id') }}"
+      - name: age
+        description: "{{ doc('google_ads_youtube_age') }}"
+      - name: gender
+        description: "{{ doc('google_ads_youtube_gender') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_youtube_insertion_timestamp') }}"

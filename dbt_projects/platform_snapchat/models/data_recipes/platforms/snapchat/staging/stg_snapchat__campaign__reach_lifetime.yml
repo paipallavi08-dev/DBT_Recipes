@@ -1,0 +1,41 @@
+---
+version: 2
+models:
+  - name: stg_snapchat__campaign__reach_lifetime
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: ''
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: advertiser_id
+        description: "{{ doc('snapchat_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('snapchat_advertiser_name') }}"
+      - name: advertiser_type
+        description: "{{ doc('snapchat_advertiser_type') }}"
+      - name: campaign_id
+        description: "{{ doc('snapchat_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('snapchat_campaign_name') }}"
+      - name: campaign_status
+        description: "{{ doc('snapchat_campaign_status') }}"
+      - name: campaign_start_date
+        description: "{{ doc('snapchat_campaign_start_date') }}"
+      - name: campaign_end_date
+        description: "{{ doc('snapchat_campaign_end_date') }}"
+      - name: reach
+        description: "{{ doc('snapchat_reach') }}"
+      - name: frequency
+        description: "{{ doc('snapchat_frequency') }}"
+      - name: impressions
+        description: "{{ doc('snapchat_impressions') }}"
+      - name: table_suffix
+        description: "{{ doc('snapchat_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('snapchat_insertion_timestamp') }}"

@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+  - name: opb_cm360__directory_sites
+    description: 'Google Campaign Manager 360 Directory Site dimension for Olive passback'
+    columns:
+      - name: id
+        description: '{{ doc("google_cm360_site_directory_id") }}'
+      - name: name
+        description: '{{ doc("google_cm360_site_directory") }}'
+      - name: load_day
+        description: '{{ doc("google_cm360_insertion_timestamp") }}'

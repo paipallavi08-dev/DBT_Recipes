@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_google_dv360_youtube__advertiser
+    description: "Each record in this table represents dimensions for advertisers."
+    columns:
+      - name: advertiser_id
+        description: '{{ doc("google_dv360_youtube_advertiser_id") }}'
+      - name: advertiser_name
+        description: '{{ doc("google_dv360_youtube_advertiser_name") }}'
+      - name: advertiser_name_harmonised
+        description: '{{ doc("google_dv360_youtube_advertiser_name_harmonised") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("google_dv360_youtube_insertion_timestamp") }}'

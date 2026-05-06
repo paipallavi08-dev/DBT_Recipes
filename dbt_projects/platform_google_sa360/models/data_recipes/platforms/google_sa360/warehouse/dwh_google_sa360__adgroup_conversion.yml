@@ -1,0 +1,71 @@
+---
+version: 2
+models:
+  - name: dwh_google_sa360__adgroup_conversion
+    description: ""
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, device_id, advertiser_id, campaign_id, media_buy_id, conversion_id, and currency
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('google_sa360_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('google_sa360_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('google_sa360_advertiser_name') }}"
+      - name: customer_manager_id
+        description: "{{ doc('google_sa360_customer_manager_id') }}"
+      - name: campaign_agency
+        description: "{{ doc('google_sa360_campaign_agency') }}"
+      - name: campaign_advertiser_id
+        description: "{{ doc('google_sa360_campaign_advertiser_id') }}"
+      - name: campaign_advertiser_name
+        description: "{{ doc('google_sa360_campaign_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('google_sa360_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('google_sa360_campaign_name') }}"
+      - name: media_buy_id
+        description: "{{ doc('google_sa360_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('google_sa360_media_buy_name') }}"
+      - name: media_buy_type
+        description: "{{ doc('google_sa360_media_buy_type') }}"
+      - name: conversion_id
+        description: "{{ doc('google_sa360_conversion_id') }}"
+      - name: conversion_name
+        description: "{{ doc('google_sa360_conversion_name') }}"
+      - name: conversion_tag
+        description: "{{ doc('google_sa360_conversion_tag') }}"
+      - name: conversion_group_tag
+        description: "{{ doc('google_sa360_conversion_group_tag') }}"
+      - name: site_id
+        description: "{{ doc('google_sa360_site_id') }}"
+      - name: site_name
+        description: "{{ doc('google_sa360_site_name') }}"
+      - name: device_id
+        description: "{{ doc('google_sa360_device_id') }}"
+      - name: device_category
+        description: "{{ doc('google_sa360_device_category') }}"
+      - name: currency
+        description: "{{ doc('google_sa360_currency') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('google_sa360_post_impression_conversions') }}"
+      - name: all_conversions
+        description: "{{ doc('google_sa360_all_conversions') }}"
+      - name: revenue
+        description: "{{ doc('google_sa360_revenue') }}"
+      - name: cross_device_conversions
+        description: "{{ doc('google_sa360_cross_device_conversions') }}"
+      - name: cross_device_conversions_value
+        description: "{{ doc('google_sa360_cross_device_conversions_value') }}"
+      - name: table_suffix
+        description: "{{ doc('google_sa360_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_sa360_insertion_timestamp') }}"

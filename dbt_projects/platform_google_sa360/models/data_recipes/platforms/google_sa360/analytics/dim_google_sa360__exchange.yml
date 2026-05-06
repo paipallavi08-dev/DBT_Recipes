@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_google_sa360__exchange
+    description: 'Each record in this table represents dimensions for exchange.'
+    columns:
+      - name: site_id
+        description: "{{ doc('google_sa360_site_id') }}"
+      - name: exchange_id
+        description: "{{ doc('google_sa360_exchange_id') }}"
+      - name: exchange_name
+        description: "{{ doc('google_sa360_exchange_name') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_sa360_insertion_timestamp') }}"

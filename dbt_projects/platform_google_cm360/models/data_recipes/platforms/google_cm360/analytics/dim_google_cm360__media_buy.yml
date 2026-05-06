@@ -1,0 +1,26 @@
+---
+version: 2
+models:
+  - name: dim_google_cm360__media_buy
+    description: ''
+    columns:
+      - name: media_buy_id
+        description: '{{ doc("google_cm360_media_buy_id") }}'
+      - name: media_buy_external_id
+        description: '{{ doc("google_cm360_media_buy_external_id") }}'
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: media_buy_name
+        description: '{{ doc("google_cm360_media_buy_name") }}'
+      - name: media_buy_name_harmonised
+        description: '{{ doc("google_cm360_media_buy_name_harmonised") }}'
+      - name: media_buy_package_id
+        description: '{{ doc("google_cm360_media_buy_package_id") }}'
+      - name: media_buy_package_name
+        description: '{{ doc("google_cm360_media_buy_package_name") }}'
+      - name: media_buy_budget
+        description: '{{ doc("google_cm360_media_buy_budget") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("google_cm360_insertion_timestamp") }}'

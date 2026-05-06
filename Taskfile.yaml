@@ -1,0 +1,13 @@
+---
+version: '3'
+
+tasks:
+  pc:
+    desc: Runs pre-commit checks against the repository
+    cmds:
+      - pre-commit run --all-files
+
+  czc:
+    desc: Used commitizen for commiting
+    cmds:
+      - cz c -- -s

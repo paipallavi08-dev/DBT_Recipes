@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_adform__site
+    description: ''
+    columns:
+      - name: site_id
+        description: "{{ doc('adform_site_id') }}"
+      - name: site_name
+        description: "{{ doc('adform_site_name') }}"
+      - name: site_name_harmonised
+        description: "{{ doc('adform_site_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('adform_insertion_timestamp') }}"

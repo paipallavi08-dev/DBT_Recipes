@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_xandr__conversion
+    description: ''
+    columns:
+      - name: conversion_id
+        description: "{{ doc('xandr_conversion_id') }}"
+      - name: conversion_name
+        description: "{{ doc('xandr_conversion_name') }}"
+      - name: conversion_name_harmonised
+        description: "{{ doc('xandr_conversion_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('xandr_insertion_timestamp') }}"

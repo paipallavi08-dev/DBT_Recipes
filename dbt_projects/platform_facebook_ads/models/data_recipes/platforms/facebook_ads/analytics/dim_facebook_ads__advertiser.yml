@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_facebook_ads__advertiser
+    description: ''
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('facebook_ads_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('facebook_ads_advertiser_name') }}"
+      - name: advertiser_name_harmonised
+        description: "{{ doc('facebook_ads_advertiser_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('facebook_ads_insertion_timestamp') }}"

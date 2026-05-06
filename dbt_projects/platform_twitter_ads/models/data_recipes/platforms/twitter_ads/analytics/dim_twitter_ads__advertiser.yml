@@ -1,0 +1,18 @@
+---
+version: 2
+models:
+  - name: dim_twitter_ads__advertiser
+    description: 'Dimensional model for twitter ads advertiser'
+    columns:
+      - name: advertiser_id
+        description: '{{ doc("twitter_ads_advertiser_id") }}'
+      - name: advertiser_name
+        description: '{{ doc("twitter_ads_advertiser_name") }}'
+      - name: advertiser_name_harmonised
+        description: '{{ doc("twitter_ads_advertiser_name_harmonised") }}'
+      - name: advertiser_id_ui
+        description: '{{ doc("twitter_ads_advertiser_id_ui") }}'
+      - name: advertiser_timezone
+        description: '{{ doc("twitter_ads_advertiser_timezone") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("twitter_ads_insertion_timestamp") }}'

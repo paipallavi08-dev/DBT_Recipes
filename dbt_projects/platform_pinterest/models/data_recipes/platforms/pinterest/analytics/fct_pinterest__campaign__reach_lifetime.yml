@@ -1,0 +1,36 @@
+---
+version: 2
+models:
+  - name: fct_pinterest__campaign__reach_lifetime
+    description: ''
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('pinterest_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_pinterest__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+                enabled: true
+      - name: campaign_id
+        description: "{{ doc('pinterest_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_pinterest__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+                enabled: true
+      - name: reach
+        description: "{{ doc('pinterest_reach') }}"
+      - name: frequency
+        description: "{{ doc('pinterest_frequency') }}"
+      - name: paid_impressions
+        description: "{{ doc('pinterest_paid_impressions') }}"
+      - name: paid_impression
+        description: "{{ doc('pinterest_paid_impression') }}"
+      - name: earned_impressions
+        description: "{{ doc('pinterest_earned_impressions') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('pinterest_insertion_timestamp') }}"

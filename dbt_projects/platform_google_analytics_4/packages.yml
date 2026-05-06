@@ -1,0 +1,5 @@
+---
+packages:
+  - git: "https://gitlab.com/2sixty/measure/shared/data-recipes-packages.git"
+    revision: "main"
+    subdirectory: "dbt_projects/dbt_measure_utils"

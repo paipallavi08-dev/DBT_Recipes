@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+  - name: dim_google_ads_youtube__exchange
+    description: 'Each record in this table represents dimensions for exchange.'
+    columns:
+      - name: exchange_id
+        description: "{{ doc('google_ads_youtube_exchange_id') }}"
+      - name: exchange_name
+        description: "{{ doc('google_ads_youtube_exchange_name') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_youtube_insertion_timestamp') }}"

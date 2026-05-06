@@ -1,0 +1,37 @@
+---
+version: 2
+models:
+  - name: stg_exchange_rate
+    description: ''
+    data_tests:
+      - mutually_exclusive_ranges:
+          lower_bound_column: valid_from
+          upper_bound_column: COALESCE(valid_to, '2099-12-31')
+          partition_by: source_currency, target_currency
+          gaps: required
+          config:
+            severity: warn
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each exchange rate entry.
+          This key is generated based on the combination of;
+          source_currency, target_currency, valid_from and valid_to.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: source_currency
+        description: '{{ doc("exchange_rate_source_currency") }}'
+      - name: target_currency
+        description: '{{ doc("exchange_rate_target_currency") }}'
+      - name: exchange_rate
+        description: '{{ doc("exchange_rate_exchange_rate") }}'
+      - name: valid_from
+        description: '{{ doc("exchange_rate_valid_from") }}'
+      - name: valid_to
+        description: '{{ doc("exchange_rate_valid_to") }}'
+      - name: table_suffix
+        description: '{{ doc("exchange_rate_table_suffix") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("exchange_rate_insertion_timestamp") }}'

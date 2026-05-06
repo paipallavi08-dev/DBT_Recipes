@@ -1,0 +1,26 @@
+---
+version: 2
+models:
+  - name: dim_sklik__entity_hierarchy
+    description: 'Dimension table for entity hierarchy'
+    columns:
+      - name: entity_hierarchy_id
+        description: "{{ doc('sklik_entity_hierarchy_id') }}"
+      - name: advertiser_id
+        description: "{{ doc('sklik_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('sklik_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('sklik_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('sklik_campaign_name') }}"
+      - name: media_buy_id
+        description: "{{ doc('sklik_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('sklik_media_buy_name') }}"
+      - name: creative_id
+        description: "{{ doc('sklik_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('sklik_creative_name') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('sklik_insertion_timestamp') }}"

@@ -1,0 +1,17 @@
+# These paths should be mirrored in the exclude section of sqlfluff-lint hook in .pre-commit-config.yaml 
+# Ignore dbt output files
+**/target/
+**/dbt_packages/
+
+# Ignore one-off analyses files
+**/analyses/
+
+# Macros are also excluded here to simplify the complex subject of macro templating. 
+**/macros/
+
+# Ignore files from venv.
+venv/
+.venv/
+
+# Ignore any ".md" files
+*.md

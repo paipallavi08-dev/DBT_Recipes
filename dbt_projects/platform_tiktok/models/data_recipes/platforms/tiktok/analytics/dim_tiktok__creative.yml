@@ -1,0 +1,20 @@
+---
+version: 2
+models:
+  - name: dim_tiktok__creative
+    description: 'Dimensional model for tiktok creative'
+    columns:
+      - name: creative_id
+        description: '{{ doc("tiktok_creative_id") }}'
+      - name: creative_name
+        description: '{{ doc("tiktok_creative_name") }}'
+      - name: creative_name_harmonised
+        description: '{{ doc("tiktok_creative_name_harmonised") }}'
+      - name: creative_text
+        description: '{{ doc("tiktok_creative_text") }}'
+      - name: creative_format
+        description: '{{ doc("tiktok_creative_format") }}'
+      - name: creative_type
+        description: '{{ doc("tiktok_creative_type") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("tiktok_insertion_timestamp") }}'

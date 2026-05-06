@@ -1,0 +1,46 @@
+---
+version: 2
+models:
+  - name: dim_facebook_ads__media_buy
+    description: ''
+    columns:
+      - name: media_buy_id
+        description: "{{ doc('facebook_ads_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('facebook_ads_media_buy_name') }}"
+      - name: media_buy_name_harmonised
+        description: "{{ doc('facebook_ads_media_buy_name_harmonised') }}"
+      - name: media_buy_status
+        description: "{{ doc('facebook_ads_media_buy_status') }}"
+      - name: media_buy_start_date
+        description: "{{ doc('facebook_ads_media_buy_start_date') }}"
+      - name: media_buy_end_date
+        description: "{{ doc('facebook_ads_media_buy_end_date') }}"
+      - name: media_buy_type
+        description: "{{ doc('facebook_ads_media_buy_type') }}"
+      - name: media_buy_targeting_type
+        description: "{{ doc('facebook_ads_media_buy_targeting_type') }}"
+      - name: media_buy_targeting_age
+        description: "{{ doc('facebook_ads_media_buy_targeting_age') }}"
+      - name: media_buy_targeting_gender
+        description: "{{ doc('facebook_ads_media_buy_targeting_gender') }}"
+      - name: media_buy_targeting_location
+        description: "{{ doc('facebook_ads_media_buy_targeting_location') }}"
+      - name: media_buy_targeting_device
+        description: "{{ doc('facebook_ads_media_buy_targeting_device') }}"
+      - name: media_buy_targeting_language
+        description: "{{ doc('facebook_ads_media_buy_targeting_language') }}"
+      - name: media_buy_targeting_audience
+        description: "{{ doc('facebook_ads_media_buy_targeting_audience') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('facebook_ads_insertion_timestamp') }}"
+      - name: media_buy_cost_model
+        description: "{{ doc('facebook_ads_media_buy_cost_model') }}"
+      - name: media_buy_billing_event
+        description: "{{ doc('facebook_ads_media_buy_billing_event') }}"
+      - name: media_buy_label
+        description: "{{ doc('facebook_ads_media_buy_label') }}"
+      - name: media_buy_budget
+        description: "{{ doc('facebook_ads_media_buy_budget') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('facebook_ads_insertion_timestamp') }}"

@@ -1,0 +1,124 @@
+---
+version: 2
+sources:
+  - name: raw_sklik
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_sklik', false) }}"
+    tables:
+
+      - name: raw_sklik_ad-performance_*
+      - name: raw_sklik_ad-performance_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: viewershiprate
+            data_type: string
+          - name: conversions
+            data_type: string
+          - name: conversionvalue
+            data_type: string
+          - name: avgpos
+            data_type: string
+          - name: totalmoney
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: views
+            data_type: string
+          - name: adtype
+            data_type: string
+          - name: name
+            data_type: string
+          - name: creative3
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: id
+            data_type: string
+          - name: creative1
+            data_type: string
+          - name: group_name
+            data_type: string
+          - name: group_id
+            data_type: string
+          - name: creative2
+            data_type: string
+          - name: account_id
+            data_type: string
+          - name: account_name
+            data_type: string
+          - name: granularity
+            data_type: string
+
+
+      - name: raw_sklik_adgroup-report_*
+      - name: raw_sklik_adgroup-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: conversions
+            data_type: string
+          - name: conversionvalue
+            data_type: string
+          - name: avgpos
+            data_type: string
+          - name: totalmoney
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: name
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: campaign_id
+            data_type: string
+          - name: id
+            data_type: string
+          - name: account_id
+            data_type: string
+          - name: account_name
+            data_type: string
+          - name: granularity
+            data_type: string
+
+      - name: raw_sklik_campaign-report_*
+      - name: raw_sklik_campaign-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: impressions
+            data_type: string
+          - name: name
+            data_type: string
+          - name: id
+            data_type: string
+          - name: type
+            data_type: string
+          - name: account_id
+            data_type: string
+          - name: account_name
+            data_type: string
+          - name: granularity
+            data_type: string

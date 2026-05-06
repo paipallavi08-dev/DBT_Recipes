@@ -1,0 +1,33 @@
+---
+version: 2
+models:
+  - name: dwh_adform__banner_page_dim
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          creative_id and conversion_id
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: creative_id
+        description: "{{ doc('adform_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('adform_creative_name') }}"
+      - name: creative_object_id
+        description: "{{ doc('adform_creative_object_id') }}"
+      - name: creative_category
+        description: "{{ doc('adform_creative_category') }}"
+      - name: creative_type
+        description: "{{ doc('adform_creative_type') }}"
+      - name: creative_size
+        description: "{{ doc('adform_creative_size') }}"
+      - name: conversion_id
+        description: "{{ doc('adform_conversion_id') }}"
+      - name: conversion_name
+        description: "{{ doc('adform_conversion_name') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('adform_insertion_timestamp') }}"

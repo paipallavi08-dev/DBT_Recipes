@@ -1,0 +1,15 @@
+---
+version: 2
+
+macros:
+  - name: generate_surrogate_key
+    description: Iterates over a list of fields, converts them to strings and handles null values, concatenates them with delimiters, and calculates a hash value for a unique surrogate key. This a dbt-utils macro.
+    arguments:
+      - name: field_list
+        description: A list of field names to be used for generating the surrogate key.
+  - name: group_by
+    description: Generates a comma-separated list of numbers from 1 to n for use in a GROUP BY clause. This a dbt-utils macro.
+  - name: standardised_materialisation_config
+    description: TODO
+  - name: load_based_filter
+    description: TODO

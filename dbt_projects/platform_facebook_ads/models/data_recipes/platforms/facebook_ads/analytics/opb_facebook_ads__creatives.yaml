@@ -1,0 +1,18 @@
+---
+version: 2
+models:
+  - name: opb_facebook_ads__creatives
+    description: 'Facebook Ads Creative dimension for Olive passback'
+    columns:
+      - name: client
+        description: '{{ doc("facebook_ads_client") }}'
+      - name: id
+        description: '{{ doc("facebook_ads_creative_asset_id") }}'
+      - name: name
+        description: '{{ doc("facebook_ads_creative_library_name") }}'
+      - name: account_id
+        description: '{{ doc("facebook_ads_advertiser_id") }}'
+      - name: url_tags
+        description: '{{ doc("facebook_ads_creative_url_tags") }}'
+      - name: load_date
+        description: '{{ doc("facebook_ads_insertion_timestamp") }}'

@@ -1,0 +1,16 @@
+---
+version: 2
+models:
+  - name: dim_ttd__creative
+    description: ''
+    columns:
+      - name: creative_id
+        description: "{{ doc('ttd_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('ttd_creative_name') }}"
+      - name: creative_name_harmonised
+        description: "{{ doc('ttd_creative_name_harmonised') }}"
+      - name: creative_type
+        description: "{{ doc('ttd_creative_type') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('ttd_insertion_timestamp') }}"

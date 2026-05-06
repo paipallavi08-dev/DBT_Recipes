@@ -1,0 +1,174 @@
+---
+version: 2
+sources:
+  - name: raw_google_analytics_4
+    freshness:
+      warn_after: {count: 1, period: day}
+    loaded_at_field: dt_created
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_google_analytics_4', false) }}"
+    tables:
+      - name: raw_google-analytics-data_event-report_*
+      - name: raw_google-analytics-data_event-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: eventname
+            data_type: string
+          - name: eventcount
+            data_type: string
+          - name: eventvalue
+            data_type: string
+          - name: eventcountperuser
+            data_type: string
+          - name: totalusers
+            data_type: string
+          - name: totalrevenue
+            data_type: string
+          - name: propertyid
+            data_type: string
+          - name: sessioncampaignname
+            data_type: string
+          - name: sessionsource
+            data_type: string
+          - name: sessionmedium
+            data_type: string
+          - name: streamname
+            data_type: string
+          - name: streamid
+            data_type: string
+          - name: pagepath
+            data_type: string
+
+      - name: raw_google-analytics-data_page-report_*
+      - name: raw_google-analytics-data_page-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: pagepath
+            data_type: string
+          - name: pagetitle
+            data_type: string
+          - name: date
+            data_type: date
+          - name: sessioncampaignname
+            data_type: string
+          - name: sessionmedium
+            data_type: string
+          - name: sessionsource
+            data_type: string
+          - name: hostname
+            data_type: string
+          - name: streamid
+            data_type: string
+          - name: streamname
+            data_type: string
+          - name: screenpageviews
+            data_type: string
+          - name: engagedsessions
+            data_type: string
+          - name: promotionviews
+            data_type: string
+          - name: totalusers
+            data_type: string
+          - name: transactions
+            data_type: string
+          - name: purchaserevenue
+            data_type: string
+          - name: sessions
+            data_type: string
+          - name: bouncerate
+            data_type: string
+          - name: userengagementduration
+            data_type: string
+          - name: propertyid
+            data_type: string
+
+      - name: raw_google-analytics-data_device-report_*
+      - name: raw_google-analytics-data_device-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: devicecategory
+            data_type: string
+          - name: devicemodel
+            data_type: string
+          - name: newusers
+            data_type: string
+          - name: sessions
+            data_type: string
+          - name: propertyid
+            data_type: string
+          - name: sessioncampaignname
+            data_type: string
+          - name: sessiongoogleadskeyword
+            data_type: string
+          - name: browser
+            data_type: string
+          - name: streamid
+            data_type: string
+          - name: streamname
+            data_type: string
+          - name: sessionmedium
+            data_type: string
+          - name: sessionsource
+            data_type: string
+          - name: engagedsessions
+            data_type: string
+          - name: userengagementduration
+            data_type: string
+          - name: purchaserevenue
+            data_type: string
+          - name: transactions
+            data_type: string
+          - name: bouncerate
+            data_type: string
+          - name: totalusers
+            data_type: string
+
+      - name: raw_google-analytics-data_ecommerce-report_*
+      - name: raw_google-analytics-data_ecommerce-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: date
+            data_type: date
+          - name: sessioncampaignname
+            data_type: string
+          - name: sessionsource
+            data_type: string
+          - name: sessionmedium
+            data_type: string
+          - name: streamname
+            data_type: string
+          - name: streamid
+            data_type: string
+          - name: pagepath
+            data_type: string
+          - name: itemid
+            data_type: string
+          - name: itemname
+            data_type: string
+          - name: itemrevenue
+            data_type: string
+          - name: firsttimepurchasers
+            data_type: string
+          - name: propertyid
+            data_type: string

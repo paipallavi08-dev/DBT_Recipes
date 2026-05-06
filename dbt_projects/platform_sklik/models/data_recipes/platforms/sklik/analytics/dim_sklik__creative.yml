@@ -1,0 +1,16 @@
+---
+version: 2
+models:
+  - name: dim_sklik__creative
+    description: 'Dimension table for Sklik Creative'
+    columns:
+      - name: creative_id
+        description: "{{ doc('sklik_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('sklik_creative_name') }}"
+      - name: creative_name_harmonised
+        description: "{{ doc('sklik_creative_name_harmonised') }}"
+      - name: creative_type
+        description: "{{ doc('sklik_creative_type') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('sklik_insertion_timestamp') }}"

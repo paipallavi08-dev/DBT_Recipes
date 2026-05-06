@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_google_ads__audience
+    description: 'Each record in this table represents dimensions for audience.'
+    columns:
+      - name: audience_id
+        description: "{{ doc('google_ads_audience_id') }}"
+      - name: audience_type
+        description: "{{ doc('google_ads_audience_type') }}"
+      - name: audience_name
+        description: "{{ doc('google_ads_audience_name') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_insertion_timestamp') }}"

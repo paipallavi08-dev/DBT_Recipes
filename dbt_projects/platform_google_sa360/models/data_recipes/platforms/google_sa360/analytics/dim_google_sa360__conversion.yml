@@ -1,0 +1,22 @@
+---
+version: 2
+models:
+  - name: dim_google_sa360__conversion
+    description: "Each record in this table represents dimensions for conversions."
+    columns:
+      - name: site_id
+        description: "{{ doc('google_sa360_site_id') }}"
+      - name: conversion_id
+        description: "{{ doc('google_sa360_conversion_id') }}"
+      - name: conversion_name
+        description: "{{ doc('google_sa360_conversion_name') }}"
+      - name: conversion_name_harmonised
+        description: "{{ doc('google_sa360_conversion_name_harmonised') }}"
+      - name: conversion_category
+        description: "{{ doc('google_sa360_conversion_category') }}"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: insertion_timestamp
+        description: "{{ doc('google_sa360_insertion_timestamp') }}"

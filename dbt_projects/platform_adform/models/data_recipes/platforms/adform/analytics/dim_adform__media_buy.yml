@@ -1,0 +1,18 @@
+---
+version: 2
+models:
+  - name: dim_adform__media_buy
+    description: ''
+    columns:
+      - name: media_buy_id
+        description: "{{ doc('adform_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('adform_media_buy_name') }}"
+      - name: media_buy_name_harmonised
+        description: "{{ doc('adform_media_buy_name_harmonised') }}"
+      - name: media_buy_start_date
+        description: "{{ doc('adform_media_buy_start_date') }}"
+      - name: media_buy_end_date
+        description: "{{ doc('adform_media_buy_end_date') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('adform_insertion_timestamp') }}"

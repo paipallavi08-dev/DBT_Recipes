@@ -1,0 +1,18 @@
+---
+version: 2
+models:
+  - name: dim_flashtalking__media_buy
+    description: "Dimension table for media Buy"
+    columns:
+      - name: media_buy_id
+        description: "{{ doc('flashtalking_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('flashtalking_media_buy_name') }}"
+      - name: media_buy_name_harmonised
+        description: "{{ doc('flashtalking_media_buy_name_harmonised') }}"
+      - name: media_buy_size
+        description: "{{ doc('flashtalking_media_buy_size') }}"
+      - name: media_buy_cost_model
+        description: "{{ doc('flashtalking_media_buy_cost_model') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('flashtalking_insertion_timestamp') }}"

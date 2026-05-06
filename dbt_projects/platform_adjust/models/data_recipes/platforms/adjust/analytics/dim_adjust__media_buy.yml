@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_adjust__media_buy
+    description: ''
+    columns:
+      - name: media_buy_id
+        description: "{{ doc('adjust_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('adjust_media_buy_name') }}"
+      - name: media_buy_name_harmonised
+        description: "{{ doc('adjust_media_buy_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('adjust_insertion_timestamp') }}"

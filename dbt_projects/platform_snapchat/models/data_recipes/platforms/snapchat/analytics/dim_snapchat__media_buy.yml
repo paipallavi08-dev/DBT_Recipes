@@ -1,0 +1,38 @@
+---
+version: 2
+models:
+  - name: dim_snapchat__media_buy
+    description: ''
+    columns:
+      - name: media_buy_id
+        description: "{{ doc('snapchat_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('snapchat_media_buy_name') }}"
+      - name: media_buy_name_harmonised
+        description: "{{ doc('snapchat_media_buy_name_harmonised') }}"
+      - name: media_buy_type
+        description: "{{ doc('snapchat_media_buy_type') }}"
+      - name: media_buy_status
+        description: "{{ doc('snapchat_media_buy_status') }}"
+      - name: media_buy_cost_model
+        description: "{{ doc('snapchat_media_buy_cost_model') }}"
+      - name: media_buy_start_date
+        description: "{{ doc('snapchat_media_buy_start_date') }}"
+      - name: media_buy_end_date
+        description: "{{ doc('snapchat_media_buy_end_date') }}"
+      - name: media_buy_targeting_demographics_min_age
+        description: "{{ doc('snapchat_media_buy_targeting_demographics_min_age') }}"
+      - name: media_buy_targeting_demographics_max_age
+        description: "{{ doc('snapchat_media_buy_targeting_demographics_max_age') }}"
+      - name: media_buy_targeting_interests
+        description: "{{ doc('snapchat_media_buy_targeting_interests') }}"
+      - name: media_buy_targeting_gender
+        description: "{{ doc('snapchat_media_buy_targeting_gender') }}"
+      - name: media_buy_targeting_location
+        description: "{{ doc('snapchat_media_buy_targeting_location') }}"
+      - name: media_buy_targeting_device
+        description: "{{ doc('snapchat_media_buy_targeting_device') }}"
+      - name: media_buy_budget
+        description: '{{ doc("snapchat_media_buy_budget") }}'
+      - name: insertion_timestamp
+        description: "{{ doc('snapchat_insertion_timestamp') }}"

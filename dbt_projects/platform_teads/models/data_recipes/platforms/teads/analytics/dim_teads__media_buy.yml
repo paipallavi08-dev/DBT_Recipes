@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_teads__media_buy
+    description: 'Dimension table for Teads Media Buy'
+    columns:
+      - name: media_buy_id
+        description: "{{ doc('teads_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('teads_media_buy_name') }}"
+      - name: media_buy_name_harmonised
+        description: "{{ doc('teads_media_buy_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('teads_insertion_timestamp') }}"

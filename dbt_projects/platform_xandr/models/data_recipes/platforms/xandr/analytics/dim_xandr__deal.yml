@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+  - name: dim_xandr__deal
+    description: 'Dimension table for deal in Xandr'
+    columns:
+      - name: deal_id
+        description: "{{ doc('xandr_deal_id') }}"
+      - name: deal_name
+        description: "{{ doc('xandr_deal_name') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('xandr_insertion_timestamp') }}"

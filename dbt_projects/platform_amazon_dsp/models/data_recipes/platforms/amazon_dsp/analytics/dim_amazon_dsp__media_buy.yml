@@ -1,0 +1,28 @@
+---
+version: 2
+models:
+  - name: dim_amazon_dsp__media_buy
+    description: ''
+    columns:
+      - name: media_buy_id
+        description: "{{ doc('amazon_dsp_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('amazon_dsp_media_buy_name') }}"
+      - name: media_buy_name_harmonised
+        description: "{{ doc('amazon_dsp_media_buy_name_harmonised') }}"
+      - name: media_buy_start_date
+        description: "{{ doc('amazon_dsp_media_buy_start_date') }}"
+      - name: media_buy_end_date
+        description: "{{ doc('amazon_dsp_media_buy_end_date') }}"
+      - name: media_buy_budget
+        description: "{{ doc('amazon_dsp_media_buy_budget') }}"
+      - name: media_buy_external_id
+        description: "{{ doc('amazon_dsp_media_buy_external_id') }}"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: media_buy_type
+        description: "{{ doc('amazon_dsp_media_buy_type') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('amazon_dsp_insertion_timestamp') }}"

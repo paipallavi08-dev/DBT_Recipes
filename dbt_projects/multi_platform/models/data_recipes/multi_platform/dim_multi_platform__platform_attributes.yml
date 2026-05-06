@@ -1,0 +1,27 @@
+---
+version: 2
+models:
+  - name: dim_multi_platform__platform_attributes
+    description: 'Multi-platform dimension for platform attributes including age, gender, device, and publisher platform from Facebook Ads, TikTok, Google Ads, Google DV360 YouTube, Google SA360, Snapchat, Microsoft Ads, and Twitter Ads'
+    columns:
+      - name: platform_attributes_id
+        description: "{{ doc('multi_platform_platform_attributes_id') }}"
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: publisher_platform
+        description: "{{ doc('multi_platform_publisher_platform') }}"
+      - name: device_platform
+        description: "{{ doc('multi_platform_device_platform') }}"
+      - name: platform_position
+        description: "{{ doc('multi_platform_platform_position') }}"
+      - name: age
+        description: "{{ doc('multi_platform_age') }}"
+      - name: gender
+        description: "{{ doc('multi_platform_gender') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('multi_platform_insertion_timestamp') }}"

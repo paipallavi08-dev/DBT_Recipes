@@ -1,0 +1,50 @@
+---
+version: 2
+models:
+  - name: stg_google_ads__adgroup__age
+    description: "Staged Google Ads ad group-level performance data broken down by age range."
+    columns:
+      - name: unique_identifier_key
+        description: "Unique identifier combining event_date, advertiser_id, campaign_id, media_buy_id, platform_attributes_id, currency, and table_suffix."
+      - name: event_date
+        description: "{{ doc('google_ads_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('google_ads_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('google_ads_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('google_ads_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('google_ads_campaign_name') }}"
+      - name: media_buy_id
+        description: "{{ doc('google_ads_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('google_ads_media_buy_name') }}"
+      - name: platform_attributes_id
+        description: "{{ doc('google_ads_platform_attributes_id') }}"
+      - name: age
+        description: "{{ doc('google_ads_age') }}"
+      - name: currency
+        description: "{{ doc('google_ads_currency') }}"
+      - name: costs
+        description: "{{ doc('google_ads_costs') }}"
+      - name: impressions
+        description: "{{ doc('google_ads_impressions') }}"
+      - name: clicks
+        description: "{{ doc('google_ads_clicks') }}"
+      - name: video_views
+        description: "{{ doc('google_ads_video_views') }}"
+      - name: video_completions_25_perc
+        description: "{{ doc('google_ads_video_completions_25_perc') }}"
+      - name: video_completions_50_perc
+        description: "{{ doc('google_ads_video_completions_50_perc') }}"
+      - name: video_completions_75_perc
+        description: "{{ doc('google_ads_video_completions_75_perc') }}"
+      - name: video_completions_perc
+        description: "{{ doc('google_ads_video_completions_perc') }}"
+      - name: conversions_value
+        description: "{{ doc('google_ads_conversions_value') }}"
+      - name: table_suffix
+        description: "{{ doc('google_ads_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_insertion_timestamp') }}"

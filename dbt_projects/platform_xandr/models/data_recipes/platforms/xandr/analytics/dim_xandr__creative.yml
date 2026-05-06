@@ -1,0 +1,16 @@
+---
+version: 2
+models:
+  - name: dim_xandr__creative
+    description: ''
+    columns:
+      - name: creative_id
+        description: "{{ doc('xandr_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('xandr_creative_name') }}"
+      - name: creative_name_harmonised
+        description: "{{ doc('xandr_creative_name_harmonised') }}"
+      - name: creative_size
+        description: "{{ doc('xandr_creative_size') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('xandr_insertion_timestamp') }}"

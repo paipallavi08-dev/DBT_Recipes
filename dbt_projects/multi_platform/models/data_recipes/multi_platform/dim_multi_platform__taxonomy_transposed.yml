@@ -1,0 +1,145 @@
+---
+version: 2
+models:
+  - name: dim_multi_platform__taxonomy_transposed
+    description: ""
+    columns:
+      - name: entity_hierarchy_id
+        description: "{{ doc('multi_platform_entity_hierarchy_id') }}"
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: advertiser_id
+        description: "{{ doc('multi_platform_advertiser_id') }}"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: advertiser_name
+        description: "{{ doc('multi_platform_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('multi_platform_campaign_id') }}"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: campaign_name
+        description: "{{ doc('multi_platform_campaign_name') }}"
+      - name: media_buy_id
+        description: "{{ doc('multi_platform_media_buy_id') }}"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: media_buy_name
+        description: "{{ doc('multi_platform_media_buy_name') }}"
+      - name: creative_id
+        description: "{{ doc('multi_platform_creative_id') }}"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: creative_name
+        description: "{{ doc('multi_platform_creative_name') }}"
+      - name: ad_serving_method
+        description: "The method used to serve advertisements, such as programmatic, direct, or automated."
+      - name: advertiser
+        description: "A client (advertiser) or advertiser name as defined in the account"
+      - name: agency
+        description: "The advertising agency responsible for managing the campaign."
+      - name: audience
+        description: "The target audience segment for the advertising campaign."
+      - name: brand_level_1
+        description: "The primary brand classification level."
+      - name: brand_level_2
+        description: "The secondary brand classification level."
+      - name: brand_level_3
+        description: "The tertiary brand classification level."
+      - name: brands
+        description: "The specific brands associated with the campaign or creative."
+      - name: buy_type
+        description: "The type of media buy, such as guaranteed, non-guaranteed, or programmatic."
+      - name: campaign_type
+        description: "The type of a campaign specified when creating or editing a campaign."
+      - name: category
+        description: "The primary category classification for the campaign or creative."
+      - name: category_level_1
+        description: "The primary category classification level."
+      - name: category_level_2
+        description: "The secondary category classification level."
+      - name: category_level_3
+        description: "The tertiary category classification level."
+      - name: channel
+        description: "The advertising channel through which the campaign is delivered."
+      - name: conversion_type
+        description: "The type of conversion being tracked or measured."
+      - name: cost_model
+        description: "The pricing model used for the campaign, such as CPM, CPC, or CPA."
+      - name: country
+        description: "The target country for the advertising campaign."
+      - name: coverage
+        description: "The geographic or demographic coverage area for the campaign."
+      - name: creative_type
+        description: "The type of the Creative."
+      - name: creative_size
+        description: "The width and height of the Creative."
+      - name: data_source_type
+        description: "The type of data source used for targeting or measurement."
+      - name: device
+        description: "The target device type for the advertising campaign."
+      - name: end_date
+        description: "The end date for the campaign or media buy period."
+      - name: format
+        description: "The format of the advertising creative or placement."
+      - name: free_text
+        description: "Free-form text field for additional campaign information or notes."
+      - name: geo
+        description: "Geographic targeting information for the campaign."
+      - name: india_region
+        description: "Specific regional targeting within India for the campaign."
+      - name: inventory_source
+        description: "The source of advertising inventory for the campaign."
+      - name: kpi
+        description: "Key Performance Indicator being measured for the campaign."
+      - name: language
+        description: "The target language for the advertising campaign."
+      - name: local_dimension
+        description: "Local or market-specific dimension for the campaign."
+      - name: objective
+        description: "The primary objective or goal of the advertising campaign."
+      - name: overlap
+        description: "The overlap between different audience segments or campaigns."
+      - name: pixel_implemented
+        description: "Indicates whether tracking pixels have been implemented for the campaign."
+      - name: placement_type
+        description: "The type of placement where the advertisement appears."
+      - name: platform
+        description: "Platform name"
+      - name: pricing_model
+        description: "The pricing structure used for the advertising campaign."
+      - name: retailer
+        description: "The retail partner or platform associated with the campaign."
+      - name: start_date
+        description: "The start date for the campaign or media buy period."
+      - name: strategy
+        description: "The advertising strategy or approach used for the campaign."
+      - name: sub_category
+        description: "The sub-category classification for the campaign or creative."
+      - name: tag_description
+        description: "Description of the tag or label applied to the campaign or creative."
+      - name: targeting
+        description: "The targeting criteria used for the advertising campaign."
+      - name: video_length
+        description: "The duration of video creative assets in seconds."
+      - name: xaxis_products
+        description: "Xaxis-specific product information or classification."
+      - name: creative_message
+        description: "The messaging or copy used in the creative asset."
+      - name: destination_type
+        description: "The type of destination or landing page for the advertisement."
+      - name: insertion_timestamp
+        description: "{{ doc('multi_platform_insertion_timestamp') }}"

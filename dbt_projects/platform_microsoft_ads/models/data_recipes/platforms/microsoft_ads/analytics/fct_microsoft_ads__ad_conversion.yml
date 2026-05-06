@@ -1,0 +1,55 @@
+---
+version: 2
+models:
+  - name: fct_microsoft_ads__ad_conversion
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, creative_id, device_id,
+          exchange_id, conversion_id and currency.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: entity_hierarchy_id
+        description: "{{ doc('microsoft_entity_hierarchy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_microsoft_ads__entity_hierarchy')
+              field: entity_hierarchy_id
+              config:
+                enabled: true
+                severity: warn
+      - name: event_date
+        description: "{{ doc('microsoft_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('microsoft_advertiser_id') }}"
+      - name: campaign_id
+        description: "{{ doc('microsoft_campaign_id') }}"
+      - name: media_buy_id
+        description: "{{ doc('microsoft_media_buy_id') }}"
+      - name: creative_id
+        description: "{{ doc('microsoft_creative_id') }}"
+      - name: device_id
+        description: "{{ doc('microsoft_device_id') }}"
+      - name: exchange_id
+        description: "{{ doc('microsoft_exchange_id') }}"
+      - name: conversion_id
+        description: "{{ doc('microsoft_conversion_id') }}"
+      - name: currency
+        description: "{{ doc('microsoft_currency') }}"
+      - name: costs
+        description: "{{ doc('microsoft_costs') }}"
+      - name: revenue
+        description: "{{ doc('microsoft_revenue') }}"
+      - name: clicks
+        description: "{{ doc('microsoft_clicks') }}"
+      - name: impressions
+        description: "{{ doc('microsoft_impressions') }}"
+      - name: conversions
+        description: "{{ doc('microsoft_conversions') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('microsoft_insertion_timestamp') }}"

@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_sklik__campaign
+    description: 'Dimension table for Sklik Campaigns'
+    columns:
+      - name: campaign_id
+        description: "{{ doc('sklik_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('sklik_campaign_name') }}"
+      - name: campaign_name_harmonised
+        description: "{{ doc('sklik_campaign_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('sklik_insertion_timestamp') }}"

@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_gemius__campaign
+    description: ''
+    columns:
+      - name: campaign_id
+        description: "{{ doc('gemius_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('gemius_campaign_name') }}"
+      - name: campaign_name_harmonised
+        description: "{{ doc('gemius_campaign_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('gemius_insertion_timestamp') }}"

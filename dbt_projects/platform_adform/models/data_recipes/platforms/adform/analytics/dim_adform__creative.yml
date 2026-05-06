@@ -1,0 +1,22 @@
+---
+version: 2
+models:
+  - name: dim_adform__creative
+    description: ''
+    columns:
+      - name: creative_id
+        description: "{{ doc('adform_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('adform_creative_name') }}"
+      - name: creative_name_harmonised
+        description: "{{ doc('adform_creative_name_harmonised') }}"
+      - name: creative_object_id
+        description: "{{ doc('adform_creative_object_id') }}"
+      - name: creative_category
+        description: "{{ doc('adform_creative_category') }}"
+      - name: creative_type
+        description: "{{ doc('adform_creative_type') }}"
+      - name: creative_size
+        description: "{{ doc('adform_creative_size') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('adform_insertion_timestamp') }}"

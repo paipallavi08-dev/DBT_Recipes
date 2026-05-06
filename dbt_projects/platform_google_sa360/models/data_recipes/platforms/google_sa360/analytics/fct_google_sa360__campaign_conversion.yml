@@ -1,0 +1,63 @@
+---
+version: 2
+models:
+  - name: fct_google_sa360__campaign_conversion
+    description: "Each record in this table represents the daily performance for conversions."
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, conversion_id, site_id, device_id, exchange_id and currency.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('google_sa360_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('google_sa360_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_sa360__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+      - name: campaign_id
+        description: "{{ doc('google_sa360_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_sa360__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+      - name: site_id
+        description: "{{ doc('google_sa360_site_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_sa360__site')
+              field: site_id
+              config:
+                severity: warn
+      - name: conversion_id
+        description: "{{ doc('google_sa360_conversion_id') }}"
+      - name: device_id
+        description: "{{ doc('google_sa360_device_id') }}"
+      - name: exchange_id
+        description: "{{ doc('google_sa360_exchange_id') }}"
+      - name: currency
+        description: "{{ doc('google_sa360_currency') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('google_sa360_post_impression_conversions') }}"
+      - name: conversions
+        description: "{{ doc('google_sa360_conversions') }}"
+      - name: all_conversions
+        description: "{{ doc('google_sa360_all_conversions') }}"
+      - name: revenue
+        description: "{{ doc('google_sa360_revenue') }}"
+      - name: cross_device_conversions
+        description: "{{ doc('google_sa360_cross_device_conversions') }}"
+      - name: cross_device_conversions_value
+        description: "{{ doc('google_sa360_cross_device_conversions_value') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_sa360_insertion_timestamp') }}"

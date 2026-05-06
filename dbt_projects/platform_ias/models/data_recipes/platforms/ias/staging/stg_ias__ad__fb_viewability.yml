@@ -1,0 +1,81 @@
+---
+version: 2
+models:
+  - name: stg_ias__ad__fb_viewability
+    description: 'Staging model for IAS FB Viewability report'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, ad_id, creative_id,
+          environment, ias_placement_id, device_id, and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("ias_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("ias_advertiser_id") }}'
+      - name: advertiser_name
+        description: '{{ doc("ias_advertiser_name") }}'
+      - name: campaign_id
+        description: '{{ doc("ias_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("ias_campaign_name") }}'
+      - name: campaign_start_date
+        description: '{{ doc("ias_campaign_start_date") }}'
+      - name: campaign_end_date
+        description: '{{ doc("ias_campaign_end_date") }}'
+      - name: campaign_status
+        description: '{{ doc("ias_campaign_status") }}'
+      - name: meta_campaign_id
+        description: '{{ doc("ias_meta_campaign_id") }}'
+      - name: meta_campaign_name
+        description: '{{ doc("ias_meta_campaign_name") }}'
+      - name: media_buy_id
+        description: '{{ doc("ias_media_buy_id") }}'
+      - name: media_buy_name
+        description: '{{ doc("ias_media_buy_name") }}'
+      - name: media_buy_format
+        description: '{{ doc("ias_media_buy_format") }}'
+      - name: meta_creative_id
+        description: '{{ doc("ias_meta_creative_id") }}'
+      - name: meta_creative_name
+        description: '{{ doc("ias_meta_creative_name") }}'
+      - name: creative_id
+        description: '{{ doc("ias_creative_id") }}'
+      - name: creative_name
+        description: '{{ doc("ias_creative_name") }}'
+      - name: ias_placement_id
+        description: '{{ doc("ias_ias_placement_id") }}'
+      - name: ias_placement_name
+        description: '{{ doc("ias_ias_placement_name") }}'
+      - name: device_id
+        description: '{{ doc("ias_device_id") }}'
+      - name: device_category
+        description: '{{ doc("ias_device_category") }}'
+      - name: environment
+        description: '{{ doc("ias_environment") }}'
+      - name: tracked_ads
+        description: '{{ doc("ias_tracked_ads") }}'
+      - name: suspicious_ads
+        description: '{{ doc("ias_suspicious_ads") }}'
+      - name: impressions
+        description: '{{ doc("ias_impressions") }}'
+      - name: base_impressions
+        description: '{{ doc("ias_base_impressions") }}'
+      - name: impressions_2_seconds
+        description: '{{ doc("ias_impressions_2_seconds") }}'
+      - name: impressions_perc
+        description: '{{ doc("ias_impressions_perc") }}'
+      - name: impressions_measurable_duration
+        description: '{{ doc("ias_impressions_measurable_duration") }}'
+      - name: on_screen_50_perc
+        description: '{{ doc("ias_on_screen_50_perc") }}'
+      - name: fully_on_screen
+        description: '{{ doc("ias_fully_on_screen") }}'
+      - name: table_suffix
+        description: '{{ doc("ias_table_suffix") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("ias_insertion_timestamp") }}'

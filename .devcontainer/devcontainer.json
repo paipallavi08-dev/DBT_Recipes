@@ -1,0 +1,51 @@
+{
+    "image": "us-west1-docker.pkg.dev/prj-cgh-mp-infra-shd/gar-cgh-mp-shared-images/measure-dbt-gitlab-runner:v1.3.0",
+    "forwardPorts": [
+      3000
+    ],
+    "customizations": {
+      // Configure properties specific to VS Code.
+      "vscode": {
+        // Add the IDs of extensions you want installed when the container is created.
+        "extensions": [
+          "streetsidesoftware.code-spell-checker",
+          "mhutchie.git-graph",
+          "meezilla.json",
+          "gruntfuggly.todo-tree",
+          "itsbp.text-utils",
+          "qcz.text-power-tools",
+          "aaron-bond.better-comments",
+          "samuelcolvin.jinjahtml"
+        ],
+        "settings": {
+          "terminal.integrated.defaultProfile.linux": "bash",
+          "terminal.integrated.profiles.linux": {
+            "bash": {
+              "path": "/bin/bash"
+            }
+          }
+        }
+      }
+    },
+    // These env vars are set in container to ensure the correct DBT profile is set for development environment
+    "remoteEnv": {
+      "DBT_PROFILES_DIR": "/usr/src/dbt/${localWorkspaceFolderBasename}"
+    },
+    // Add DBT to path (as currently only accessible through poetry)
+    "postCreateCommand": {
+      "poetry": "echo 'export PATH=\"$(poetry env info -p)/bin:$PATH\"' >> ~/.bashrc",
+      "git": "git config --global --add safe.directory ${containerWorkspaceFolder}"
+    },
+    // Add environment variables in devcontainer.env to container config. Currently just DBT_DEVELOPER_NAME is required
+    "runArgs": [
+      "--env-file",
+      ".devcontainer/devcontainer.env"
+    ],
+    // Mount the current workspace (repository) into /usr/src/dbt which is where dbt is available on path
+    "workspaceMount": "source=${localWorkspaceFolder},target=/usr/src/dbt/${localWorkspaceFolderBasename},type=bind",
+    "workspaceFolder": "/usr/src/dbt/${localWorkspaceFolderBasename}",
+    // Mount gcloud config to the container
+    "mounts": [
+      "source=${localEnv:LOCAL_GCLOUD},target=/home/user/.config/gcloud,type=bind"
+    ]
+  }

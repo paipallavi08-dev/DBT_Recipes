@@ -1,0 +1,30 @@
+---
+version: 2
+models:
+  - name: opb_google_ads__manual_mapping
+    description: 'Google Ads dictionary for Olive manual mapping purposes'
+    columns:
+      - name: account_id
+        description: "{{ doc('google_ads_advertiser_id') }}"
+      - name: account_name
+        description: "{{ doc('google_ads_advertiser_name') }}"
+      - name: manager_id
+        description: "{{ doc('google_ads_mcc_id') }}"
+      - name: campaign_id
+        description: "{{ doc('google_ads_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('google_ads_campaign_name') }}"
+      - name: campaign_status
+        description: "{{ doc('google_ads_campaign_status') }}"
+      - name: campaign_start_date
+        description: "{{ doc('google_ads_campaign_start_date') }}"
+      - name: campaign_end_date
+        description: "{{ doc('google_ads_campaign_end_date') }}"
+      - name: ad_headline
+        description: "{{ doc('google_ads_creative_name') }}"
+      - name: ad_id
+        description: "{{ doc('google_ads_creative_id') }}"
+      - name: adgroup_id
+        description: "{{ doc('google_ads_media_buy_id') }}"
+      - name: adgroup_name
+        description: "{{ doc('google_ads_media_buy_name') }}"

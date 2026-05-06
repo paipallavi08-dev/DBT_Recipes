@@ -1,0 +1,176 @@
+---
+version: 2
+sources:
+  - name: raw_ias
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_ias', false) }}"
+    tables:
+      - name: raw_ias_performance-report_*
+      - name: raw_ias_performance-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: campaign_id
+            data_type: string
+          - name: campaign
+            data_type: string
+          - name: channel__exchange__id
+            data_type: string
+          - name: channel__exchange__name
+            data_type: string
+          - name: start_date
+            data_type: string
+          - name: end_date
+            data_type: string
+          - name: device
+            data_type: string
+          - name: dsp_id
+            data_type: string
+          - name: dsp_name
+            data_type: string
+          - name: environment
+            data_type: string
+          - name: ias_placement_id
+            data_type: string
+          - name: ad_server_placement_id
+            data_type: string
+          - name: placement
+            data_type: string
+          - name: dsp_campaign_id
+            data_type: string
+          - name: dsp_campaign_name
+            data_type: string
+          - name: dsp_placement__line_item__id
+            data_type: string
+          - name: dsp_placement__line_item__name
+            data_type: string
+          - name: deal__pmp__id
+            data_type: string
+          - name: deal__pmp__name
+            data_type: string
+          - name: dsp_publisher_id
+            data_type: string
+          - name: dsp_publisher_name
+            data_type: string
+          - name: external_id
+            data_type: string
+          - name: media_partner_id
+            data_type: string
+          - name: media_partner
+            data_type: string
+          - name: format
+            data_type: string
+          - name: total_tracked_ads
+            data_type: string
+          - name: measured_ads
+            data_type: string
+          - name: total_eligible_ads_for_brand_safety
+            data_type: string
+          - name: date
+            data_type: date
+          - name: passed_ads
+            data_type: string
+          - name: team_id
+            data_type: string
+          - name: team_name
+            data_type: string
+          - name: viewable_impressions
+            data_type: string
+          - name: out_of_geo_ads
+            data_type: string
+          - name: eligible_ads_for_invalid_traffic_detection
+            data_type: string
+          - name: valid_traffic
+            data_type: string
+          - name: quality_impressions
+            data_type: string
+          - name: eligible_ads_for_quality_impressions
+            data_type: string
+          - name: invalid_traffic_rate
+            data_type: string
+          - name: brand_suitability_failed_ads
+            data_type: string
+          - name: blocked_ads
+            data_type: string
+          - name: invalid_traffic
+            data_type: string
+          - name: invalid_traffic_ads
+            data_type: string
+          - name: general_invalid_traffic__givt__ads
+            data_type: string
+          - name: hidden_ads__sivt_
+            data_type: string
+          - name: measured_impressions
+            data_type: string
+          - name: total_net_impressions
+            data_type: string
+      - name: raw_ias_fb-viewability_*
+      - name: raw_ias_fb-viewability_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: date
+              data_type: date
+        columns:
+          - name: ad_id
+            data_type: string
+          - name: ad
+            data_type: string
+          - name: ad_set_id
+            data_type: string
+          - name: ad_set
+            data_type: string
+          - name: creative_id
+            data_type: string
+          - name: creative
+            data_type: string
+          - name: start_date
+            data_type: string
+          - name: end_date
+            data_type: string
+          - name: device
+            data_type: string
+          - name: placement
+            data_type: string
+          - name: impressions_hash
+            data_type: string
+          - name: impression_percent
+            data_type: string
+          - name: __suspicious
+            data_type: string
+          - name: __fully_on_screen
+            data_type: string
+          - name: date
+            data_type: date
+          - name: ias_campaign_id
+            data_type: string
+          - name: ias_campaign
+            data_type: string
+          - name: campaign_status
+            data_type: string
+          - name: meta_campaign_id
+            data_type: string
+          - name: meta_campaign
+            data_type: string
+          - name: environment
+            data_type: string
+          - name: format
+            data_type: string
+          - name: team_id
+            data_type: string
+          - name: team_name
+            data_type: string
+          - name: total_tracked_ads
+            data_type: string
+          - name: __base_impressions
+            data_type: string
+          - name: ____2s
+            data_type: string
+          - name: __duration_measurable_imps
+            data_type: string
+          - name: __50__on_screen
+            data_type: string

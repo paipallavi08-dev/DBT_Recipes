@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+  - name: dim_teads__seat
+    description: 'Dimension table for Teads Seat'
+    columns:
+      - name: seat_id
+        description: "{{ doc('teads_seat_id') }}"
+      - name: seat_name
+        description: "{{ doc('teads_seat_name') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('teads_insertion_timestamp') }}"

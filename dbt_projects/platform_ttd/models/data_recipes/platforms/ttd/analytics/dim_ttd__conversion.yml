@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_ttd__conversion
+    description: ''
+    columns:
+      - name: conversion_id
+        description: >
+          A unique identifier for conversions, generated using a hash of the conversion_name.
+          Defaults to a hashed empty string if the conversion_name is missing.
+      - name: conversion_name
+        description: "{{ doc('ttd_conversion_name') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('ttd_insertion_timestamp') }}"

@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_double_verify__advertiser
+    description: "Dimensional table for DoubleVerify advertisers, combining Ads and YouTube sources."
+    columns:
+      - name: advertiser_id
+        description: '{{ doc("double_verify_advertiser_id") }}'
+      - name: advertiser_name
+        description: '{{ doc("double_verify_advertiser_name") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("double_verify_insertion_timestamp") }}'
+      - name: source
+        description: '{{ doc("double_verify_source") }}'

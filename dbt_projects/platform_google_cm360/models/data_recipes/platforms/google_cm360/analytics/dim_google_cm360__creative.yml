@@ -1,0 +1,18 @@
+---
+version: 2
+models:
+  - name: dim_google_cm360__creative
+    description: ''
+    columns:
+      - name: creative_id
+        description: '{{ doc("google_cm360_creative_id") }}'
+      - name: creative_name
+        description: '{{ doc("google_cm360_creative_name") }}'
+      - name: creative_name_harmonised
+        description: '{{ doc("google_cm360_creative_name_harmonised") }}'
+      - name: creative_size
+        description: '{{ doc("google_cm360_creative_size") }}'
+      - name: creative_type
+        description: '{{ doc("google_cm360_creative_type") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("google_cm360_insertion_timestamp") }}'

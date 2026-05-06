@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_double_verify__device
+    description: "Dimensional table for DoubleVerify devices."
+    columns:
+      - name: device_category
+        description: '{{ doc("double_verify_device_category") }}'
+      - name: device_id
+        description: '{{ doc("double_verify_device_id") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("double_verify_insertion_timestamp") }}'
+      - name: source
+        description: '{{ doc("double_verify_source") }}'

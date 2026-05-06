@@ -1,0 +1,76 @@
+---
+version: 2
+models:
+  - name: stg_google_ads__ad_conversion
+    description: "Each record in this table represents the daily performance at the creative level for conversions."
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, exchange_id, device_id, advertiser_id, campaign_id, media_buy_id, creative_id, conversion_id, conversion_category and table_suffix
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('google_ads_event_date') }}"
+      - name: exchange_id
+        description: "{{ doc('google_ads_exchange_id') }}"
+      - name: exchange_name
+        description: "{{ doc('google_ads_exchange_name') }}"
+      - name: device_id
+        description: "{{ doc('google_ads_device_id') }}"
+      - name: device_category
+        description: "{{ doc('google_ads_device_category') }}"
+      - name: advertiser_id
+        description: "{{ doc('google_ads_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('google_ads_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('google_ads_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('google_ads_campaign_name') }}"
+      - name: media_buy_id
+        description: "{{ doc('google_ads_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('google_ads_media_buy_name') }}"
+      - name: media_buy_type
+        description: "{{ doc('google_ads_media_buy_type') }}"
+      - name: creative_id
+        description: "{{ doc('google_ads_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('google_ads_creative_name') }}"
+      - name: creative_headline
+        description: "{{ doc('google_ads_creative_headline') }}"
+      - name: conversion_id
+        description: >
+          A unique identifier for conversions, generated using a hash of the conversion_name.
+          Defaults to a hashed empty string if the conversion_name is missing.
+      - name: conversion_name
+        description: "{{ doc('google_ads_conversion_name') }}"
+      - name: conversion_category
+        description: "{{ doc('google_ads_conversion_category') }}"
+      - name: currency
+        description: "{{ doc('google_ads_currency') }}"
+      - name: revenue
+        description: "{{ doc('google_ads_revenue') }}"
+      - name: conversions
+        description: "{{ doc('google_ads_conversions') }}"
+      - name: conversions_value
+        description: "{{ doc('google_ads_conversions_value') }}"
+      - name: all_conversions
+        description: "{{ doc('google_ads_all_conversions') }}"
+      - name: all_conversions_value
+        description: "{{ doc('google_ads_all_conversions_value') }}"
+      - name: cross_device_conversions
+        description: "{{ doc('google_ads_cross_device_conversions') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('google_ads_post_impression_conversions') }}"
+      - name: table_suffix
+        description: "{{ doc('google_ads_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_insertion_timestamp') }}"

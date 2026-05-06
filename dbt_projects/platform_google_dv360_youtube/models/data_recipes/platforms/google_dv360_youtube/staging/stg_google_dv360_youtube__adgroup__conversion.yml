@@ -1,0 +1,60 @@
+---
+version: 2
+models:
+  - name: stg_google_dv360_youtube__adgroup__conversion
+    description: 'Staging model for Google DV360 Youtube'
+    columns:
+      - name: unique_identifier_key
+        description: ''
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("google_dv360_youtube_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("google_dv360_youtube_advertiser_id") }}'
+      - name: advertiser_name
+        description: '{{ doc("google_dv360_youtube_advertiser_name") }}'
+      - name: campaign_id
+        description: '{{ doc("google_dv360_youtube_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("google_dv360_youtube_campaign_name") }}'
+      - name: campaign_budget
+        description: '{{ doc("google_dv360_youtube_campaign_budget") }}'
+      - name: campaign_partner_id
+        description: '{{ doc("google_dv360_youtube_campaign_partner_id") }}'
+      - name: campaign_partner_name
+        description: '{{ doc("google_dv360_youtube_campaign_partner_name") }}'
+      - name: media_buy_id
+        description: '{{ doc("google_dv360_youtube_media_buy_id") }}'
+      - name: media_buy_name
+        description: '{{ doc("google_dv360_youtube_media_buy_name") }}'
+      - name: media_buy_budget
+        description: '{{ doc("google_dv360_youtube_media_buy_budget") }}'
+      - name: media_buy_start_date
+        description: '{{ doc("google_dv360_youtube_media_buy_start_date") }}'
+      - name: media_buy_end_date
+        description: '{{ doc("google_dv360_youtube_media_buy_end_date") }}'
+      - name: video_id
+        description: '{{ doc("google_dv360_youtube_video_id") }}'
+      - name: video_title
+        description: '{{ doc("google_dv360_youtube_video_title") }}'
+      - name: video_channel_id
+        description: '{{ doc("google_dv360_youtube_video_group_id") }}'
+      - name: video_group_title
+        description: '{{ doc("google_dv360_youtube_video_group_title") }}'
+      - name: device
+        description: '{{ doc("google_dv360_youtube_device") }}'
+      - name: network
+        description: '{{ doc("google_dv360_youtube_network") }}'
+      - name: currency
+        description: '{{ doc("google_dv360_youtube_currency") }}'
+      - name: conversions
+        description: '{{ doc("google_dv360_youtube_conversions") }}'
+      - name: post_impression_conversions
+        description: '{{ doc("google_dv360_youtube_post_impression_conversions") }}'
+      - name: store_visit_conversions
+        description: '{{ doc("google_dv360_youtube_store_visit_conversions") }}'
+      - name: total_conversion_value
+        description: '{{ doc("google_dv360_youtube_total_conversion_value") }}'

@@ -1,0 +1,106 @@
+---
+version: 2
+sources:
+  - name: raw_adglow
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_adglow', false) }}"
+    tables:
+      - name: raw_adglow_campaigns_*
+      - name: raw_adglow_campaigns_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: campaign_id
+            data_type: string
+          - name: campaign_name
+            data_type: string
+          - name: status
+            data_type: string
+          - name: start_date
+            data_type: string
+          - name: end_date
+            data_type: string
+          - name: account_name
+            data_type: string
+          - name: account_id
+            data_type: string
+          - name: extraction_date
+            data_type: string
+      - name: raw_adglow_metrics_*
+      - name: raw_adglow_metrics_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        columns:
+          - name: date
+            data_type: date
+          - name: campaign_id
+            data_type: string
+          - name: adset_id
+            data_type: string
+          - name: adset_name
+            data_type: string
+          - name: ad_id
+            data_type: string
+          - name: ad_name
+            data_type: string
+          - name: ad_title
+            data_type: string
+          - name: ad_url
+            data_type: string
+          - name: platform
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: inline_link_clicks
+            data_type: string
+          - name: spent
+            data_type: string
+          - name: frequency
+            data_type: string
+          - name: reach
+            data_type: string
+          - name: page_engagement
+            data_type: string
+          - name: post_engagement
+            data_type: string
+          - name: post_like
+            data_type: string
+          - name: video_play
+            data_type: string
+          - name: video_view
+            data_type: string
+          - name: video_10_sec
+            data_type: string
+          - name: video_25_percent
+            data_type: string
+          - name: video_50_percent
+            data_type: string
+          - name: video_75_percent
+            data_type: string
+          - name: video_100_percent
+            data_type: string
+          - name: post_share
+            data_type: string
+          - name: photo_view
+            data_type: string
+          - name: comment
+            data_type: string
+          - name: rsvp
+            data_type: string
+          - name: estimated_ad_recallers
+            data_type: string
+          - name: estimated_ad_recall_rate
+            data_type: string
+          - name: video_thruplay
+            data_type: string
+          - name: video_30_sec
+            data_type: string
+          - name: landing_page_views
+            data_type: string
+          - name: account_name
+            data_type: string
+          - name: account_id
+            data_type: string
+          - name: extraction_date
+            data_type: string

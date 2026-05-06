@@ -1,0 +1,60 @@
+---
+version: 2
+models:
+  - name: fct_google_ads__adgroup__audience
+    description: "Google Ads performance aggregated by audience."
+    columns:
+      - name: unique_identifier_key
+        description: "Unique identifier combining event_date, advertiser_id, campaign_id, media_buy_id, audience_id and currency."
+      - name: event_date
+        description: "{{ doc('google_ads_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('google_ads_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_ads__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+                enabled: true
+      - name: campaign_id
+        description: "{{ doc('google_ads_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_ads__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+                enabled: true
+      - name: media_buy_id
+        description: "{{ doc('google_ads_media_buy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_ads__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+                enabled: true
+      - name: audience_id
+        description: "{{ doc('google_ads_audience_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_ads__audience')
+              field: audience_id
+              config:
+                severity: warn
+                enabled: true
+      - name: currency
+        description: "{{ doc('google_ads_currency') }}"
+      - name: costs
+        description: "{{ doc('google_ads_costs') }}"
+      - name: impressions
+        description: "{{ doc('google_ads_impressions') }}"
+      - name: clicks
+        description: "{{ doc('google_ads_clicks') }}"
+      - name: interactions
+        description: "{{ doc('google_ads_interactions') }}"
+      - name: conversions
+        description: "{{ doc('google_ads_conversions') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_insertion_timestamp') }}"

@@ -1,0 +1,34 @@
+---
+version: 2
+models:
+  - name: dim_pinterest__media_buy
+    description: ''
+    columns:
+      - name: media_buy_id
+        description: "{{ doc('pinterest_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('pinterest_media_buy_name') }}"
+      - name: media_buy_name_harmonised
+        description: "{{ doc('pinterest_media_buy_name_harmonised') }}"
+      - name: media_buy_status
+        description: "{{ doc('pinterest_media_buy_status') }}"
+      - name: media_buy_targeting_device
+        description: "{{ doc('pinterest_media_buy_targeting_device') }}"
+      - name: media_buy_targeting_gender
+        description: "{{ doc('pinterest_media_buy_targeting_gender') }}"
+      - name: media_buy_targeting_location
+        description: "{{ doc('pinterest_media_buy_targeting_location') }}"
+      - name: media_buy_targeting_type
+        description: "{{ doc('pinterest_media_buy_targeting_type') }}"
+      - name: media_buy_budget_type
+        description: "{{ doc('pinterest_media_buy_budget_type') }}"
+      - name: media_buy_type
+        description: "{{ doc('pinterest_media_buy_type') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('pinterest_insertion_timestamp') }}"
+      - name: media_buy_start_date
+        description: "{{ doc('pinterest_media_buy_start_date') }}"
+      - name: media_buy_end_date
+        description: "{{ doc('pinterest_media_buy_end_date') }}"
+      - name: media_buy_billing_event
+        description: "{{ doc('pinterest_media_buy_billing_event') }}"

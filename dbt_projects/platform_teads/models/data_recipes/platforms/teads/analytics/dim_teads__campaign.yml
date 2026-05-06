@@ -1,0 +1,20 @@
+---
+version: 2
+models:
+  - name: dim_teads__campaign
+    description: 'Dimension table for Teads Campaigns'
+    columns:
+      - name: campaign_id
+        description: "{{ doc('teads_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('teads_campaign_name') }}"
+      - name: campaign_name_harmonised
+        description: "{{ doc('teads_campaign_name_harmonised') }}"
+      - name: campaign_currency
+        description: '{{ doc("teads_campaign_currency") }}'
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: insertion_timestamp
+        description: "{{ doc('teads_insertion_timestamp') }}"

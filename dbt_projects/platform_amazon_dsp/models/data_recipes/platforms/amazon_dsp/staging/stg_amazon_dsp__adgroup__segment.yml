@@ -1,0 +1,65 @@
+---
+version: 2
+models:
+  - name: stg_amazon_dsp__adgroup__segment
+    description: 'Staging model for Amazon DSP Audience and Segment'
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, advertiser_id, campaign_id, media_buy_id, segment_id,
+          segment_market_place_id, targeting_method, and table_suffix.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('amazon_dsp_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('amazon_dsp_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('amazon_dsp_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('amazon_dsp_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('amazon_dsp_campaign_name') }}"
+      - name: media_buy_id
+        description: "{{ doc('amazon_dsp_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('amazon_dsp_media_buy_name') }}"
+      - name: segment_id
+        description: "{{ doc('amazon_dsp_segment_id') }}"
+      - name: segment_name
+        description: "{{ doc('amazon_dsp_segment_name') }}"
+      - name: segment_source
+        description: "{{ doc('amazon_dsp_segment_source') }}"
+      - name: segment_class_code
+        description: "{{ doc('amazon_dsp_segment_class_code') }}"
+      - name: segment_market_place_id
+        description: "{{ doc('amazon_dsp_segment_market_place_id') }}"
+      - name: targeting_method
+        description: "{{ doc('amazon_dsp_targeting_method') }}"
+      - name: clicks
+        description: '{{ doc("amazon_dsp_clicks") }}'
+      - name: impressions
+        description: "{{ doc('amazon_dsp_impressions') }}"
+      - name: costs
+        description: "{{ doc('amazon_dsp_costs') }}"
+      - name: cpm
+        description: "{{ doc('amazon_dsp_cpm') }}"
+      - name: video_completions_25_perc
+        description: "{{ doc('amazon_dsp_video_completions_25_perc') }}"
+      - name: video_completions_50_perc
+        description: "{{ doc('amazon_dsp_video_completions_50_perc') }}"
+      - name: video_completions_75_perc
+        description: "{{ doc('amazon_dsp_video_completions_75_perc') }}"
+      - name: conversions
+        description: "{{ doc('amazon_dsp_conversions') }}"
+      - name: table_suffix
+        description: "{{ doc('amazon_dsp_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('amazon_dsp_insertion_timestamp') }}"

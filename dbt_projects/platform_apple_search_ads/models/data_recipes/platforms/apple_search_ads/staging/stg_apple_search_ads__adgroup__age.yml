@@ -1,0 +1,88 @@
+---
+version: 2
+models:
+  - name: stg_apple_search_ads__adgroup__age
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: ''
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('apple_search_ads_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('apple_search_ads_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('apple_search_ads_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('apple_search_ads_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('apple_search_ads_campaign_name') }}"
+      - name: campaign_status
+        description: "{{ doc('apple_search_ads_campaign_status') }}"
+      - name: campaign_type
+        description: "{{ doc('apple_search_ads_campaign_type') }}"
+      - name: campaign_start_date
+        description: "{{ doc('apple_search_ads_campaign_start_date') }}"
+      - name: campaign_end_date
+        description: "{{ doc('apple_search_ads_campaign_end_date') }}"
+      - name: campaign_budget
+        description: "{{ doc('apple_search_ads_campaign_budget') }}"
+      - name: campaign_budget_currency
+        description: "{{ doc('apple_search_ads_campaign_budget_currency') }}"
+      - name: media_buy_id
+        description: "{{ doc('apple_search_ads_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('apple_search_ads_media_buy_name') }}"
+      - name: media_buy_start_date
+        description: "{{ doc('apple_search_ads_media_buy_start_date') }}"
+      - name: media_buy_end_date
+        description: "{{ doc('apple_search_ads_media_buy_end_date') }}"
+      - name: media_buy_status
+        description: "{{ doc('apple_search_ads_media_buy_status') }}"
+      - name: media_buy_display_status
+        description: "{{ doc('apple_search_ads_media_buy_display_status') }}"
+      - name: media_buy_serving_status
+        description: "{{ doc('apple_search_ads_media_buy_serving_status') }}"
+      - name: media_buy_targeting_age
+        description: "{{ doc('apple_search_ads_media_buy_targeting_age') }}"
+      - name: media_buy_targeting_gender
+        description: "{{ doc('apple_search_ads_media_buy_targeting_gender') }}"
+      - name: media_buy_targeting_device
+        description: "{{ doc('apple_search_ads_media_buy_targeting_device') }}"
+      - name: media_buy_targeting_country
+        description: "{{ doc('apple_search_ads_media_buy_targeting_country') }}"
+      - name: media_buy_targeting_location
+        description: "{{ doc('apple_search_ads_media_buy_targeting_location') }}"
+      - name: search_match_enabled
+        description: "{{ doc('apple_search_ads_search_match_enabled') }}"
+      - name: is_media_buy_deleted
+        description: "{{ doc('apple_search_ads_is_media_buy_deleted') }}"
+      - name: country
+        description: "{{ doc('apple_search_ads_country') }}"
+      - name: age
+        description: "{{ doc('apple_search_ads_age') }}"
+      - name: currency
+        description: "{{ doc('apple_search_ads_currency') }}"
+      - name: costs
+        description: "{{ doc('apple_search_ads_costs') }}"
+      - name: clicks
+        description: "{{ doc('apple_search_ads_clicks') }}"
+      - name: impressions
+        description: "{{ doc('apple_search_ads_impressions') }}"
+      - name: app_installs
+        description: "{{ doc('apple_search_ads_app_installs') }}"
+      - name: app_new_downloads
+        description: "{{ doc('apple_search_ads_app_new_downloads') }}"
+      - name: app_re_downloads
+        description: "{{ doc('apple_search_ads_app_re_downloads') }}"
+      - name: conversion_rate
+        description: "{{ doc('apple_search_ads_conversion_rate') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('apple_search_ads_post_impression_conversions') }}"
+      - name: table_suffix
+        description: "{{ doc('apple_search_ads_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('apple_search_ads_insertion_timestamp') }}"

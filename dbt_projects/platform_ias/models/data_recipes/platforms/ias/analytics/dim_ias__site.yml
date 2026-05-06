@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+  - name: dim_ias__site
+    description: 'Dim table for IAS Media Partner'
+    columns:
+      - name: site_id
+        description: "{{ doc('ias_site_id') }}"
+      - name: site_name
+        description: "{{ doc('ias_site_name') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('ias_insertion_timestamp') }}"

@@ -1,0 +1,68 @@
+---
+version: 2
+sources:
+  - name: raw_gemius
+    schema: bq_cgh_mp_{{ var('subunit') }}_source
+    config:
+      enabled: "{{ var('include_gemius', false) }}"
+    tables:
+      - name: raw_gemius_standard-report_*
+      - name: raw_gemius_standard-report_{{ var('adverity_auth', false) }}
+        tags: ['cp_standard']
+        external:
+          partitions:
+            - name: period
+              data_type: date
+        columns:
+          - name: campaignid
+            data_type: string
+          - name: campaignname
+            data_type: string
+          - name: creativeid
+            data_type: string
+          - name: creativename
+            data_type: string
+          - name: creativeformid
+            data_type: string
+          - name: creativeformname
+            data_type: string
+          - name: creativetypeid
+            data_type: string
+          - name: creativetypename
+            data_type: string
+          - name: placementid
+            data_type: string
+          - name: placementname
+            data_type: string
+          - name: placementfullname
+            data_type: string
+          - name: placementcategoryid
+            data_type: string
+          - name: placementcategoryname
+            data_type: string
+          - name: publisherid
+            data_type: string
+          - name: publishername
+            data_type: string
+          - name: periodname
+            data_type: string
+          - name: period
+            data_type: date
+          - name: actions
+            data_type: string
+          - name: clicks
+            data_type: string
+          - name: impressions
+            data_type: string
+          - name: leads
+            data_type: string
+          - name: interactions
+            data_type: string
+          - name: frequency
+            data_type: string
+          - name: inscreens
+            data_type: string
+          - name: realusersreach
+            data_type: string
+          - name: realusersreachflag
+            data_type: string

@@ -1,0 +1,18 @@
+---
+version: 2
+models:
+  - name: dim_microsoft_ads__advertiser
+    description: ''
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('microsoft_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('microsoft_advertiser_name') }}"
+      - name: advertiser_name_harmonised
+        description: "{{ doc('microsoft_advertiser_name_harmonised') }}"
+      - name: account_number
+        description: "{{ doc('microsoft_account_number') }}"
+      - name: advertiser_status
+        description: "{{ doc('microsoft_advertiser_status') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('microsoft_insertion_timestamp') }}"

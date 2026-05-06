@@ -1,0 +1,93 @@
+---
+version: 2
+models:
+  - name: fct_google_ads__keyword
+    description: "Each record in this table represents the daily performance at the media buy level for keywords."
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier assigned to each campaign-ad interaction.
+          This key is generated based on the combination of;
+          event_date, exchange_id, device_id, advertiser_id, campaign_id, media_buy_id and keyword_id
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('google_ads_event_date') }}"
+      - name: exchange_id
+        description: "{{ doc('google_ads_exchange_id') }}"
+      - name: device_id
+        description: "{{ doc('google_ads_device_id') }}"
+      - name: advertiser_id
+        description: "{{ doc('google_ads_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_ads__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+                enabled: true
+      - name: campaign_id
+        description: "{{ doc('google_ads_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_ads__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+                enabled: true
+      - name: media_buy_id
+        description: "{{ doc('google_ads_media_buy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_google_ads__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+                enabled: true
+      - name: keyword_id
+        description: "{{ doc('google_ads_keyword_id') }}"
+      - name: currency
+        description: "{{ doc('google_ads_currency') }}"
+      - name: costs
+        description: "{{ doc('google_ads_costs') }}"
+      - name: clicks
+        description: "{{ doc('google_ads_clicks') }}"
+      - name: impressions
+        description: "{{ doc('google_ads_impressions') }}"
+      - name: impressions_viewable
+        description: "{{ doc('google_ads_impressions_viewable') }}"
+      - name: gmail_clicks_to_website
+        description: "{{ doc('google_ads_gmail_clicks_to_website') }}"
+      - name: gmail_forwards
+        description: "{{ doc('google_ads_gmail_forwards') }}"
+      - name: gmail_saves
+        description: "{{ doc('google_ads_gmail_saves') }}"
+      - name: conversions
+        description: "{{ doc('google_ads_conversions') }}"
+      - name: conversions_value
+        description: "{{ doc('google_ads_conversions_value') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('google_ads_post_impression_conversions') }}"
+      - name: video_views
+        description: "{{ doc('google_ads_video_views') }}"
+      - name: search_impression_share
+        description: "{{ doc('google_ads_search_impression_share') }}"
+      - name: search_lost_impression_share_rank
+        description: "{{ doc('google_ads_search_lost_impression_share_rank') }}"
+      - name: search_lost_top_impression_share_budget
+        description: "{{ doc('google_ads_search_lost_top_impression_share_budget') }}"
+      - name: search_lost_absolute_top_impression_share_budget
+        description: "{{ doc('google_ads_search_lost_absolute_top_impression_share_budget') }}"
+      - name: total_impression
+        description: "{{ doc('google_ads_total_impression') }}"
+      - name: total_impression_lost_by_rank
+        description: "{{ doc('google_ads_total_impression_lost_by_rank') }}"
+      - name: total_impression_lost_by_budget
+        description: "{{ doc('google_ads_total_impression_lost_by_budget') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_insertion_timestamp') }}"

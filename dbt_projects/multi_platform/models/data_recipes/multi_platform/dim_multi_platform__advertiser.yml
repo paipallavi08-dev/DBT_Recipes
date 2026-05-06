@@ -1,0 +1,27 @@
+---
+version: 2
+models:
+  - name: dim_multi_platform__advertiser
+    description: ''
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('multi_platform_advertiser_id') }}"
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: advertiser_name
+        description: "{{ doc('multi_platform_advertiser_name') }}"
+      - name: advertiser_name_harmonised
+        description: "{{ doc('multi_platform_advertiser_name_harmonised') }}"
+      - name: advertiser_budget
+        description: "{{ doc('multi_platform_advertiser_budget')}}"
+      - name: account_number
+        description: "{{ doc('multi_platform_account_number')}}"
+      - name: advertiser_status
+        description: "{{ doc('multi_platform_advertiser_status')}}"
+      - name: insertion_timestamp
+        description: "{{ doc('multi_platform_insertion_timestamp') }}"

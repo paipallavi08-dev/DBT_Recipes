@@ -1,0 +1,14 @@
+---
+version: 2
+models:
+  - name: dim_microsoft_ads__platform_attributes
+    description: 'Dimension table for Microsoft Ads platform attributes (age and gender demographics)'
+    columns:
+      - name: platform_attributes_id
+        description: "{{ doc('microsoft_platform_attributes_id') }}"
+      - name: age
+        description: "{{ doc('microsoft_age_group') }}"
+      - name: gender
+        description: "{{ doc('microsoft_gender') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('microsoft_insertion_timestamp') }}"

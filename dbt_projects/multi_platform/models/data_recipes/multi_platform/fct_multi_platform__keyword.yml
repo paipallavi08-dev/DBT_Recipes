@@ -1,0 +1,181 @@
+---
+version: 2
+models:
+  - name: fct_multi_platform__keyword
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: >
+          A unique identifier based on the combination of;
+          platform_id, event_date, advertiser_id, campaign_id, media_buy_id, device_id, keyword_id, exchange_id and currency_local.
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: platform_id
+        description: "{{ doc('multi_platform_platform_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__platform')
+              field: platform_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: "{{ doc('multi_platform_event_date') }}"
+      - name: advertiser_id
+        description: "{{ doc('multi_platform_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: campaign_id
+        description: "{{ doc('multi_platform_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: media_buy_id
+        description: "{{ doc('multi_platform_media_buy_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__media_buy')
+              field: media_buy_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: device_id
+        description: "{{ doc('multi_platform_device_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__device')
+              field: device_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: keyword_id
+        description: "{{ doc('multi_platform_keyword_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__keyword')
+              field: keyword_id
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: exchange_id
+        description: "{{ doc('multi_platform_exchange_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_multi_platform__exchange')
+              field: exchange_id
+              config:
+                severity: warn
+                enabled: true
+          - not_null:
+              config:
+                severity: warn
+      - name: currency_local
+        description: "{{ doc('multi_platform_currency_local') }}"
+      - name: currency_base
+        description: "{{ doc('multi_platform_currency_base') }}"
+        data_tests:
+          - not_null_conditional:
+              name: currency_conversion_integrity_check
+              conditional_column: currency_local
+              config:
+                severity: warn
+      - name: costs_local
+        description: "{{ doc('multi_platform_costs_local') }}"
+      - name: costs_base
+        description: "{{ doc('multi_platform_costs_base') }}"
+      - name: clicks
+        description: "{{ doc('multi_platform_clicks') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: "<= impressions"
+              config:
+                severity: warn
+      - name: impressions
+        description: "{{ doc('multi_platform_impressions') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: impressions_viewable
+        description: "{{ doc('multi_platform_impressions_viewable') }}"
+      - name: gmail_clicks_to_website
+        description: "{{ doc('multi_platform_gmail_clicks_to_website') }}"
+      - name: gmail_forwards
+        description: "{{ doc('multi_platform_gmail_forwards') }}"
+      - name: gmail_saves
+        description: "{{ doc('multi_platform_gmail_saves') }}"
+      - name: post_impression_conversions
+        description: "{{ doc('multi_platform_post_impression_conversions') }}"
+      - name: conversions
+        description: "{{ doc('multi_platform_conversions') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: conversions_value_local
+        description: "{{ doc('multi_platform_conversions_value_local') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: conversions_value_base
+        description: "{{ doc('multi_platform_conversions_value_base') }}"
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: search_impression_share
+        description: "{{ doc('multi_platform_search_impression_share') }}"
+      - name: search_lost_impression_share_rank
+        description: "{{ doc('multi_platform_search_lost_impression_share_rank') }}"
+      - name: search_lost_top_impression_share_budget
+        description: "{{ doc('multi_platform_search_lost_top_impression_share_budget') }}"
+      - name: search_lost_absolute_top_impression_share_budget
+        description: "{{ doc('multi_platform_search_lost_absolute_top_impression_share_budget') }}"
+      - name: total_impression
+        description: "{{ doc('multi_platform_total_impression') }}"
+      - name: total_impression_lost_by_rank
+        description: "{{ doc('multi_platform_total_impression_lost_by_rank') }}"
+      - name: total_impression_lost_by_budget
+        description: "{{ doc('multi_platform_total_impression_lost_by_budget') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('multi_platform_insertion_timestamp') }}"

@@ -1,0 +1,57 @@
+---
+version: 2
+models:
+  - name: stg_google_ads_youtube__adgroup__age
+    description: 'Staging model for Youtube age demographics at ad group level'
+    columns:
+      - name: unique_identifier_key
+        description: ''
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: event_date
+        description: '{{ doc("google_ads_youtube_event_date") }}'
+      - name: advertiser_id
+        description: '{{ doc("google_ads_youtube_advertiser_id") }}'
+      - name: advertiser_name
+        description: '{{ doc("google_ads_youtube_advertiser_name") }}'
+      - name: campaign_id
+        description: '{{ doc("google_ads_youtube_campaign_id") }}'
+      - name: campaign_name
+        description: '{{ doc("google_ads_youtube_campaign_name") }}'
+      - name: media_buy_id
+        description: '{{ doc("google_ads_youtube_media_buy_id") }}'
+      - name: media_buy_name
+        description: '{{ doc("google_ads_youtube_media_buy_name") }}'
+      - name: platform_attributes_id
+        description: '{{ doc("google_ads_youtube_platform_attributes_id") }}'
+      - name: age
+        description: '{{ doc("google_ads_youtube_age") }}'
+      - name: currency
+        description: '{{ doc("google_ads_youtube_currency") }}'
+      - name: costs
+        description: '{{ doc("google_ads_youtube_costs") }}'
+      - name: clicks
+        description: '{{ doc("google_ads_youtube_clicks") }}'
+      - name: impressions
+        description: '{{ doc("google_ads_youtube_impressions") }}'
+      - name: video_completions_25_perc
+        description: '{{ doc("google_ads_youtube_video_completions_25_perc") }}'
+      - name: video_completions_50_perc
+        description: '{{ doc("google_ads_youtube_video_completions_50_perc") }}'
+      - name: video_completions_75_perc
+        description: '{{ doc("google_ads_youtube_video_completions_75_perc") }}'
+      - name: video_completions_perc
+        description: '{{ doc("google_ads_youtube_video_completions_perc") }}'
+      - name: video_views
+        description: '{{ doc("google_ads_youtube_video_views") }}'
+      - name: conversions
+        description: '{{ doc("google_ads_youtube_conversions") }}'
+      - name: table_suffix
+        description: '{{ doc("google_ads_youtube_table_suffix") }}'
+      - name: insertion_timestamp
+        description: '{{ doc("google_ads_youtube_insertion_timestamp") }}'

@@ -1,0 +1,32 @@
+---
+version: 2
+models:
+  - name: fct_tiktok__campaign__reach_lifetime
+    description: 'Analytics model for TikTok campaign level reach and frequency metrics with deduplication'
+    columns:
+      - name: advertiser_id
+        description: "{{ doc('tiktok_advertiser_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_tiktok__advertiser')
+              field: advertiser_id
+              config:
+                severity: warn
+                enabled: true
+      - name: campaign_id
+        description: "{{ doc('tiktok_campaign_id') }}"
+        data_tests:
+          - relationships:
+              to: ref('dim_tiktok__campaign')
+              field: campaign_id
+              config:
+                severity: warn
+                enabled: true
+      - name: reach
+        description: "{{ doc('tiktok_reach') }}"
+      - name: frequency
+        description: "{{ doc('tiktok_frequency') }}"
+      - name: impressions
+        description: "{{ doc('tiktok_impressions') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('tiktok_insertion_timestamp') }}"

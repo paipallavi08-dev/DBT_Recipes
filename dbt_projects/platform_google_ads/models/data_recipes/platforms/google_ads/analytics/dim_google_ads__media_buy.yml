@@ -1,0 +1,16 @@
+---
+version: 2
+models:
+  - name: dim_google_ads__media_buy
+    description: "Each record in this table represents dimensions for media buys."
+    columns:
+      - name: media_buy_id
+        description: "{{ doc('google_ads_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('google_ads_media_buy_name') }}"
+      - name: media_buy_name_harmonised
+        description: "{{ doc('google_ads_media_buy_name_harmonised') }}"
+      - name: media_buy_type
+        description: "{{ doc('google_ads_media_buy_type') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_insertion_timestamp') }}"

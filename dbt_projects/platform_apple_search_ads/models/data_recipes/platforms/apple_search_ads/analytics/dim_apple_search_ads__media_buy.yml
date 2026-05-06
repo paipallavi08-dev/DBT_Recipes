@@ -1,0 +1,32 @@
+---
+version: 2
+models:
+  - name: dim_apple_search_ads__media_buy
+    description: ''
+    columns:
+      - name: media_buy_id
+        description: "{{ doc('apple_search_ads_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('apple_search_ads_media_buy_name') }}"
+      - name: media_buy_name_harmonised
+        description: "{{ doc('apple_search_ads_media_buy_name_harmonised') }}"
+      - name: media_buy_start_date
+        description: "{{ doc('apple_search_ads_media_buy_start_date') }}"
+      - name: media_buy_end_date
+        description: "{{ doc('apple_search_ads_media_buy_end_date') }}"
+      - name: media_buy_status
+        description: "{{ doc('apple_search_ads_media_buy_status') }}"
+      - name: media_buy_targeting_age
+        description: "{{ doc('apple_search_ads_media_buy_targeting_age') }}"
+      - name: media_buy_targeting_gender
+        description: "{{ doc('apple_search_ads_media_buy_targeting_gender') }}"
+      - name: media_buy_targeting_device
+        description: "{{ doc('apple_search_ads_media_buy_targeting_device') }}"
+      - name: media_buy_targeting_country
+        description: "{{ doc('apple_search_ads_media_buy_targeting_country') }}"
+      - name: media_buy_targeting_country_harmonised
+        description: "{{ doc('apple_search_ads_media_buy_targeting_country_harmonised') }}"
+      - name: media_buy_targeting_location
+        description: "{{ doc('apple_search_ads_media_buy_targeting_location') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('apple_search_ads_insertion_timestamp') }}"

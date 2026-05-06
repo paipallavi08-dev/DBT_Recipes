@@ -1,0 +1,12 @@
+---
+version: 2
+models:
+  - name: stg_platform_entity_field_mapping
+    description: 'Staging table for platform entity field mappings with standardized field names'
+    columns:
+      - name: rule_platform
+        description: "{{ doc('taxonomy_rule_platform') }}"
+      - name: rule_entity_field
+        description: "{{ doc('taxonomy_rule_entity_field') }}"
+      - name: logical_field_name
+        description: "{{ doc('taxonomy_logical_field_name') }}"

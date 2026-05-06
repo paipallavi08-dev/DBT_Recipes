@@ -1,0 +1,34 @@
+---
+version: 2
+models:
+  - name: dim_google_ads__campaign
+    description: "Each record in this table represents dimensions for campaigns."
+    columns:
+      - name: campaign_id
+        description: "{{ doc('google_ads_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('google_ads_campaign_name') }}"
+      - name: campaign_name_harmonised
+        description: "{{ doc('google_ads_campaign_name_harmonised') }}"
+      - name: campaign_status
+        description: "{{ doc('google_ads_campaign_status') }}"
+      - name: campaign_start_date
+        description: "{{ doc('google_ads_campaign_start_date') }}"
+      - name: campaign_end_date
+        description: "{{ doc('google_ads_campaign_end_date') }}"
+      - name: campaign_type
+        description: "{{ doc('google_ads_campaign_type') }}"
+      - name: campaign_budget
+        description: "{{ doc('google_ads_campaign_budget') }}"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: campaign_goal_type
+        description: '{{ doc("google_ads_campaign_goal_type") }}'
+      - name: campaign_bid_strategy_type
+        description: '{{ doc("google_ads_campaign_bid_strategy_type") }}'
+      - name: campaign_bid_strategy_type_harmonised
+        description: "{{ doc('google_ads_campaign_bid_strategy_type_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('google_ads_insertion_timestamp') }}"

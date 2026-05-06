@@ -1,0 +1,83 @@
+---
+version: 2
+models:
+  - name: stg_facebook_ads__ad_dim
+    description: ''
+    columns:
+      - name: unique_identifier_key
+        description: ''
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: advertiser_id
+        description: "{{ doc('facebook_ads_advertiser_id') }}"
+      - name: advertiser_name
+        description: "{{ doc('facebook_ads_advertiser_name') }}"
+      - name: campaign_id
+        description: "{{ doc('facebook_ads_campaign_id') }}"
+      - name: campaign_name
+        description: "{{ doc('facebook_ads_campaign_name') }}"
+      - name: campaign_status
+        description: "{{ doc('facebook_ads_campaign_status') }}"
+      - name: campaign_category
+        description: "{{ doc('facebook_ads_campaign_category') }}"
+      - name: campaign_start_date
+        description: "{{ doc('facebook_ads_campaign_start_date') }}"
+      - name: campaign_end_date
+        description: "{{ doc('facebook_ads_campaign_end_date') }}"
+      - name: campaign_buying_type
+        description: "{{ doc('facebook_ads_campaign_buying_type') }}"
+      - name: campaign_label
+        description: "{{ doc('facebook_ads_campaign_label') }}"
+      - name: campaign_budget
+        description: "{{ doc('facebook_ads_campaign_budget') }}"
+      - name: media_buy_cost_model
+        description: "{{ doc('facebook_ads_media_buy_cost_model') }}"
+      - name: media_buy_billing_event
+        description: "{{ doc('facebook_ads_media_buy_billing_event') }}"
+      - name: media_buy_id
+        description: "{{ doc('facebook_ads_media_buy_id') }}"
+      - name: media_buy_name
+        description: "{{ doc('facebook_ads_media_buy_name') }}"
+      - name: media_buy_status
+        description: "{{ doc('facebook_ads_media_buy_status') }}"
+      - name: media_buy_start_date
+        description: "{{ doc('facebook_ads_media_buy_start_date') }}"
+      - name: media_buy_end_date
+        description: "{{ doc('facebook_ads_media_buy_end_date') }}"
+      - name: media_buy_targeting
+        description: "{{ doc('facebook_ads_media_buy_targeting') }}"
+      - name: media_buy_label
+        description: "{{ doc('facebook_ads_media_buy_label') }}"
+      - name: media_buy_budget
+        description: "{{ doc('facebook_ads_media_buy_budget') }}"
+      - name: creative_id
+        description: "{{ doc('facebook_ads_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('facebook_ads_creative_name') }}"
+      - name: creative_asset_id
+        description: "{{ doc('facebook_ads_creative_asset_id') }}"
+      - name: creative_click_url
+        description: "{{ doc('facebook_ads_creative_click_url') }}"
+      - name: creative_image_url
+        description: "{{ doc('facebook_ads_creative_image_url') }}"
+      - name: creative_url_tags
+        description: "{{ doc('facebook_ads_creative_url_tags') }}"
+      - name: creative_title_name
+        description: "{{ doc('facebook_ads_creative_title_name') }}"
+      - name: creative_library_name
+        description: "{{ doc('facebook_ads_creative_library_name') }}"
+      - name: creative_type
+        description: "{{ doc('facebook_ads_creative_type') }}"
+      - name: creative_status
+        description: "{{ doc('facebook_ads_creative_status') }}"
+      - name: currency
+        description: "{{ doc('facebook_ads_currency') }}"
+      - name: table_suffix
+        description: "{{ doc('facebook_ads_table_suffix') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('facebook_ads_insertion_timestamp') }}"

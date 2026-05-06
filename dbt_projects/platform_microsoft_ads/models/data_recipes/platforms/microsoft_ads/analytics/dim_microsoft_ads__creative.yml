@@ -1,0 +1,26 @@
+---
+version: 2
+models:
+  - name: dim_microsoft_ads__creative
+    description: ''
+    columns:
+      - name: creative_id
+        description: "{{ doc('microsoft_creative_id') }}"
+      - name: creative_name
+        description: "{{ doc('microsoft_creative_name') }}"
+      - name: creative_name_harmonised
+        description: "{{ doc('microsoft_creative_name_harmonised') }}"
+      - name: title_part_1
+        description: "{{ doc('microsoft_title_part_1') }}"
+      - name: title_part_2
+        description: "{{ doc('microsoft_title_part_2') }}"
+      - name: title_part_3
+        description: "{{ doc('microsoft_title_part_3') }}"
+      - name: creative_type
+        description: "{{ doc('microsoft_creative_type') }}"
+      - name: creative_headline
+        description: "{{ doc('microsoft_creative_headline') }}"
+      - name: creative_label
+        description: "{{ doc('microsoft_creative_label') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('microsoft_insertion_timestamp') }}"

@@ -1,0 +1,21 @@
+---
+version: 2
+models:
+  - name: dim_multi_platform__site
+    description: ''
+    columns:
+      - name: site_id
+        description: "{{ doc('multi_platform_site_id') }}"
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      - name: site_name
+        description: "{{ doc('multi_platform_site_name') }}"
+      - name: site_name_harmonised
+        description: "{{ doc('multi_platform_site_name_harmonised') }}"
+      - name: insertion_timestamp
+        description: "{{ doc('multi_platform_insertion_timestamp') }}"
